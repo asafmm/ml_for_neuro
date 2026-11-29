@@ -1,4 +1,4 @@
-<title>Learning from Mistakes</title>
+<title>Boosting</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:ital,wght@0,400;0,500;0,600;1,400&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=IBM+Plex+Serif:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap">
@@ -655,8 +655,7 @@ section.tabpanel{padding:2.6rem 0 0}
     <a href="#s72"><span class="n">02</span><span>Gradient boosting</span></a>
     <a href="#s73"><span class="n">03</span><span>Tuning gradient boosting</span></a>
     <a href="#s74"><span class="n">04</span><span>Loss functions and gradients</span></a>
-    <a href="#s75"><span class="n">05</span><span>Boosting in practice</span></a>
-    <a href="#s70"><span class="n">06</span><span>Glossary</span></a>
+    <a href="#s70"><span class="n">05</span><span>Glossary</span></a>
   </nav>
 
   <div class="rail-foot">
@@ -671,7 +670,7 @@ section.tabpanel{padding:2.6rem 0 0}
   <div class="wrap">
     <div>
       <div class="kicker">Class 7 &middot; Part 1 of 2</div>
-      <h1>Learning from<br><em>Mistakes</em></h1>
+      <h1><em>Boosting</em></h1>
       <p class="lede">Bagging grows its trees side by side and averages them. Boosting grows them one after another, each fit to the errors the trees before it left behind. Small trees, added in small steps.</p>
       <p class="credits">
         Asaf Madar, PhD &middot; lecturer
@@ -888,6 +887,7 @@ section.tabpanel{padding:2.6rem 0 0}
     <p data-ed="part8/03-tuning.html:10">The lowest point in these plots is 10.78 (<span class="m">&lambda;</span> = 0.1, stumps, 833 trees), below the random forest of class 6.
       <br>But we found it by looking at the test set, which we cannot do in practice (class 3).</p>
     <p data-ed="part8/03-tuning.html:11">Instead, we tune all three hyperparameters together, by cross-validation on the training set. A common recipe is to fix a small <span class="m">&lambda;</span> (0.1 or less), and let cross-validation choose <span class="m">B</span> and <span class="m">d</span>.
+      <br>Tuned this way, by 5-fold cross-validation on the 130 training participants, boosting gets a test MSE of 11.48: close to the random forest of class 6 (11.07), but not better.
       <br>Note: scikit-learn's <em>GradientBoostingRegressor</em> uses <span class="m">&lambda;</span> = 0.1, <span class="m">B</span> = 100 and <span class="m">d</span> = 3 by default.</p>
   </div>
 
@@ -972,63 +972,9 @@ section.tabpanel{padding:2.6rem 0 0}
   </div>
 </section>
 
-<!-- ==================== 75 ==================== -->
-<section id="s75">
-  <div class="shead"><div class="num">05</div><h2 data-ed="part8/05-in-practice.html:0">Boosting in practice</h2></div>
-  <div class="prose">
-    <p data-ed="part8/05-in-practice.html:1">Gradient boosting is a very useful model architecture: on tables of features (as opposed to images or text), it is often the best model available.
-      <br>Several advanced and efficient implementations were developed over the years:</p>
-    <ul>
-      <li data-ed="part8/05-in-practice.html:2"><strong>XGBoost</strong> (eXtreme Gradient Boosting): regularizes the size of the trees and their leaf predictions, samples features like a random forest, and is very efficient.</li>
-      <li data-ed="part8/05-in-practice.html:3"><strong>CatBoost</strong>: built for categorical features. It uses ordered boosting to avoid leakage when it encodes categories, and oblivious trees, which use the same split for every node at the same depth.</li>
-      <li data-ed="part8/05-in-practice.html:4"><strong>LightGBM</strong>: another fast implementation, popular for large datasets. scikit-learn's <em>HistGradientBoostingRegressor</em> works in a similar way.</li>
-    </ul>
-    <p data-ed="part8/05-in-practice.html:5">All of them run the algorithm of tab 02, with extras on top, and all come with scikit-learn-style <em>fit</em> and <em>predict</em>.</p>
-    <h3 data-ed="part8/05-in-practice.html:6">The family of tree-based models</h3>
-    <p data-ed="part8/05-in-practice.html:7">The pop quiz from the slides: how are the tree-based models we met related to each other?</p>
-  </div>
-
-  <div class="panel">
-    <div class="panel-bar">
-      <div class="t" data-ed="part8/05-in-practice.html:8">The tree of tree-based models</div>
-    </div>
-    <div class="panel-body">
-      <canvas id="cvFam" class="cv" height="320"></canvas>
-      <p class="notecap" data-ed="part8/05-in-practice.html:9">Each arrow is the one thing a model adds to the model above it.</p>
-    </div>
-  </div>
-
-  <div class="prose">
-    <h3 data-ed="part8/05-in-practice.html:10">Side by side on OASIS</h3>
-    <p data-ed="part8/05-in-practice.html:11">All of them on the same data: brain volume from age, sex, education, SES and the MMSE, with 130 training and 86 test participants.</p>
-  </div>
-
-  <div class="tblwrap" style="max-width:34rem">
-    <table class="tbl big">
-      <tr><th>model</th><th>test MSE</th></tr>
-      <tr><td>one pruned tree (class 6)</td><td>13.1</td></tr>
-      <tr><td>bagging, 100 trees (class 6)</td><td>11.67</td></tr>
-      <tr><td>random forest, 100 trees, <span class="m">m</span> = 2 (class 6)</td><td>11.07</td></tr>
-      <tr><td>gradient boosting, tuned by 5-fold CV</td><td>11.48</td></tr>
-      <tr><td>least squares</td><td>10.42</td></tr>
-    </table>
-  </div>
-
-  <div class="prose" style="margin-top:1.2rem">
-    <p data-ed="part8/05-in-practice.html:12">For gradient boosting, 5-fold cross-validation on the 130 training participants chose <span class="m">&lambda;</span> = 0.1, depth 2 and 41 trees, out of <span class="m">&lambda;</span> = 1, 0.1 or 0.01, depth 1 to 4, and up to 2000 trees.</p>
-    <p data-ed="part8/05-in-practice.html:13">All three ensembles beat the single tree, and they land close to each other. With only 86 test participants, differences this small could flip on another split.
-      <br>Least squares still wins: brain volume falls almost linearly with age, and a straight line follows that better than a sum of steps. With thresholds and interactions in the data, the order can change.</p>
-  </div>
-
-  <div class="key">
-    <div class="lbl" data-ed="part8/05-in-practice.html:14">Key idea</div>
-    <p data-ed="part8/05-in-practice.html:15">Bagging and random forests average trees grown independently; boosting adds trees grown one after another, each on the errors of the ones before. XGBoost, CatBoost and LightGBM are fast, regularized versions of gradient boosting.</p>
-  </div>
-</section>
-
 <!-- ==================== 70 ==================== -->
 <section id="s70">
-  <div class="shead"><div class="num">06</div><h2 data-ed="part8/06-glossary.html:0">Glossary</h2></div>
+  <div class="shead"><div class="num">05</div><h2 data-ed="part8/06-glossary.html:0">Glossary</h2></div>
   <div class="prose">
     <p data-ed="part8/06-glossary.html:1">Everything introduced in this part, on top of the glossaries from classes 1 to 6.</p>
   </div>
@@ -1048,24 +994,20 @@ section.tabpanel{padding:2.6rem 0 0}
     <div class="gitem"><div class="gt" data-ed="part8/06-glossary.html:24">cross-entropy</div><div class="gd" data-ed="part8/06-glossary.html:25">&minus;[<span class="m">y</span>&middot;log(<span class="hat">y</span>) + (1 &minus; <span class="m">y</span>)&middot;log(1 &minus; <span class="hat">y</span>)], for classification. The negative log-likelihood of logistic regression.</div></div>
     <div class="gitem"><div class="gt" data-ed="part8/06-glossary.html:26">gradient</div><div class="gd" data-ed="part8/06-glossary.html:27">The derivative of a function with multiple variables: which way, and how steeply, it changes.</div></div>
     <div class="gitem"><div class="gt" data-ed="part8/06-glossary.html:28">pseudo-residuals</div><div class="gd" data-ed="part8/06-glossary.html:29">The negative gradient of the loss at each training subject: what each tree is fit to. For the squared loss, the residuals themselves.</div></div>
-    <div class="gitem"><div class="gt" data-ed="part8/06-glossary.html:30">XGBoost</div><div class="gd" data-ed="part8/06-glossary.html:31">eXtreme Gradient Boosting: gradient boosting with regularized trees, feature sampling, and a fast implementation.</div></div>
-    <div class="gitem"><div class="gt" data-ed="part8/06-glossary.html:32">CatBoost</div><div class="gd" data-ed="part8/06-glossary.html:33">Gradient boosting built for categorical features, with ordered boosting and oblivious trees.</div></div>
-    <div class="gitem"><div class="gt" data-ed="part8/06-glossary.html:34">oblivious tree</div><div class="gd" data-ed="part8/06-glossary.html:35">A tree that asks the same question at every node of the same depth.</div></div>
-    <div class="gitem"><div class="gt" data-ed="part8/06-glossary.html:36">LightGBM</div><div class="gd" data-ed="part8/06-glossary.html:37">Another fast implementation of gradient boosting, popular for large datasets.</div></div>
   </div>
 
   <div class="crosslink">
     <div>
-      <div class="cl-t" data-ed="part8/06-glossary.html:38">Part 2: Principal component analysis</div>
-      <p class="cl-d" data-ed="part8/06-glossary.html:39">Unsupervised learning: finding the directions in which subjects differ most, how many of them to keep, and using them in a model.</p>
+      <div class="cl-t" data-ed="part8/06-glossary.html:30">Part 2: PCA</div>
+      <p class="cl-d" data-ed="part8/06-glossary.html:31">Unsupervised learning: the directions in which subjects differ most, loadings and scaling, and how many components to keep.</p>
     </div>
     <a href="class7_part2_pca.html" data-local="class7_part2_pca.html">On to part 2 &rarr;</a>
   </div>
 
   <div class="crosslink">
     <div>
-      <div class="cl-t" data-ed="part8/06-glossary.html:40">Class 6: Branching out</div>
-      <p class="cl-d" data-ed="part8/06-glossary.html:41">Decision trees, pruning, classification trees, bagging, random forests and feature importance.</p>
+      <div class="cl-t" data-ed="part8/06-glossary.html:32">Class 6: Decision trees</div>
+      <p class="cl-d" data-ed="part8/06-glossary.html:33">Decision trees, pruning, classification trees, bagging, random forests and feature importance.</p>
     </div>
     <a href="class6_trees.html" data-local="class6_trees.html">Back to class 6 &rarr;</a>
   </div>
@@ -2646,64 +2588,6 @@ function c7OcRun(lam, d, B){
     P.el.addEventListener("pointercancel", function(){ down = false; });
   });
   el.addEventListener("input", draw);
-  reg(draw);
-})();
-
-
-/* ============================================================
-   05 — the family of tree-based models, as a tree: what each model adds to
-   the one above it. The answer to the pop quiz in the slides.
-   ============================================================ */
-(function(){
-  var p = mkPlot("cvFam", {padL:0, padR:0, padT:0, padB:0});
-  if (!p) return;
-  function draw(){
-    if (!c7Shown(p)) return;
-    p.sync();
-    var ctx = p.ctx, W = p.W, ink = col("--ink"), soft = col("--ink-soft"), faint = col("--ink-faint");
-    var narrow = W < 560;
-    var bh = 48, fB = '600 ' + (narrow ? 13 : 14.5) + 'px "IBM Plex Mono", monospace',
-        fE = (narrow ? 11 : 12.5) + 'px "IBM Plex Mono", monospace', fC = '11px "IBM Plex Mono", monospace';
-    var xL = W*0.27, xR = W*0.73, xM = W*0.5, y0 = 30, y1 = 155, y2 = 280;
-    /* boxes: [label, which class, x, y, colour] */
-    var B = [
-      ["decision tree",     "class 6", xM, y0, "--c-data"],
-      ["bagging",           "class 6", xL, y1, "--c-data"],
-      ["random forest",     "class 6", xL, y2, "--c-data"],
-      ["gradient boosting", "class 7", xR, y1, "--c-model"]
-    ];
-    function edge(x0, ya, x1, yb, label, side){
-      ctx.save();
-      ctx.strokeStyle = alpha(faint, .9); ctx.lineWidth = 1.5;
-      var a = ya + bh/2 + 2, z = yb - bh/2 - 2, mid = (a + z)/2;
-      ctx.beginPath(); ctx.moveTo(x0, a); ctx.lineTo(x0, mid); ctx.lineTo(x1, mid); ctx.lineTo(x1, z - 7); ctx.stroke();
-      ctx.fillStyle = alpha(faint, .9);
-      ctx.beginPath(); ctx.moveTo(x1, z); ctx.lineTo(x1 - 5, z - 8); ctx.lineTo(x1 + 5, z - 8); ctx.closePath(); ctx.fill();
-      ctx.font = fE; ctx.fillStyle = soft; ctx.textBaseline = "middle";
-      var ly = (mid + z)/2 - 2;
-      label.forEach(function(t, k){
-        ctx.textAlign = side < 0 ? "right" : "left";
-        ctx.fillText(t, x1 + side*12, ly + (k - (label.length - 1)/2)*16);
-      });
-      ctx.restore();
-    }
-    edge(xM, y0, xL, y1, narrow ? ["bootstrap", "samples"] : ["ensemble on", "bootstrap samples"], -1);
-    edge(xL, y1, xL, y2, narrow ? ["features drawn", "at each split"] : ["+ a random draw of", "features at each split"], 1);
-    edge(xM, y0, xR, y1, narrow ? ["sequential", "ensemble"] : ["sequential ensemble:", "each tree on the errors"], 1);
-    B.forEach(function(b){
-      ctx.save();
-      ctx.font = fB;
-      var w = ctx.measureText(b[0]).width + 28, x = b[2] - w/2, y = b[3] - bh/2;
-      c6RRect(ctx, x, y, w, bh, 7);
-      ctx.fillStyle = col("--surface"); ctx.fill();
-      ctx.strokeStyle = col(b[4]); ctx.lineWidth = 2; ctx.stroke();
-      ctx.fillStyle = ink; ctx.textAlign = "center"; ctx.textBaseline = "middle";
-      ctx.fillText(b[0], b[2], b[3] - 7);
-      ctx.font = fC; ctx.fillStyle = faint;
-      ctx.fillText(b[1], b[2], b[3] + 11);
-      ctx.restore();
-    });
-  }
   reg(draw);
 })();
 
