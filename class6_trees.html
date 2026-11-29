@@ -365,6 +365,7 @@ input[type=range]::-moz-range-thumb{
 .hat{--y:.05em}
 .bar{--y:.10em}
 .hat.f{--y:-.15em;--x:.10em}                 /* tall ascender, leans right */
+.hat.f + sup{margin-left:.16em}              /* f-hat to a power: clear of the hat */
 .hat.b{--y:-.13em;--x:.04em}                 /* beta */
 .eq{
   font-family:var(--serif);font-size:1.1rem;text-align:center;
@@ -397,6 +398,10 @@ input[type=range]::-moz-range-thumb{
 }
 /* several equations stacked inside one .eq block, left aligned as a group */
 .mline{display:block;width:fit-content;margin:.32rem auto;text-align:left}
+/* lines read in order (an algorithm, a chain of steps): left aligned as one
+   block, the block centred in its .eq. An indented line takes .in */
+.algo{display:inline-block;text-align:left;line-height:2.05}
+.algo .in{padding-left:1.8em}
 /* a big product sign, for the likelihood */
 .prodx{font-family:var(--serif);font-style:normal;font-size:1.45em;line-height:.8;vertical-align:-.12em}
 
@@ -2014,7 +2019,8 @@ var OASISC = {
 })();
 
 /* ============================================================
-   CLASS 6 — decision trees and random forests
+   TREES — the tree engine and the drawing helpers that class 6 and
+   class 7 part 1 share. Loaded before each page's own widgets.
    ============================================================ */
 
 /* ---------- shared ---------- */
@@ -2086,6 +2092,8 @@ function c6Log(v){ return Math.log(v)/Math.LN10; }
                   with a shuffle, as in scikit-learn, no feature is favoured
                   for its place in the table. Needed whenever m < P.
      opt.minLeaf  the smallest leaf, in subjects (default 1)
+     opt.maxDepth the deepest a leaf may sit, in cuts below the root: the
+                  small trees of gradient boosting. Left out, no limit
      opt.imp      an array that collects each feature's total RSS decrease
    A subject goes left when its value is at most the cutpoint, as in
    scikit-learn, and the cutpoint is the midpoint of the gap it falls in. */
@@ -2103,7 +2111,7 @@ function c6Data(rows, y){
 function c6Grow(D, opt){
   opt = opt || {};
   var n = D.n, P = D.P, y = D.y, w = opt.w || null, m = Math.min(opt.m || P, P), r = opt.rng || null;
-  var minLeaf = opt.minLeaf || 1, imp = opt.imp || null;
+  var minLeaf = opt.minLeaf || 1, imp = opt.imp || null, maxDepth = opt.maxDepth || Infinity;
   var at = new Int32Array(n), buf = new Int32Array(n), feats = new Int32Array(P), nodes = [], i;
   for (i=0;i<P;i++) feats[i] = i;
 
@@ -2121,7 +2129,7 @@ function c6Grow(D, opt){
      two neighbouring values */
   function search(nd){
     nd.best = null;
-    if (nd.w < 2*minLeaf || nd.sse <= 1e-12*nd.ss) return;
+    if (nd.depth >= maxDepth || nd.w < 2*minLeaf || nd.sse <= 1e-12*nd.ss) return;
     var visited = 0, best = null, bestGain = 1e-9, q, t, f;
     for (q=0; q<P && visited<m; q++){
       if (r){
@@ -2340,6 +2348,10 @@ function c6Diagram(p, T, o){
   ctx.restore();
 }
 
+
+/* ============================================================
+   CLASS 6 — decision trees and random forests
+   ============================================================ */
 
 /* ---------- tabs 01 to 03: reaction time, age and sleep ----------
    Simulated, and not meant to be realistic: a patchwork of eight rectangular

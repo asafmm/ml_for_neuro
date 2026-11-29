@@ -365,6 +365,7 @@ input[type=range]::-moz-range-thumb{
 .hat{--y:.05em}
 .bar{--y:.10em}
 .hat.f{--y:-.15em;--x:.10em}                 /* tall ascender, leans right */
+.hat.f + sup{margin-left:.16em}              /* f-hat to a power: clear of the hat */
 .hat.b{--y:-.13em;--x:.04em}                 /* beta */
 .eq{
   font-family:var(--serif);font-size:1.1rem;text-align:center;
@@ -397,6 +398,10 @@ input[type=range]::-moz-range-thumb{
 }
 /* several equations stacked inside one .eq block, left aligned as a group */
 .mline{display:block;width:fit-content;margin:.32rem auto;text-align:left}
+/* lines read in order (an algorithm, a chain of steps): left aligned as one
+   block, the block centred in its .eq. An indented line takes .in */
+.algo{display:inline-block;text-align:left;line-height:2.05}
+.algo .in{padding-left:1.8em}
 /* a big product sign, for the likelihood */
 .prodx{font-family:var(--serif);font-style:normal;font-size:1.45em;line-height:.8;vertical-align:-.12em}
 
