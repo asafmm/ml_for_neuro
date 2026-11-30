@@ -655,7 +655,8 @@ section.tabpanel{padding:2.6rem 0 0}
     <a href="#s72"><span class="n">02</span><span>Gradient boosting</span></a>
     <a href="#s73"><span class="n">03</span><span>Tuning gradient boosting</span></a>
     <a href="#s74"><span class="n">04</span><span>Loss functions and gradients</span></a>
-    <a href="#s70"><span class="n">05</span><span>Glossary</span></a>
+    <a href="#s76"><span class="n">05</span><span>Feature importance</span></a>
+    <a href="#s70"><span class="n">06</span><span>Glossary</span></a>
   </nav>
 
   <div class="rail-foot">
@@ -705,9 +706,9 @@ section.tabpanel{padding:2.6rem 0 0}
   </div>
 
   <div class="prose">
-    <p data-ed="part8/01-boosting.html:3">The model is the sum of all the trees: <span class="hat f">f</span>(<span class="m">x</span>) = <span class="hat f">f</span><sup>1</sup>(<span class="m">x</span>) + <span class="hat f">f</span><sup>2</sup>(<span class="m">x</span>) + <span class="hat f">f</span><sup>3</sup>(<span class="m">x</span>) + &hellip;
+    <p data-ed="part8/01-boosting.html:3">The final model is the sum of all the trees: <span class="hat f">f</span>(<span class="m">x</span>) = <span class="hat f">f</span><sup>1</sup>(<span class="m">x</span>) + <span class="hat f">f</span><sup>2</sup>(<span class="m">x</span>) + <span class="hat f">f</span><sup>3</sup>(<span class="m">x</span>) + …
       <br>Like ensembles, boosting is a general concept, and not only for trees: learn sequentially, each step from the previous errors.</p>
-    <p data-ed="part8/01-boosting.html:4">Let's try it on OASIS, with the 60 training subjects of the bagging tab in class 6, and predict brain volume from age.
+    <p data-ed="part8/01-boosting.html:4">Let's try it on OASIS, with the 60 training subjects just like in class 6, and predict brain volume from one feature of age.
       <br>Each tree here is the smallest tree possible: a single split and two leaves, called a <strong>stump</strong>.</p>
   </div>
 
@@ -738,11 +739,11 @@ section.tabpanel{padding:2.6rem 0 0}
 
   <div class="prose">
     <p data-ed="part8/01-boosting.html:8">The first tree splits at age 69: subjects aged 69 or more have smaller brains (71.9% of the ICV on average, against 83.8%).
-      <br>Every next tree looks for where the model is still most wrong, and corrects it there. The residuals shrink, and the training MSE falls from 6.72 after one tree to 2.70 after 50.
+      <br>Every next tree looks for where the model is still most wrong, and corrects it. The residuals shrink, and the training MSE falls from 6.72 after one tree to 2.70 after 50.
       <br>The test MSE is lowest, 7.64, after 13 trees. After that it rises again: the later trees fit the noise of these 60 subjects.</p>
-    <p data-ed="part8/01-boosting.html:9">Adding trees to bagging cannot make it overfit, since it only averages them. Boosting can: every tree is added to the model, and it keeps chasing whatever error is left, until the training set is fit perfectly.</p>
+    <p data-ed="part8/01-boosting.html:9">Boosting can overfit: every tree is added to the model, and it corrects whatever error is left, until the training set is fit perfectly. In contrast, in class 6 adding trees to bagging did not overfit, since we only averaged them.&nbsp;</p>
     <h3 data-ed="part8/01-boosting.html:10">Splitting a node vs. fitting the residuals</h3>
-    <p data-ed="part8/01-boosting.html:11">Splitting a node of a tree changes only the predictions inside that node, and uses only the subjects in it (fewer at every level).
+    <p data-ed="part8/01-boosting.html:11">How does boosting differ from splitting a node in a single tree over and over again?<br>Splitting a node of a tree changes only the predictions inside that node, and uses only the subjects in it (fewer at every level).
       <br>A boosting tree is fit on the residuals of all 60 subjects, every time, and its correction applies to all of them.</p>
     <p data-ed="part8/01-boosting.html:12">So a new tree can also shift subjects that were already fit, and a later tree corrects that.
       <br>Slide <span class="m">b</span> to 2 and then 3: the second tree splits at age 32, and moves everyone aged 32 or more by the same amount, including the subjects aged 69 or more, whose errors already averaged zero. The third tree splits at 69 again, and moves them back.</p>
@@ -972,9 +973,57 @@ section.tabpanel{padding:2.6rem 0 0}
   </div>
 </section>
 
+<!-- ==================== 76 ==================== -->
+<section id="s76">
+  <div class="shead"><div class="num">05</div><h2 data-ed="part8/05-feature-importance.html:0">Feature importance</h2></div>
+  <div class="prose">
+    <p data-ed="part8/05-feature-importance.html:1">Like a random forest, a boosting model is too many trees to read one by one. The two measures of feature importance from class 6 work the same way here:
+      <br><strong>impurity importance</strong>, each feature's share of the drop in training error from all the splits on it, and <strong>permutation importance</strong>, how much the test MSE rises when we shuffle the feature.
+      <br>Below, the boosting model that cross-validation chose in tab 03 (<span class="m">&lambda;</span> = 0.1, depth 2, 41 trees) on the five OASIS features, next to the random forest of class 6.</p>
+  </div>
+
+  <div class="panel">
+    <div class="panel-bar">
+      <div class="t" data-ed="part8/05-feature-importance.html:2">Which features does each model use?</div>
+      <div class="hint" data-ed="part8/05-feature-importance.html:3">switch between the two measures</div>
+    </div>
+    <div class="panel-body panel-split wide-ctl">
+      <div>
+        <canvas id="cvGbImp" class="cv" height="300"></canvas>
+        <div id="gbImpLayers"></div>
+        <p class="notecap" id="gbImpCap"></p>
+      </div>
+      <div class="ctl">
+        <div class="btnrow">
+          <div class="seg" id="gbImpSeg">
+            <button class="on" data-v="imp">impurity</button>
+            <button data-v="perm">permutation</button>
+          </div>
+        </div>
+        <div class="stats" id="gbImpStats"></div>
+        <p class="notecap" data-ed="part8/05-feature-importance.html:4">The boosting model is the one cross-validation chose in tab 03. The forest is class 6's: 100 trees, <span class="m">m</span> = 2. Both use the same 130 training and 86 test participants.
+          <br>For boosting, the drops of all the trees are added up before taking shares, as scikit-learn does, so the first trees, which make most of the drop, count most. For the forest, each tree's shares are averaged.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="prose">
+    <p data-ed="part8/05-feature-importance.html:5">Both models put age first, by far, and the MMSE second, by both measures.
+      <br>But boosting gives age a bigger share of the impurity importance: 84%, against 62% in the forest. Boosting may split on age at every split, and its first 10 trees make 76% of the whole drop in error. The forest chooses from only 2 features at each split, so the other features get their turn.</p>
+    <p data-ed="part8/05-feature-importance.html:6">Education and SES are correlated (<span class="m">r</span> = &minus;0.74). The forest shares the credit between them (7.8% and 6.5%), but boosting gives nearly all of it to education (2.5%, against 0.2% for SES). Once one of them has explained what they share, the next trees find little left for the other.
+      <br>Permutation importance agrees: shuffling SES barely moves boosting's test error (0.04).</p>
+    <p data-ed="part8/05-feature-importance.html:7">In scikit-learn, <em>GradientBoostingRegressor</em> has <em>feature_importances_</em>, like the forest. The faster <em>HistGradientBoostingRegressor</em> does not, so use <em>permutation_importance</em> there.</p>
+  </div>
+
+  <div class="key">
+    <div class="lbl" data-ed="part8/05-feature-importance.html:8">Key idea</div>
+    <p data-ed="part8/05-feature-importance.html:9">Feature importance works for boosting as it does for a random forest. Because each tree builds on the ones before it, boosting tends to credit fewer features: the ones it splits on first, and only one of each pair of correlated features.</p>
+  </div>
+</section>
+
 <!-- ==================== 70 ==================== -->
 <section id="s70">
-  <div class="shead"><div class="num">05</div><h2 data-ed="part8/06-glossary.html:0">Glossary</h2></div>
+  <div class="shead"><div class="num">06</div><h2 data-ed="part8/06-glossary.html:0">Glossary</h2></div>
   <div class="prose">
     <p data-ed="part8/06-glossary.html:1">Everything introduced in this part, on top of the glossaries from classes 1 to 6.</p>
   </div>
@@ -2588,6 +2637,120 @@ function c7OcRun(lam, d, B){
     P.el.addEventListener("pointercancel", function(){ down = false; });
   });
   el.addEventListener("input", draw);
+  reg(draw);
+})();
+
+
+/* ============================================================
+   05 — feature importance: the boosting model that cross-validation chose
+   in tab 03 (lambda 0.1, depth 2, 41 trees) next to class 6's random forest
+   (tab 08 there: 100 trees, m = 2, the same seeds), on the five OASIS
+   features. Impurity importance: for boosting, every tree's RSS decrease
+   added up and then turned into shares, as scikit-learn does (it matches
+   GradientBoostingRegressor exactly); for the forest, each tree's shares
+   averaged, as in class 6. Permutation importance: the rise in test MSE when
+   a feature is shuffled across the 86 test subjects, five shuffles, with
+   class 6's seed.
+   ============================================================ */
+(function(){
+  var NAMES = ["age", "sex", "education", "SES", "MMSE"], ORDER = [0, 4, 1, 2, 3], P = NAMES.length;
+  var p = mkPlot("cvGbImp", {xd:[0, 1], yd:[0, P], padL:96, padR:64, padT:8, padB:40});
+  if (!p || !C7_OC) return;
+  var seg = document.getElementById("gbImpSeg"), statsEl = document.getElementById("gbImpStats");
+  var capEl = document.getElementById("gbImpCap"), kind = "imp", R = null;
+  var L = layerToggles("gbImpLayers", [
+    {k:"gb", label:"gradient boosting (tab 03)", kind:"dot", col:"--c-model"},
+    {k:"rf", label:"random forest (class 6)",    kind:"dot", col:"--c-alt"}
+  ], function(){ draw(); });
+  c7Seg(seg, function(v){ kind = v; draw(); });
+
+  function prep(){
+    if (R) return;
+    var O = C7_OC, n = O.yr.length, nte = O.xe.length, i, j, b;
+    function shares(a){ var s = 0, k; for (k=0;k<P;k++) s += a[k]; return Array.prototype.map.call(a, function(v){ return v/s; }); }
+    function mse(pred){ var e = 0; for (var u=0;u<nte;u++){ var d = O.ye[u] - pred(O.xe[u]); e += d*d; } return e/nte; }
+    function perm(pred, base){
+      var pr = rng(6868), ix = new Int32Array(nte), out = [];
+      for (var f=0; f<P; f++){
+        var rise = 0;
+        for (var rep=0; rep<5; rep++){
+          for (i=0;i<nte;i++) ix[i] = i;
+          for (i=nte-1;i>0;i--){ var k = Math.floor(pr()*(i+1)), t = ix[i]; ix[i] = ix[k]; ix[k] = t; }
+          var e = 0;
+          for (i=0;i<nte;i++){ var row = O.xe[i].slice(); row[f] = O.xe[ix[i]][f]; var d = O.ye[i] - pred(row); e += d*d; }
+          rise += e/nte - base;
+        }
+        out.push(rise/5);
+      }
+      return out;
+    }
+    /* the boosting model, grown as c7Boost grows it, keeping each tree's RSS decreases */
+    var lam = 0.1, D = c6Data(O.xr, O.yr), F = new Float64Array(n), f0 = mean(O.yr), gbT = [], raw = new Float64Array(P), first = 0, all = 0;
+    for (i=0;i<n;i++) F[i] = f0;
+    for (b=0; b<41; b++){
+      var r = new Float64Array(n);
+      for (i=0;i<n;i++) r[i] = O.yr[i] - F[i];
+      D.y = r;
+      var ti = new Float64Array(P), T = c6Grow(D, {maxDepth: 2, imp: ti}), tot = 0;
+      for (i=0;i<n;i++) F[i] += lam*c6Pred(T, O.xr[i]);
+      for (j=0;j<P;j++){ raw[j] += ti[j]; tot += ti[j]; }
+      all += tot; if (b < 10) first += tot;
+      gbT.push(T);
+    }
+    function gbPred(x){ var s = f0; for (var t=0;t<gbT.length;t++) s += lam*c6Pred(gbT[t], x); return s; }
+    /* class 6's forest */
+    var Dd = c6Data(O.xr, O.yr), fimp = new Float64Array(P), rfT = [];
+    for (b=0; b<100; b++){
+      var rr = rng(7700 + b), w = new Float64Array(n), tf = new Float64Array(P), tt = 0;
+      for (i=0;i<n;i++) w[Math.floor(rr()*n)] += 1;
+      var Tf = c6Grow(Dd, {w: w, m: 2, rng: rr, imp: tf});
+      for (j=0;j<P;j++) tt += tf[j];
+      if (tt > 0) for (j=0;j<P;j++) fimp[j] += tf[j]/tt;
+      rfT.push(Tf);
+    }
+    function rfPred(x){ var s = 0; for (var t=0;t<rfT.length;t++) s += c6Pred(rfT[t], x); return s/rfT.length; }
+    var gm = mse(gbPred), rm = mse(rfPred);
+    R = { gb: {imp: shares(raw), perm: perm(gbPred, gm), mse: gm},
+          rf: {imp: shares(fimp), perm: perm(rfPred, rm), mse: rm}, first10: first/all };
+  }
+
+  function draw(){
+    if (!c7Shown(p)) return;
+    prep();
+    var ctx = p.ctx, vmax = 1e-9, imp = kind === "imp";
+    var shown = [["gb", "--c-model", 0.17], ["rf", "--c-alt", -0.17]].filter(function(m){ return L.on(m[0]); });
+    shown.forEach(function(m){ R[m[0]][kind].forEach(function(v){ vmax = Math.max(vmax, v); }); });
+    var xt = ticks(0, vmax, 4);
+    p.dom([0, Math.max(vmax, xt[xt.length - 1])*1.02], [0, P]);
+    p.sync(); p.frame();
+    p.grid(xt, null);
+    var h = Math.abs(p.y(0.14) - p.y(0));
+    ORDER.forEach(function(j, k){
+      var yc = P - k - 0.5;
+      ctx.fillStyle = col("--ink"); ctx.font = '12.5px "IBM Plex Mono", monospace';
+      ctx.textAlign = "right"; ctx.textBaseline = "middle"; ctx.fillText(NAMES[j], p.L - 8, p.y(yc));
+      /* boosting just above the row's centre, the forest just below */
+      shown.forEach(function(m){
+        var v = R[m[0]][kind][j], X0 = p.x(0), X1 = p.x(Math.max(0, v)), Y = p.y(yc + m[2]);
+        ctx.fillStyle = alpha(col(m[1]), .85);
+        ctx.fillRect(X0, Y - h, Math.max(1, X1 - X0), 2*h);
+        ctx.fillStyle = col("--ink-soft"); ctx.font = '11.5px "IBM Plex Mono", monospace'; ctx.textAlign = "left";
+        ctx.fillText(imp ? (100*v).toFixed(1) + "%" : v.toFixed(2), X1 + 5, Y);
+      });
+    });
+    p.axes({xt: xt, xlabel: imp ? "share of the drop in training error" : "rise in test MSE when shuffled",
+            fmt: imp ? function(v){ return (100*v).toFixed(0) + "%"; } : function(v){ return String(Math.round(v*10)/10); }});
+
+    statsEl.innerHTML =
+      c6Row("model", "test MSE, gradient boosting", fmt(R.gb.mse, 2)) +
+      c6Row("alt",   "test MSE, random forest", fmt(R.rf.mse, 2)) +
+      c6Row("plain", "boosting's first 10 trees: their share of its drop in error", Math.round(100*R.first10) + "%");
+    capEl.innerHTML = imp
+      ? "<strong>Impurity importance:</strong> each feature's share of the drop in training error from all the splits on it. Boosting gives age " +
+        Math.round(100*R.gb.imp[0]) + "% of it, and the forest " + Math.round(100*R.rf.imp[0]) + "%."
+      : "<strong>Permutation importance:</strong> how much each model's test MSE rises when a feature is shuffled across the 86 test subjects, averaged over five shuffles. " +
+        "Unshuffled, the test MSE is " + fmt(R.gb.mse, 2) + " for boosting and " + fmt(R.rf.mse, 2) + " for the forest.";
+  }
   reg(draw);
 })();
 
