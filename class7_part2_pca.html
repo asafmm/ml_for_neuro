@@ -321,6 +321,8 @@ input[type=range]::-moz-range-thumb{
 .lay i.sw.ring{background:transparent;border:1.5px solid;border-radius:50%}
 /* a class told apart by shape rather than colour */
 .lay i.sw.tri{border-radius:0;clip-path:polygon(50% 0,100% 100%,0 100%);width:13px;height:12px}
+/* an X, for centroids */
+.lay i.sw.cross{border-radius:0;clip-path:polygon(0 18%,18% 0,50% 32%,82% 0,100% 18%,68% 50%,100% 82%,82% 100%,50% 68%,18% 100%,0 82%,32% 50%)}
 .lay i.sw.ln{height:0;width:15px;border-top:2.5px solid;border-radius:0}
 .lay i.sw.dash{height:0;width:15px;border-top:2px dashed;border-radius:0}
 /* a pale band on the plot: the outline keeps its swatch visible in the legend */
@@ -835,21 +837,33 @@ section.tabpanel{padding:2.6rem 0 0}
   </div>
 
   <div class="eq">
-    <span class="m">s<sub>i1</sub></span> = <span class="m">l<sub>11</sub></span><span class="m">x<sub>i1</sub></span> + <span class="m">l<sub>12</sub></span><span class="m">x<sub>i2</sub></span> + &hellip; + <span class="m">l<sub>1p</sub></span><span class="m">x<sub>ip</sub></span>,
-    &emsp;with &nbsp;<span class="m">l<sub>11</sub></span><sup>2</sup> + <span class="m">l<sub>12</sub></span><sup>2</sup> + &hellip; + <span class="m">l<sub>1p</sub></span><sup>2</sup> = 1
+    <span class="m">s<sub>i1</sub></span> = <span class="m">l<sub>11</sub></span><span class="m">x<sub>i1</sub></span> + <span class="m">l<sub>21</sub></span><span class="m">x<sub>i2</sub></span> + &hellip; + <span class="m">l<sub>p1</sub></span><span class="m">x<sub>ip</sub></span>
   </div>
 
   <div class="prose">
-    <p data-ed="part9/01-principal-components.html:8">The weights <span class="m">l</span> are the <strong>loadings</strong>. Together they make PC1's <strong>loading vector</strong>, (<span class="m">l<sub>11</sub></span>,&nbsp;<span class="m">l<sub>12</sub></span>,&nbsp;&hellip;,&nbsp;<span class="m">l<sub>1p</sub></span>), which points along the line. Its length is 1, like the original axes: the left IP0 axis is (1, 0).
+    <p data-ed="part9/01-principal-components.html:8">The weights <span class="m">l</span> are the <strong>loadings</strong>, and PCA chooses them to make the variance of the scores as large as possible:</p>
+  </div>
+
+  <div class="eq">
+    <span class="sum"><span class="lim">&nbsp;</span><span class="sig" style="font-size:1.05em">max</span><span class="lim" style="font-size:.72em"><span class="m">l</span><sub>11</sub>,&hellip;,<span class="m">l</span><sub>p1</sub></span></span>
+    <span class="frac"><span>1</span><span><span class="m">n</span></span></span>
+    <span class="sum"><span class="lim">n</span><span class="sig">&Sigma;</span><span class="lim">i=1</span></span>
+    <span class="m">s<sub>i1</sub></span><sup>2</sup>
+    &emsp;such that &nbsp;<span class="m">l<sub>11</sub></span><sup>2</sup> + <span class="m">l<sub>21</sub></span><sup>2</sup> + &hellip; + <span class="m">l<sub>p1</sub></span><sup>2</sup> = 1
+  </div>
+
+  <div class="prose">
+    <p data-ed="part9/01-principal-components.html:9">The scores have mean 0, so the mean of their squares is their variance. Without the constraint it could grow without limit: multiplying every loading by 10 multiplies the variance by 100.
+      <br>Together, the loadings make PC1's <strong>loading vector</strong>, (<span class="m">l<sub>11</sub></span>,&nbsp;<span class="m">l<sub>21</sub></span>,&nbsp;&hellip;,&nbsp;<span class="m">l<sub>p1</sub></span>), which points along the line. Its length is 1, like the original axes: the left IP0 axis is (1, 0).
       <br>Here <span class="m">p</span> = 2, and the loading vector is (0.68,&nbsp;0.73): PC1 adds up the two hemispheres, almost equally, so it measures the overall thickness of IP0.</p>
-    <p data-ed="part9/01-principal-components.html:9">The <strong>second principal component</strong> (PC2) is the position along the direction of most variance at right angles to the first. In two dimensions only one direction is left, close to the other diagonal, with loading vector (&minus;0.73,&nbsp;0.68). PC2 is the difference between the hemispheres, and it keeps the other 18%.</p>
-    <p data-ed="part9/01-principal-components.html:10">With <span class="m">p</span> features there are up to <span class="m">p</span> components (or <span class="m">n</span> &minus; 1, if that is smaller). The direction of each one is at right angles to all the ones before it, and each keeps less of the variance.</p>
-    <p data-ed="part9/01-principal-components.html:11">In scikit-learn, watch for the names: the loading vectors are called <em>components_</em>, and <em>transform</em> gives the scores.</p>
+    <p data-ed="part9/01-principal-components.html:10">The <strong>second principal component</strong> (PC2) is the position along the direction of most variance at right angles to the first. In two dimensions only one direction is left, close to the other diagonal, with loading vector (&minus;0.73,&nbsp;0.68). PC2 is the difference between the hemispheres, and it keeps the other 18%.</p>
+    <p data-ed="part9/01-principal-components.html:11">With <span class="m">p</span> features there are up to <span class="m">p</span> components (or <span class="m">n</span> &minus; 1, if that is smaller). The direction of each one is at right angles to all the ones before it, and each keeps less of the variance.</p>
+    <p data-ed="part9/01-principal-components.html:12">In scikit-learn, watch for the names: the loading vectors are called <em>components_</em>, and <em>transform</em> gives the scores.</p>
   </div>
 
   <div class="key">
-    <div class="lbl" data-ed="part9/01-principal-components.html:12">Key idea</div>
-    <p data-ed="part9/01-principal-components.html:13">PCA replaces the features with new ones, the principal components: weighted sums of the original features, with the loadings as weights. PC1 is the weighted sum with the most variance; each next component has the most of what is left, along a direction at right angles to the ones before.</p>
+    <div class="lbl" data-ed="part9/01-principal-components.html:13">Key idea</div>
+    <p data-ed="part9/01-principal-components.html:14">PCA replaces the features with new ones, the principal components: weighted sums of the original features, with the loadings as weights. PC1 is the weighted sum with the most variance; each next component has the most of what is left, along a direction at right angles to the ones before.</p>
   </div>
 </section>
 
@@ -929,15 +943,24 @@ section.tabpanel{padding:2.6rem 0 0}
 <section id="s83">
   <div class="shead"><div class="num">04</div><h2 data-ed="part9/03-how-many-components.html:0">How many components?</h2></div>
   <div class="prose">
-    <p data-ed="part9/03-how-many-components.html:1">Each component keeps a share of the total variance, its <strong>proportion of variance explained</strong> (PVE). The PVEs of all the components add up to 1, and each component keeps less than the one before it.
+    <p data-ed="part9/03-how-many-components.html:1">Each component keeps a share of the total variance, its <strong>proportion of variance explained</strong> (PVE). For the first component:</p>
+  </div>
+
+  <div class="eq">
+    PVE of PC1 =
+    <span class="frac"><span>Var(PC1)</span><span><span class="sum"><span class="lim">&nbsp;</span><span class="sig">&Sigma;</span><span class="lim">j</span></span> Var(<span class="m">X<sub>j</sub></span>)</span></span>
+  </div>
+
+  <div class="prose">
+    <p data-ed="part9/03-how-many-components.html:2">The PVEs of all the components add up to 1, and each component keeps less than the one before it.
       <br>So how many components should we keep?</p>
-    <p data-ed="part9/03-how-many-components.html:2">Let's take a real high-dimensional case: the thickness of all 360 cortical regions of ABIDE (class 5), standardized, in the 260 participants.</p>
+    <p data-ed="part9/03-how-many-components.html:3">Let's take a real high-dimensional case: the thickness of all 360 cortical regions of ABIDE (class 5), standardized, in the 260 participants.</p>
   </div>
 
   <div class="panel">
     <div class="panel-bar">
-      <div class="t" data-ed="part9/03-how-many-components.html:3">Variance kept, one component at a time</div>
-      <div class="hint" data-ed="part9/03-how-many-components.html:4">slide <span class="m">M</span></div>
+      <div class="t" data-ed="part9/03-how-many-components.html:4">Variance kept, one component at a time</div>
+      <div class="hint" data-ed="part9/03-how-many-components.html:5">slide <span class="m">M</span></div>
     </div>
     <div class="panel-body panel-split">
       <div>
@@ -953,23 +976,23 @@ section.tabpanel{padding:2.6rem 0 0}
           <input type="range" id="scM" min="1" max="120" value="1" step="1">
         </div>
         <div class="stats" id="scStats"></div>
-        <p class="notecap" data-ed="part9/03-how-many-components.html:5">Left: the PVE of each of the first 40 components, the <strong>scree plot</strong>.
+        <p class="notecap" data-ed="part9/03-how-many-components.html:6">Left: the PVE of each of the first 40 components, the <strong>scree plot</strong>.
           <br>Right: the PVE of the first <span class="m">M</span> components together (the cumulative PVE), up to 120 of the 259. The dashed levels mark 80% and 90%.</p>
       </div>
     </div>
   </div>
 
   <div class="prose">
-    <p data-ed="part9/03-how-many-components.html:6">PC1 alone keeps 35.7% of the variance of 360 regions. All its loadings have the same sign: PC1 is the overall thickness of the cortex, which falls with age (<span class="m">r</span> = &minus;0.64 between PC1 and age, although PCA never saw age).
+    <p data-ed="part9/03-how-many-components.html:7">PC1 alone keeps 35.7% of the variance of 360 regions. All its loadings have the same sign: PC1 is the overall thickness of the cortex, which falls with age (<span class="m">r</span> = &minus;0.64 between PC1 and age, although PCA never saw age).
       <br>After it, each component adds little: 6.2%, 3.8%, 2.3%, &hellip;
       <br>Keeping 80% of the variance takes 59 components, and 90% takes 101.</p>
-    <p data-ed="part9/03-how-many-components.html:7">There is no single right answer. A common rule is to look for the <strong>elbow</strong> of the scree plot, where the curve flattens out: here right after the first component, or after the first few.
+    <p data-ed="part9/03-how-many-components.html:8">There is no single right answer. A common rule is to look for the <strong>elbow</strong> of the scree plot, where the curve flattens out: here right after the first component, or after the first few.
       <br>When the components feed a model, we can choose their number by cross-validation.</p>
   </div>
 
   <div class="key">
-    <div class="lbl" data-ed="part9/03-how-many-components.html:8">Key idea</div>
-    <p data-ed="part9/03-how-many-components.html:9">Each component explains a share of the variance (its PVE), in decreasing order. The scree plot shows where the shares stop being worth keeping; when the components feed a model, cross-validation decides.</p>
+    <div class="lbl" data-ed="part9/03-how-many-components.html:9">Key idea</div>
+    <p data-ed="part9/03-how-many-components.html:10">Each component explains a share of the variance (its PVE), in decreasing order. The scree plot shows where the shares stop being worth keeping; when the components feed a model, cross-validation decides.</p>
   </div>
 </section>
 
@@ -997,8 +1020,16 @@ section.tabpanel{padding:2.6rem 0 0}
 
   <div class="crosslink">
     <div>
-      <div class="cl-t" data-ed="part9/05-glossary.html:26">Part 1: Boosting</div>
-      <p class="cl-d" data-ed="part9/05-glossary.html:27">Boosting, gradient boosting and its hyperparameters, loss functions and their gradients, and feature importance.</p>
+      <div class="cl-t" data-ed="part9/05-glossary.html:26">Class 8: PCA and clustering</div>
+      <p class="cl-d" data-ed="part9/05-glossary.html:27">PCA continued, principal component regression, then clustering: what it is for, K-means, and hierarchical clustering.</p>
+    </div>
+    <a href="class8_pca_clustering.html" data-local="class8_pca_clustering.html">On to class 8 &rarr;</a>
+  </div>
+
+  <div class="crosslink">
+    <div>
+      <div class="cl-t" data-ed="part9/05-glossary.html:28">Part 1: Boosting</div>
+      <p class="cl-d" data-ed="part9/05-glossary.html:29">Boosting, gradient boosting and its hyperparameters, loss functions and their gradients, and feature importance.</p>
     </div>
     <a href="class7_part1_boosting.html" data-local="class7_part1_boosting.html">Back to part 1 &rarr;</a>
   </div>
@@ -1461,7 +1492,7 @@ function mk3d(id, height){
 
 /* ---------- layer toggles ----------
    layerToggles("hostId", [{k,label,kind,col,on}], redraw)
-   kind: "dot" | "tri" | "ring" | "ln" | "dash"   col: a CSS custom property name.
+   kind: "dot" | "tri" | "cross" | "ring" | "ln" | "dash"   col: a CSS custom property name.
    ring (optional): a second property that outlines a "dot" or "tri" swatch.
    Returns { on(key) } so a draw function can ask what to render. */
 function layerToggles(hostId, spec, onChange){

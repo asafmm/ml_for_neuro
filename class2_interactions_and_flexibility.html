@@ -321,6 +321,8 @@ input[type=range]::-moz-range-thumb{
 .lay i.sw.ring{background:transparent;border:1.5px solid;border-radius:50%}
 /* a class told apart by shape rather than colour */
 .lay i.sw.tri{border-radius:0;clip-path:polygon(50% 0,100% 100%,0 100%);width:13px;height:12px}
+/* an X, for centroids */
+.lay i.sw.cross{border-radius:0;clip-path:polygon(0 18%,18% 0,50% 32%,82% 0,100% 18%,68% 50%,100% 82%,82% 100%,50% 68%,18% 100%,0 82%,32% 50%)}
 .lay i.sw.ln{height:0;width:15px;border-top:2.5px solid;border-radius:0}
 .lay i.sw.dash{height:0;width:15px;border-top:2px dashed;border-radius:0}
 /* a pale band on the plot: the outline keeps its swatch visible in the legend */
@@ -1918,7 +1920,7 @@ function mk3d(id, height){
 
 /* ---------- layer toggles ----------
    layerToggles("hostId", [{k,label,kind,col,on}], redraw)
-   kind: "dot" | "tri" | "ring" | "ln" | "dash"   col: a CSS custom property name.
+   kind: "dot" | "tri" | "cross" | "ring" | "ln" | "dash"   col: a CSS custom property name.
    ring (optional): a second property that outlines a "dot" or "tri" swatch.
    Returns { on(key) } so a draw function can ask what to render. */
 function layerToggles(hostId, spec, onChange){
