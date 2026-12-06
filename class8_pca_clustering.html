@@ -660,8 +660,9 @@ section.tabpanel{padding:2.6rem 0 0}
     <a href="#s91"><span class="n">05</span><span>Principal component regression</span></a>
     <a href="#s95"><span class="n">06</span><span>Clustering</span></a>
     <a href="#s92"><span class="n">07</span><span>K-means clustering</span></a>
-    <a href="#s94"><span class="n">08</span><span>Hierarchical clustering</span></a>
-    <a href="#s90"><span class="n">09</span><span>Glossary</span></a>
+    <a href="#s93"><span class="n">08</span><span>Silhouette</span></a>
+    <a href="#s94"><span class="n">09</span><span>Hierarchical clustering</span></a>
+    <a href="#s90"><span class="n">10</span><span>Glossary</span></a>
   </nav>
 
   <div class="rail-foot">
@@ -1166,9 +1167,66 @@ section.tabpanel{padding:2.6rem 0 0}
   </div>
 </section>
 
+<!-- ==================== 93 ==================== -->
+<section id="s93">
+  <div class="shead"><div class="num">08</div><h2 data-ed="part10/06-silhouette.html:0">Silhouette</h2></div>
+  <div class="prose">
+    <p data-ed="part10/06-silhouette.html:1">In K-means we need to determine&nbsp;<span class="m">k</span> in advance, but in real settings we do not know how many groups there are. So how do we choose <span class="m">k</span>?</p>
+    <p data-ed="part10/06-silhouette.html:2">The within-cluster variation <span class="m">W</span> cannot choose it because it always decreases as <span class="m">k</span> grows. When <span class="m">k</span> = <span class="m">n</span> we get <span class="m">W</span> = 0, just like training error in KNN with <span class="m">K</span> = 1.</p>
+    <p data-ed="part10/06-silhouette.html:3">Instead, we can calculate the <strong>silhouette. </strong>It looks at each point and calculates:<br><span class="m">a</span> - its average distance to the other points of its own cluster,<br><span class="m">b</span> - its average distance to the points of the nearest other cluster.</p>
+  </div>
+
+  <div class="eq">
+    silhouette =
+    <span class="frac"><span><span class="m">b</span> &minus; <span class="m">a</span></span><span>max(<span class="m">a</span>, <span class="m">b</span>)</span></span>
+  </div>
+
+  <div class="prose">
+    <p data-ed="part10/06-silhouette.html:4">Silhouette is close to 1 for a point deep inside its cluster, it is near 0 for one on the border between two clusters, and negative for one that is closer to another cluster than to its own.
+      <br>The mean over all the sample points rates the whole clustering (<em>silhouette_score</em> in scikit-learn), and we choose the <span class="m">k</span> where it is highest.</p>
+  </div>
+
+  <div class="panel">
+    <div class="panel-bar">
+      <div class="t" data-ed="part10/06-silhouette.html:5">Choosing <span class="m">k</span></div>
+      <div class="hint" data-ed="part10/06-silhouette.html:6">slide <span class="m">k</span></div>
+    </div>
+    <div class="panel-body panel-split">
+      <div>
+        <div class="panel-duo">
+          <div><canvas id="cvKk" class="cv" height="340"></canvas></div>
+          <div><canvas id="cvKkS" class="cv" height="340"></canvas></div>
+        </div>
+        <p class="notecap" id="kkCap"></p>
+      </div>
+      <div class="ctl">
+        <div class="ctl-row">
+          <label><span>clusters, <span class="m">k</span></span> <span class="v" id="kkKv">1</span></label>
+          <input type="range" id="kkK" min="1" max="8" value="1" step="1">
+        </div>
+        <div class="stats" id="kkStats"></div>
+        <p class="notecap" data-ed="part10/06-silhouette.html:7">Left: the 150 samples of the K-means tab, split by K-means into <span class="m">k</span> clusters (the best of 10 random starts). The numbered discs are the centroids, and the lines the borders between the clusters: each sample belongs to its closest centroid.
+          <br>Right: the mean silhouette for every <span class="m">k</span>.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="prose">
+    <p data-ed="part10/06-silhouette.html:8">With two clusters, the two bottom groups share one, and the mean silhouette is 0.643.
+      <br>With three, one cluster per group, it is highest: 0.734.
+      <br>With four, the bottom-left group is split in two. Its samples along the new border are about as close to the other half as to their own, so their silhouettes are low, and the mean falls to 0.598.</p>
+    <p data-ed="part10/06-silhouette.html:9">The silhouette is not a proof for good clustering. It just helps us to judge how much the clusters are real, because K-means always returns <span class="m">k</span> clusters whatever the data is.</p>
+  </div>
+
+  <div class="key">
+    <div class="lbl" data-ed="part10/06-silhouette.html:10">Key idea</div>
+    <p data-ed="part10/06-silhouette.html:11">Within-cluster variation always falls as <span class="m">k</span> grows, so it cannot choose <span class="m">k</span>. The silhouette compares each sample's average distance to its own cluster with its average distance to the nearest other cluster. Its mean over the samples peaks at a good <span class="m">k</span>.</p>
+  </div>
+</section>
+
 <!-- ==================== 94 ==================== -->
 <section id="s94">
-  <div class="shead"><div class="num">08</div><h2 data-ed="part10/07-hierarchical-clustering.html:0">Hierarchical clustering</h2></div>
+  <div class="shead"><div class="num">09</div><h2 data-ed="part10/07-hierarchical-clustering.html:0">Hierarchical clustering</h2></div>
   <div class="prose">
     <p data-ed="part10/07-hierarchical-clustering.html:1">K-means needs <span class="m">k</span> before it starts.&nbsp;<br>There are other forms of clustering, which do not require this.<br>The next algorithm we introduce is&nbsp;<strong>hierarchical clustering.</strong>&nbsp;It builds every cluster at once, from <span class="m">n</span> clusters down to one, as a tree.</p>
     <p data-ed="part10/07-hierarchical-clustering.html:2">For hierarchical clustering, we first need to define a distance metric between samples, such as Euclidean distance.<br><br>The process starts with every sample as a cluster of its own.&nbsp;<br>Then, it merges the two closest clusters based on their distance, again and again, until one cluster is left.<br><br>Once samples start to merge into clusters, we also need to define the distance between a sample and a cluster, and between two clusters. The rule for it is called the <strong>linkage</strong>.
@@ -1269,7 +1327,7 @@ section.tabpanel{padding:2.6rem 0 0}
 
 <!-- ==================== 90 ==================== -->
 <section id="s90">
-  <div class="shead"><div class="num">09</div><h2 data-ed="part10/08-glossary.html:0">Glossary</h2></div>
+  <div class="shead"><div class="num">10</div><h2 data-ed="part10/08-glossary.html:0">Glossary</h2></div>
   <div class="prose">
     <p data-ed="part10/08-glossary.html:1">Everything introduced today, on top of the glossaries from classes 1 to 7. The PCA terms are in the glossary of class 7, part 2.</p>
   </div>
@@ -1281,16 +1339,17 @@ section.tabpanel{padding:2.6rem 0 0}
     <div class="gitem"><div class="gt" data-ed="part10/08-glossary.html:8">centroid</div><div class="gd" data-ed="part10/08-glossary.html:9">The mean of the samples in a cluster: its center.</div></div>
     <div class="gitem"><div class="gt" data-ed="part10/08-glossary.html:10">within-cluster variation, <span class="m">W</span></div><div class="gd" data-ed="part10/08-glossary.html:11">The sum of the squared distances from each sample to its cluster's centroid. What K-means makes small.</div></div>
     <div class="gitem"><div class="gt" data-ed="part10/08-glossary.html:12">local optimum</div><div class="gd" data-ed="part10/08-glossary.html:13">A split that neither step of K-means can improve, although a better one exists. Where K-means ends depends on its random start, so it is run several times (<em>n_init</em>).</div></div>
-    <div class="gitem"><div class="gt" data-ed="part10/08-glossary.html:14">hierarchical clustering</div><div class="gd" data-ed="part10/08-glossary.html:15">Clustering by merging the two closest clusters again and again, from every sample on its own up to a single cluster.</div></div>
-    <div class="gitem"><div class="gt" data-ed="part10/08-glossary.html:16">linkage</div><div class="gd" data-ed="part10/08-glossary.html:17">The distance between two clusters, or between a sample and a cluster: the average (average linkage), the largest (complete) or the smallest (single) of the distances between their samples.</div></div>
-    <div class="gitem"><div class="gt" data-ed="part10/08-glossary.html:18">dendrogram</div><div class="gd" data-ed="part10/08-glossary.html:19">The tree of merges, each drawn at the height of the distance between the clusters it joined. Cutting it at a height gives the clusters.</div></div>
-    <div class="gitem"><div class="gt" data-ed="part10/08-glossary.html:20">distance matrix</div><div class="gd" data-ed="part10/08-glossary.html:21">The distance between every two samples, as a grid. Ordered like the leaves of a dendrogram, the clusters show up as blocks along its diagonal.</div></div>
+    <div class="gitem"><div class="gt" data-ed="part10/08-glossary.html:14">silhouette</div><div class="gd" data-ed="part10/08-glossary.html:15">For one sample, (<span class="m">b</span> &minus; <span class="m">a</span>) / max(<span class="m">a</span>, <span class="m">b</span>): its average distance to its own cluster (<span class="m">a</span>) against the nearest other cluster (<span class="m">b</span>). From &minus;1 to 1; the mean over the samples rates a clustering, and helps choose <span class="m">k</span>.</div></div>
+    <div class="gitem"><div class="gt" data-ed="part10/08-glossary.html:16">hierarchical clustering</div><div class="gd" data-ed="part10/08-glossary.html:17">Clustering by merging the two closest clusters again and again, from every sample on its own up to a single cluster.</div></div>
+    <div class="gitem"><div class="gt" data-ed="part10/08-glossary.html:18">linkage</div><div class="gd" data-ed="part10/08-glossary.html:19">The distance between two clusters, or between a sample and a cluster: the average (average linkage), the largest (complete) or the smallest (single) of the distances between their samples.</div></div>
+    <div class="gitem"><div class="gt" data-ed="part10/08-glossary.html:20">dendrogram</div><div class="gd" data-ed="part10/08-glossary.html:21">The tree of merges, each drawn at the height of the distance between the clusters it joined. Cutting it at a height gives the clusters.</div></div>
+    <div class="gitem"><div class="gt" data-ed="part10/08-glossary.html:22">distance matrix</div><div class="gd" data-ed="part10/08-glossary.html:23">The distance between every two samples, as a grid. Ordered like the leaves of a dendrogram, the clusters show up as blocks along its diagonal.</div></div>
   </div>
 
   <div class="crosslink">
     <div>
-      <div class="cl-t" data-ed="part10/08-glossary.html:22">Class 7: PCA</div>
-      <p class="cl-d" data-ed="part10/08-glossary.html:23">Unsupervised learning: the directions in which subjects differ most, loadings and scaling, how many components to keep, and the PCA glossary.</p>
+      <div class="cl-t" data-ed="part10/08-glossary.html:24">Class 7: PCA</div>
+      <p class="cl-d" data-ed="part10/08-glossary.html:25">Unsupervised learning: the directions in which subjects differ most, loadings and scaling, how many components to keep, and the PCA glossary.</p>
     </div>
     <a href="class7_part2_pca.html" data-local="class7_part2_pca.html">Back to class 7 &rarr;</a>
   </div>
@@ -1298,7 +1357,7 @@ section.tabpanel{padding:2.6rem 0 0}
   <footer>
     Machine Learning for Neuroscience &middot; 1501.1027 &middot; Semester A, 5787<br>
     Course text: James, Witten, Hastie &amp; Tibshirani, <em>An Introduction to Statistical Learning with Applications in Python</em> (2023). Chapter 12.2 covers PCA, 6.3.1 principal component regression, and 12.4 clustering.<br>
-    Data: cortical thickness and age from ABIDE II (Di Martino et al., 2017, <em>Sci Data</em>), and age, sex, education, socioeconomic status and MMSE from OASIS-1 (Marcus et al., 2007, <em>J Cogn Neurosci</em>). Spike shape, firing rate and dendrite type of 1,819 mouse neurons from the Allen Cell Types Database (Allen Institute for Brain Science, 2015, <a href="https://celltypes.brain-map.org" target="_blank" rel="noopener">celltypes.brain-map.org</a>). The fish and the points of the K-means and hierarchical clustering tabs are simulated, as is the figure at the top of the page.<br>
+    Data: cortical thickness and age from ABIDE II (Di Martino et al., 2017, <em>Sci Data</em>), and age, sex, education, socioeconomic status and MMSE from OASIS-1 (Marcus et al., 2007, <em>J Cogn Neurosci</em>). Spike shape, firing rate and dendrite type of 1,819 mouse neurons from the Allen Cell Types Database (Allen Institute for Brain Science, 2015, <a href="https://celltypes.brain-map.org" target="_blank" rel="noopener">celltypes.brain-map.org</a>). The fish and the points of the K-means, silhouette and hierarchical clustering tabs are simulated, as is the figure at the top of the page.<br>
     Cited: Ahlqvist et al. (2018), <em>Lancet Diabetes Endocrinol</em>, on five subtypes of adult-onset diabetes; Gouwens et al. (2019), <em>Nat Neurosci</em>, on 17 types of neurons in the Allen data.
   </footer>
 </section>
@@ -3217,7 +3276,7 @@ function c8Story(L, tru, k){
 
 
 /* ============================================================
-   THE POINTS of tabs 07 and 08: 150 simulated samples with two features,
+   THE POINTS of tabs 07 to 09: 150 simulated samples with two features,
    50 from each of three groups. Two groups sit close together at the
    bottom, centered on (2.5, 3.0) and (5.8, 2.4) with an SD of 0.6, and the
    third, wider one at the top, centered on (6.0, 7.6) with SDs of 0.9
@@ -3543,7 +3602,153 @@ var C8_PTS = (function(){
 
 
 /* ============================================================
-   08 — hierarchical clustering, first on eight made-up points. A slider
+   08 — the silhouette: K-means at every k from 1 to 8 (the best of 10
+   random starts), the borders between its clusters, and its mean
+   silhouette. No colors here: clusters are told apart by the borders and
+   the numbered centroids, so any k reads the same. (Back from the
+   clustering metrics tab dropped on 2026-12-06, without its W elbow.)
+   ============================================================ */
+/* the mean silhouette of a clustering into k clusters. A point alone in its
+   cluster counts as 0, as in scikit-learn. */
+function c8Sil(D, L, k){
+  var n = L.length, tot = 0, i, j, c;
+  for (i=0;i<n;i++){
+    var sum = new Float64Array(k), cnt = new Float64Array(k), own = L[i];
+    for (j=0;j<n;j++){ if (j === i) continue; sum[L[j]] += D[i][j]; cnt[L[j]]++; }
+    if (!cnt[own]) continue;
+    var a = sum[own]/cnt[own], b = Infinity;
+    for (c=0;c<k;c++) if (c !== own && cnt[c]) b = Math.min(b, sum[c]/cnt[c]);
+    tot += (b - a)/Math.max(a, b);
+  }
+  return tot/n;
+}
+/* The borders between the clusters of a set of centroids, as segments
+   inside the box [x0, x1, y0, y1]: for every two centroids, the part of the
+   line halfway between them that is no closer to any other centroid. */
+function c8Borders(C, box){
+  var segs = [], k = C.length, i, j, l, A, span;
+  for (i=0;i<k;i++) for (j=i+1;j<k;j++){
+    var m = [(C[i][0] + C[j][0])/2, (C[i][1] + C[j][1])/2], d = [C[i][1] - C[j][1], C[j][0] - C[i][0]];
+    /* the inside of the box, then: no closer to any other centroid l than to i */
+    A = [[[-1, 0], -box[0]], [[1, 0], box[1]], [[0, -1], -box[2]], [[0, 1], box[3]]];
+    for (l=0;l<k;l++) if (l !== i && l !== j)
+      A.push([[2*(C[l][0] - C[i][0]), 2*(C[l][1] - C[i][1])],
+              C[l][0]*C[l][0] + C[l][1]*C[l][1] - C[i][0]*C[i][0] - C[i][1]*C[i][1]]);
+    span = c8Clip(m, d, A);
+    if (span) segs.push([m[0] + span[0]*d[0], m[1] + span[0]*d[1], m[0] + span[1]*d[0], m[1] + span[1]*d[1]]);
+  }
+  return segs;
+}
+/* the range of t for which m + t d keeps a . (m + t d) <= b for every [a, b]
+   in A, or null if there is none */
+function c8Clip(m, d, A){
+  var lo = -Infinity, hi = Infinity;
+  for (var q=0;q<A.length;q++){
+    var a = A[q][0], ad = a[0]*d[0] + a[1]*d[1], rest = A[q][1] - (a[0]*m[0] + a[1]*m[1]);
+    if (Math.abs(ad) < 1e-12){ if (rest < 0) return null; continue; }
+    if (ad > 0) hi = Math.min(hi, rest/ad); else lo = Math.max(lo, rest/ad);
+  }
+  return lo < hi ? [lo, hi] : null;
+}
+(function(){
+  var KMAX = 8;
+  var p = mkPlot("cvKk",  {xd:[-1, 1], yd:[-1, 1], padL:52, padR:16, padB:40, padT:14});
+  var u = mkPlot("cvKkS", {xd:[0.5, KMAX + 0.5], yd:[0, 1], padL:52, padR:16, padB:40, padT:12});
+  if (!p || !u) return;
+  var S = C8_PTS, X = S.X;
+  var el = document.getElementById("kkK"), lb = document.getElementById("kkKv");
+  var statsEl = document.getElementById("kkStats"), capEl = document.getElementById("kkCap");
+  var WORD = ["no", "one", "two", "three"];
+  var R = null;
+  function prep(){
+    if (R) return;
+    var D = c8Dist(X), r = rng(4242), out = [], k, s;
+    for (k=1;k<=KMAX;k++){
+      var best = null;
+      for (s=0;s<10;s++){ var o = c8Kmeans(X, k, r); if (!best || o.W < best.W) best = o; }
+      /* number the clusters from left to right */
+      var ord = best.C.map(function(c, j){ return j; }).sort(function(a, b){ return best.C[a][0] - best.C[b][0]; });
+      var rank = []; ord.forEach(function(j, m){ rank[j] = m; });
+      best.C = ord.map(function(j){ return best.C[j]; });
+      best.L = best.L.map(function(c){ return rank[c]; });
+      best.share = best.W/S.tss;
+      best.sil = k > 1 ? c8Sil(D, best.L, k) : NaN;
+      best.story = c8Story(best.L, S.tru, k);
+      out.push(best);
+    }
+    R = out;
+  }
+  /* what a clustering does to the three groups, in words */
+  function say(T){
+    var bits = [];
+    T.mixed.forEach(function(m){ bits.push(c8Both(m.who) + " share a cluster"); });
+    if (T.split.length === 1) bits.push(C8_GROUP[T.split[0].n] + " is split between " + WORD[T.split[0].cs.length] + " clusters");
+    else if (T.split.length === 3) bits.push("all three groups are split between clusters");
+    else if (T.split.length > 1) bits.push(WORD[T.split.length] + " groups are split between clusters");
+    var t = bits.length ? bits.join(", and ") : "one cluster per group";
+    return t.charAt(0).toUpperCase() + t.slice(1);
+  }
+
+  function draw(){
+    var k = +el.value;
+    lb.textContent = k;
+    if (!c7pShown(p)) return;
+    prep();
+    var F = R[k-1], ctx = p.ctx, j;
+    statsEl.innerHTML =
+      c7pRow("plain", "within-cluster variation <span class=\"m\">W</span>, share of the total", c7pPct(F.share)) +
+      c7pRow("model", "mean silhouette", k > 1 ? fmt(F.sil, 3) : "&ndash;");
+    capEl.innerHTML = k === 1
+      ? "<strong>One cluster:</strong> every sample is in the same cluster. The silhouette needs a second cluster to compare with."
+      : "<strong>" + k + " clusters:</strong> " + say(F.story) + ". The mean silhouette is " + fmt(F.sil, 3) + ".";
+
+    /* ---- the samples, the borders and the centroids ---- */
+    p.sync();
+    c7pSquare(p, 4.5, 4.8, 3.9, 4.3);
+    p.frame();
+    var xt = ticks(p.o.xd[0], p.o.xd[1], 7), yt = ticks(p.o.yd[0], p.o.yd[1], 5);
+    p.grid(xt, yt);
+    p.dots(X, {r:3.6, color: alpha(col("--c-data"), .5), ring: alpha(col("--surface"), .8)});
+    ctx.save(); p.clip();
+    ctx.strokeStyle = col("--ink-soft"); ctx.lineWidth = 2; ctx.lineCap = "round";
+    c8Borders(F.C, [p.o.xd[0], p.o.xd[1], p.o.yd[0], p.o.yd[1]]).forEach(function(sg){
+      ctx.beginPath(); ctx.moveTo(p.x(sg[0]), p.y(sg[1])); ctx.lineTo(p.x(sg[2]), p.y(sg[3])); ctx.stroke();
+    });
+    p.unclip(); ctx.restore();
+    F.C.forEach(function(c, m){
+      var Xp = p.x(c[0]), Yp = p.y(c[1]);
+      ctx.save();
+      ctx.beginPath(); ctx.arc(Xp, Yp, 10, 0, 6.2832);
+      ctx.fillStyle = col("--surface"); ctx.fill();
+      ctx.strokeStyle = col("--ink"); ctx.lineWidth = 2; ctx.stroke();
+      ctx.fillStyle = col("--ink"); ctx.font = '600 12px "IBM Plex Mono", monospace';
+      ctx.textAlign = "center"; ctx.textBaseline = "middle"; ctx.fillText(String(m + 1), Xp, Yp + 0.5);
+      ctx.restore();
+    });
+    p.axes({xt: xt, yt: yt, xlabel: "feature 1", ylabel: "feature 2", fmt: function(v){ return String(v); }});
+
+    /* ---- the mean silhouette against k ---- */
+    var ks = [], pts = [], c2 = u.ctx, color = col("--c-model");
+    for (j=1;j<=KMAX;j++){ ks.push(j); if (j > 1) pts.push([j, R[j-1].sil]); }
+    u.sync(); u.frame();
+    u.grid(ks, [0, 0.25, 0.5, 0.75, 1]);
+    u.seg(k, 0, k, 1, {color: col("--ink-soft"), w:1.3, dash:[5, 4]});
+    c2.save(); u.clip(); c2.beginPath();
+    pts.forEach(function(pt, m){ var Xp = u.x(pt[0]), Yp = u.y(pt[1]); if (m) c2.lineTo(Xp, Yp); else c2.moveTo(Xp, Yp); });
+    c2.strokeStyle = color; c2.lineWidth = 2.2; c2.lineJoin = "round"; c2.stroke();
+    u.unclip(); c2.restore();
+    u.dots(pts, {r:3.4, color: color});
+    if (k > 1) u.dots([[k, F.sil]], {r:6, color: color, ring: col("--surface")});
+    u.axes({xt: ks, yt: [0, 0.25, 0.5, 0.75, 1], xlabel: "clusters, k", ylabel: "mean silhouette",
+            fmt: function(v){ return String(v); }, fmtY: function(v){ return v === 0 || v === 1 ? String(v) : v.toFixed(2); }});
+  }
+  el.addEventListener("input", draw);
+  reg(draw);
+})();
+
+
+/* ============================================================
+   09 — hierarchical clustering, first on eight made-up points. A slider
    steps through the merges: the plot shades the clusters so far and the
    dendrogram grows beside it, the newest merge in orange in both, and the
    dashed cut sits between the last merge and the next. Below them, the
@@ -3729,7 +3934,7 @@ var C8_PTS = (function(){
 
 
 /* ============================================================
-   08, continued — hierarchical clustering of the first 36 of the 150
+   09, continued — hierarchical clustering of the first 36 of the 150
    points: average linkage on their two features, the dendrogram with a cut
    that gives k clusters, and the distance matrix, in random order or in
    the order of the dendrogram's leaves, where the clusters are blocks.
