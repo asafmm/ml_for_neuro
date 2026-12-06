@@ -285,7 +285,7 @@ input[type=range]::-moz-range-thumb{
 .stat.valid{border-left-color:var(--c-val-line)} .stat.valid .val{color:var(--c-val-ink)}
 .stat.plain .val{color:var(--ink)}
 
-/* One category's coefficients, with the category's colour down the side. The
+/* One category's coefficients, with the category's color down the side. The
    baseline's box is dashed, like its line on the plot, and has no sliders. */
 .coefset{
   display:flex;flex-direction:column;gap:.4rem;padding:.55rem .65rem;
@@ -305,7 +305,7 @@ input[type=range]::-moz-range-thumb{
 .legend i.dash{height:0;border-top:2px dashed var(--ink-faint);border-radius:0;width:14px}
 /* ------------------------------------------------------------------
    Layer toggles: a legend you can switch off. Each row doubles as the
-   key for its figure, so the colour beside the label is the colour on
+   key for its figure, so the color beside the label is the color on
    the plot. Built by layerToggles() in core.js.
    ------------------------------------------------------------------ */
 .layers{display:flex;flex-wrap:wrap;gap:.32rem .95rem;margin:.7rem 0 0}
@@ -319,7 +319,7 @@ input[type=range]::-moz-range-thumb{
 .lay i.sw{width:11px;height:11px;border-radius:3px;flex:none;display:inline-block}
 .lay i.sw.dot{border-radius:50%}
 .lay i.sw.ring{background:transparent;border:1.5px solid;border-radius:50%}
-/* a class told apart by shape rather than colour */
+/* a class told apart by shape rather than color */
 .lay i.sw.tri{border-radius:0;clip-path:polygon(50% 0,100% 100%,0 100%);width:13px;height:12px}
 /* an X, for centroids */
 .lay i.sw.cross{border-radius:0;clip-path:polygon(0 18%,18% 0,50% 32%,82% 0,100% 18%,68% 50%,100% 82%,82% 100%,50% 68%,18% 100%,0 82%,32% 50%)}
@@ -376,10 +376,10 @@ input[type=range]::-moz-range-thumb{
   overflow-x:auto;line-height:1.9;
 }
 .eq.tight{padding:.7rem;font-size:1rem;margin:.8rem 0}
-/* Stacked maths (fractions, sums with limits).
+/* Stacked math (fractions, sums with limits).
    An inline-flex column takes its baseline from its FIRST item, so a summation
    would sit with the upper limit on the text baseline and the sigma dangling a
-   line below it. vertical-align:middle centres the whole stack on the text
+   line below it. vertical-align:middle centers the whole stack on the text
    instead, which is where both a fraction bar and a sigma belong. */
 .frac{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;margin:0 .18em;font-size:.92em;line-height:1.15}
 .frac>span:first-child{border-bottom:1px solid currentColor;padding:0 .4em .14em}
@@ -401,7 +401,7 @@ input[type=range]::-moz-range-thumb{
 /* several equations stacked inside one .eq block, left aligned as a group */
 .mline{display:block;width:fit-content;margin:.32rem auto;text-align:left}
 /* lines read in order (an algorithm, a chain of steps): left aligned as one
-   block, the block centred in its .eq. An indented line takes .in */
+   block, the block centered in its .eq. An indented line takes .in */
 .algo{display:inline-block;text-align:left;line-height:2.05}
 .algo .in{padding-left:1.8em}
 /* a big product sign, for the likelihood */
@@ -693,7 +693,7 @@ section.tabpanel{padding:2.6rem 0 0}
 <section id="s41">
   <div class="shead"><div class="num">01</div><h2 data-ed="part5/01-train-vs-test.html:0">Overfitting and underfitting</h2></div>
   <div class="prose">
-    <p data-ed="part5/01-train-vs-test.html:1">In class 2 we encountered several modelling decisions: which interactions and powers to include in a linear regression?
+    <p data-ed="part5/01-train-vs-test.html:1">In class 2 we encountered several modeling decisions: which interactions and powers to include in a linear regression?
       <br>How should we choose the best <span class="m">K</span> for KNN?</p>
     <p data-ed="part5/01-train-vs-test.html:2">In class 1, we discussed how we can fit the training data very well with a high-degree polynomial (e.g., <span class="m">x</span><sup>12</sup>), but that would not necessarily work well on unseen test data.
       <br>Let's revisit this example.
@@ -969,7 +969,7 @@ section.tabpanel{padding:2.6rem 0 0}
     <p data-ed="part5/03-five-fold.html:10">The test set is still held out. Cross-validation replaces only the split between training and validation.</p>
     <h3 data-ed="part5/03-five-fold.html:11">Example: choosing <span class="m">K</span> for KNN</h3>
     <p data-ed="part5/03-five-fold.html:12">Cross-validation is how we choose between potential models.
-      <br>Here is a full example: how to choose the value of <span class="m">K</span> neighbours in KNN regression.</p>
+      <br>Here is a full example: how to choose the value of <span class="m">K</span> neighbors in KNN regression.</p>
     <p data-ed="part5/03-five-fold.html:13">We have a new study of 50 subjects, and six candidates: <span class="m">K</span> = 1, 3, 5, 10, 20 and 40.
       <br>The procedure has three steps:</p>
     <ol>
@@ -1015,7 +1015,7 @@ section.tabpanel{padding:2.6rem 0 0}
 
   <div class="prose">
     <p data-ed="part5/03-five-fold.html:20"><strong>Why average?</strong> Look at the bold number in each row: it is the winner of that fold alone, and the folds do not agree.
-      <br>Ten validation subjects make a noisy score. The average uses all 50 subjects for validation, once each, so the noise and &ldquo;luck&rdquo; of any single fold is cancelled.</p>
+      <br>Ten validation subjects make a noisy score. The average uses all 50 subjects for validation, once each, so the noise and &ldquo;luck&rdquo; of any single fold is canceled.</p>
     <p data-ed="part5/03-five-fold.html:21"><strong>And then?</strong> Once <span class="m">K</span> is chosen, we fit it one last time on all 50 subjects, and that single model is the one we take to the test set.</p>
   </div>
 </section>
@@ -1025,7 +1025,7 @@ section.tabpanel{padding:2.6rem 0 0}
   <div class="prose">
     <p data-ed="part5/03b-k-fold.html:1">Cross-validation can be done with any number of folds.
       <br>In general we cut the data into <span class="m">K</span> folds, and this is called <strong><span class="m">K</span>-fold cross-validation</strong>.
-      <br>Careful with the letters: this <span class="m">K</span> counts folds. It has nothing to do with the <span class="m">K</span> neighbours of KNN :)</p>
+      <br>Careful with the letters: this <span class="m">K</span> counts folds. It has nothing to do with the <span class="m">K</span> neighbors of KNN :)</p>
     <p data-ed="part5/03b-k-fold.html:2">In each round, one fold is the validation set, and the model is fitted on the other <span class="m">K</span>−1 folds.
       <br>After <span class="m">K</span> rounds, every subject has been in the validation set exactly once.</p>
   </div>
@@ -1169,7 +1169,7 @@ section.tabpanel{padding:2.6rem 0 0}
       <br>If we split trials at random, every subject has trials on both sides of the split, and the model can recognize the subject instead of learning the scientifically interesting relation we are looking for.</p>
     <p data-ed="part5/03c-leakage.html:19">Below we have 10 subjects with 10 trials each.
       <br>On top of a real trend, each subject has a personal level of <span class="m">x</span> and a personal offset in <span class="m">y</span>.
-      <br>The model is KNN regression with 5 neighbours, scored by 5-fold cross-validation.</p>
+      <br>The model is KNN regression with 5 neighbors, scored by 5-fold cross-validation.</p>
   </div>
 
   <div class="panel">
@@ -1317,7 +1317,7 @@ section.tabpanel{padding:2.6rem 0 0}
   <div class="crosslink">
     <div>
       <div class="cl-t" data-ed="part5/04-glossary.html:32">Class 4: Classification</div>
-      <p class="cl-d" data-ed="part5/04-glossary.html:33">Classification, logistic regression, the decision boundary, error metrics and the nearest-neighbour classifier.</p>
+      <p class="cl-d" data-ed="part5/04-glossary.html:33">Classification, logistic regression, the decision boundary, error metrics and the nearest-neighbor classifier.</p>
     </div>
     <a href="class4_classification.html" data-local="class4_classification.html">On to class 4 &rarr;</a>
   </div>
@@ -1468,7 +1468,7 @@ function mkPlot(id, opts){
       } }
     ctx.fillStyle = col("--ink-soft");
     if (cfg.xlabel){
-      /* centred on the plot, not the canvas, so the nearer edge decides */
+      /* centered on the plot, not the canvas, so the nearer edge decides */
       fitFont(cfg.xlabel, 2*Math.min((p.L+p.R)/2, p.W - (p.L+p.R)/2) - 8);
       ctx.textAlign="center"; ctx.textBaseline="bottom"; ctx.fillText(cfg.xlabel, (p.L+p.R)/2, p.H-1);
     }
@@ -1491,7 +1491,7 @@ function mkPlot(id, opts){
     ctx.restore();
   };
   /* s.shape: "circle" (default) or "triangle". Two classes told apart by shape
-     survive a bad projector and a colour-blind reader, which colour alone does
+     survive a bad projector and a color-blind reader, which color alone does
      not. The triangle is sized to carry the same ink as the circle it replaces,
      so neither class looks heavier than the other. */
   p.dots = function(pts, s){
@@ -1505,7 +1505,7 @@ function mkPlot(id, opts){
       if (tri){
         /* equal-area: a triangle of circumradius r covers about 0.41 of the
            circle, so scale up to match, then sit it a little low so its
-           centre of mass lands on the data point rather than its apex */
+           center of mass lands on the data point rather than its apex */
         var R = r * 1.56, dy = R * 0.14;
         ctx.moveTo(X, Y - R + dy);
         ctx.lineTo(X + R*0.866, Y + R*0.5 + dy);
@@ -1803,7 +1803,7 @@ function layerToggles(hostId, spec, onChange){
     var style = (kind === "ln" || kind === "dash") ? "border-top-color:" + v
               : (kind === "ring") ? "border-color:" + v
               : "background:" + v;
-    /* s.ring outlines a light marker in a deeper colour, as the plot does.
+    /* s.ring outlines a light marker in a deeper color, as the plot does.
        The triangle swatch is cut out by clip-path, which would cut the
        outline off too, so an outlined triangle is drawn as a tiny SVG. */
     var sw = '<i class="sw ' + kind + '" style="' + style +
@@ -2702,7 +2702,7 @@ function c4Grid(g, K, n, o){
     ctx.stroke();
     yt.forEach(function(v){ cv.txt(v.toFixed(1), L.lc - 7, cv.y(v), {color: faint, align:"right", baseline:"middle", font:AX_TICK}); });
     KS.forEach(function(K, q){ cv.txt(String(K), cx(q), L.curB + 6, {color: faint, align:"center", baseline:"top", font:AX_TICK}); });
-    cv.txt("neighbours K", (L.lc + W)/2, H - 1, {color: soft, align:"center", baseline:"bottom", font:AX_LABEL});
+    cv.txt("neighbors K", (L.lc + W)/2, H - 1, {color: soft, align:"center", baseline:"bottom", font:AX_LABEL});
     cv.txt(L.lc >= 170 ? "validation MSE" : "MSE", 4, L.curT + 2, {color: soft, baseline:"top", font:AX_TICK});
 
     function series(vals, n, colr, w, rad){
@@ -2971,7 +2971,7 @@ function c4Grid(g, K, n, o){
     return {b0:f.b0, b1:f.b1, m:s/va.length};
   }
 
-  /* One study, analysed in both orders. The final model is the same either
+  /* One study, analyzed in both orders. The final model is the same either
      way (chosen and fitted on all 50), so one test MSE serves both. keep
      holds on to the raw data, which only the study on show needs. */
   function study(s, keep){
@@ -3210,7 +3210,7 @@ function c4Grid(g, K, n, o){
    of ten subjects, the folds cut by trial or by subject
    ============================================================ */
 (function(){
-  var S = 10, T = 10, N = S*T, F = 5, NB = 5;       /* NB: the neighbours KNN averages */
+  var S = 10, T = 10, N = S*T, F = 5, NB = 5;       /* NB: the neighbors KNN averages */
   var B = 2.5, SU = 0.4, SE = 0.25, SX = 0.02, JIT = 0.03, NEW = 400, GRID = 400;
   var seed = 3;      /* each split lands on the test MSE of its own question */
   var g = mkPlot("cvGsGrid", {});
@@ -3362,11 +3362,11 @@ function c4Grid(g, K, n, o){
     if (byT)
       capEl.innerHTML = "<strong>Split by trial.</strong> Fold " + (fI+1) + " holds 20 trials drawn at random, from " +
                         (who.length === S ? "all 10 subjects" : who.length + " of the 10 subjects") + ". " +
-                        "Each held-out trial still has its own subject's other trials in the training folds, and those are its nearest neighbours: " +
+                        "Each held-out trial still has its own subject's other trials in the training folds, and those are its nearest neighbors: " +
                         "the fit passes through every subject. Validation MSE " + fmt(FD.m, 2) + ".";
     else
       capEl.innerHTML = "<strong>Split by subject.</strong> Fold " + (fI+1) + " holds every trial of subjects " + who.join(" and ") + ". " +
-                        "None of their trials is left for training, so KNN has to predict them from the neighbouring subjects, " +
+                        "None of their trials is left for training, so KNN has to predict them from the neighboring subjects, " +
                         "as it would a new subject. Validation MSE " + fmt(FD.m, 2) + ".";
   }
 
@@ -3812,8 +3812,8 @@ function c4Grid(g, K, n, o){
     for (var i=0;i<40;i++){ var t = r(); x.push(t); y.push(trueF(t) + gauss(r)*SIG); }
     return { x:x, y:y };
   })();
-  /* Var(epsilon) as this sample actually realised it. The nominal SIG*SIG is
-     0.303, the 40 draws came out at 0.311, and it is the realised figure that
+  /* Var(epsilon) as this sample actually realized it. The nominal SIG*SIG is
+     0.303, the 40 draws came out at 0.311, and it is the realized figure that
      the measured test MSE contains. */
   var IRR = (function(){
     var s2 = 0;
@@ -3841,7 +3841,7 @@ function c4Grid(g, K, n, o){
      swings hardest, while uniform test points almost never land there. Using
      the grid overstated variance by a factor of two at degree 10 and broke the
      identity that test error is bias + variance + noise. */
-  function analyse(n, d){
+  function analyze(n, d){
     var cs = makeCohorts(n), curves = [], tpred = [], k, g, i;
     var trainMSE = 0, testMSE = 0;
     for (k=0;k<REPS;k++){
@@ -3889,7 +3889,7 @@ function c4Grid(g, K, n, o){
     if (sweepKey === key) return sweepCache;
     var b = [], v = [], tr = [], te = [];
     for (var d=1; d<=DMAX; d++){
-      var a = analyse(n, d);
+      var a = analyze(n, d);
       b.push(a.bias2); v.push(a.vari); tr.push(a.train); te.push(a.test);
     }
     sweepCache = {b:b, v:v, tr:tr, te:te}; sweepKey = key;
@@ -3899,7 +3899,7 @@ function c4Grid(g, K, n, o){
   function draw(){
     var d = +elD.value, n = +elN.value;
     lbD.textContent = d; lbN.textContent = n;
-    var A = analyse(n, d);
+    var A = analyze(n, d);
 
     p.sync(); p.frame();
     var xt = [0,0.25,0.5,0.75,1], yt = [-3,-2,-1,0,1,2,3];

@@ -285,7 +285,7 @@ input[type=range]::-moz-range-thumb{
 .stat.valid{border-left-color:var(--c-val-line)} .stat.valid .val{color:var(--c-val-ink)}
 .stat.plain .val{color:var(--ink)}
 
-/* One category's coefficients, with the category's colour down the side. The
+/* One category's coefficients, with the category's color down the side. The
    baseline's box is dashed, like its line on the plot, and has no sliders. */
 .coefset{
   display:flex;flex-direction:column;gap:.4rem;padding:.55rem .65rem;
@@ -305,7 +305,7 @@ input[type=range]::-moz-range-thumb{
 .legend i.dash{height:0;border-top:2px dashed var(--ink-faint);border-radius:0;width:14px}
 /* ------------------------------------------------------------------
    Layer toggles: a legend you can switch off. Each row doubles as the
-   key for its figure, so the colour beside the label is the colour on
+   key for its figure, so the color beside the label is the color on
    the plot. Built by layerToggles() in core.js.
    ------------------------------------------------------------------ */
 .layers{display:flex;flex-wrap:wrap;gap:.32rem .95rem;margin:.7rem 0 0}
@@ -319,7 +319,7 @@ input[type=range]::-moz-range-thumb{
 .lay i.sw{width:11px;height:11px;border-radius:3px;flex:none;display:inline-block}
 .lay i.sw.dot{border-radius:50%}
 .lay i.sw.ring{background:transparent;border:1.5px solid;border-radius:50%}
-/* a class told apart by shape rather than colour */
+/* a class told apart by shape rather than color */
 .lay i.sw.tri{border-radius:0;clip-path:polygon(50% 0,100% 100%,0 100%);width:13px;height:12px}
 /* an X, for centroids */
 .lay i.sw.cross{border-radius:0;clip-path:polygon(0 18%,18% 0,50% 32%,82% 0,100% 18%,68% 50%,100% 82%,82% 100%,50% 68%,18% 100%,0 82%,32% 50%)}
@@ -376,10 +376,10 @@ input[type=range]::-moz-range-thumb{
   overflow-x:auto;line-height:1.9;
 }
 .eq.tight{padding:.7rem;font-size:1rem;margin:.8rem 0}
-/* Stacked maths (fractions, sums with limits).
+/* Stacked math (fractions, sums with limits).
    An inline-flex column takes its baseline from its FIRST item, so a summation
    would sit with the upper limit on the text baseline and the sigma dangling a
-   line below it. vertical-align:middle centres the whole stack on the text
+   line below it. vertical-align:middle centers the whole stack on the text
    instead, which is where both a fraction bar and a sigma belong. */
 .frac{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;margin:0 .18em;font-size:.92em;line-height:1.15}
 .frac>span:first-child{border-bottom:1px solid currentColor;padding:0 .4em .14em}
@@ -401,7 +401,7 @@ input[type=range]::-moz-range-thumb{
 /* several equations stacked inside one .eq block, left aligned as a group */
 .mline{display:block;width:fit-content;margin:.32rem auto;text-align:left}
 /* lines read in order (an algorithm, a chain of steps): left aligned as one
-   block, the block centred in its .eq. An indented line takes .in */
+   block, the block centered in its .eq. An indented line takes .in */
 .algo{display:inline-block;text-align:left;line-height:2.05}
 .algo .in{padding-left:1.8em}
 /* a big product sign, for the likelihood */
@@ -886,7 +886,7 @@ section.tabpanel{padding:2.6rem 0 0}
     <div class="panel-body panel-duo">
       <div>
         <canvas id="cvSupA" class="cv" height="290"></canvas>
-        <p class="notecap" data-ed="part1/05-supervised-vs-unsupervised.html:5"><b>What we have.</b> Colour is the diagnosis, based on the label from a dataset.&nbsp;</p>
+        <p class="notecap" data-ed="part1/05-supervised-vs-unsupervised.html:5"><b>What we have.</b> Color is the diagnosis, based on the label from a dataset.&nbsp;</p>
       </div>
       <div>
         <canvas id="cvSupB" class="cv" height="290"></canvas>
@@ -921,7 +921,7 @@ section.tabpanel{padding:2.6rem 0 0}
       <div class="panel-duo">
         <div>
           <canvas id="cvCluA" class="cv" height="290"></canvas>
-          <p class="notecap" data-ed="part1/05-supervised-vs-unsupervised.html:12"><b>What we have.</b> 150 recordings, two measurements each. No colour, because there is no label to colour by.</p>
+          <p class="notecap" data-ed="part1/05-supervised-vs-unsupervised.html:12"><b>What we have.</b> 150 recordings, two measurements each. No color, because there is no label to color by.</p>
         </div>
         <div>
           <canvas id="cvCluB" class="cv" height="290"></canvas>
@@ -1074,7 +1074,7 @@ function mkPlot(id, opts){
       } }
     ctx.fillStyle = col("--ink-soft");
     if (cfg.xlabel){
-      /* centred on the plot, not the canvas, so the nearer edge decides */
+      /* centered on the plot, not the canvas, so the nearer edge decides */
       fitFont(cfg.xlabel, 2*Math.min((p.L+p.R)/2, p.W - (p.L+p.R)/2) - 8);
       ctx.textAlign="center"; ctx.textBaseline="bottom"; ctx.fillText(cfg.xlabel, (p.L+p.R)/2, p.H-1);
     }
@@ -1097,7 +1097,7 @@ function mkPlot(id, opts){
     ctx.restore();
   };
   /* s.shape: "circle" (default) or "triangle". Two classes told apart by shape
-     survive a bad projector and a colour-blind reader, which colour alone does
+     survive a bad projector and a color-blind reader, which color alone does
      not. The triangle is sized to carry the same ink as the circle it replaces,
      so neither class looks heavier than the other. */
   p.dots = function(pts, s){
@@ -1111,7 +1111,7 @@ function mkPlot(id, opts){
       if (tri){
         /* equal-area: a triangle of circumradius r covers about 0.41 of the
            circle, so scale up to match, then sit it a little low so its
-           centre of mass lands on the data point rather than its apex */
+           center of mass lands on the data point rather than its apex */
         var R = r * 1.56, dy = R * 0.14;
         ctx.moveTo(X, Y - R + dy);
         ctx.lineTo(X + R*0.866, Y + R*0.5 + dy);
@@ -1409,7 +1409,7 @@ function layerToggles(hostId, spec, onChange){
     var style = (kind === "ln" || kind === "dash") ? "border-top-color:" + v
               : (kind === "ring") ? "border-color:" + v
               : "background:" + v;
-    /* s.ring outlines a light marker in a deeper colour, as the plot does.
+    /* s.ring outlines a light marker in a deeper color, as the plot does.
        The triangle swatch is cut out by clip-path, which would cut the
        outline off too, so an outlined triangle is drawn as a tiny SVG. */
     var sw = '<i class="sw ' + kind + '" style="' + style +
@@ -1695,7 +1695,7 @@ function toneTrials(n, sg, seed){
     var span = X1 - X0;
     var D = toneTrials(n, sg, seed), X = D.X, Y = D.Y, i;
     /* Kernel width: the usual n^(-1/5) rate, but never narrower than the gap
-       between neighbouring points — otherwise a handful of samples produces a
+       between neighboring points — otherwise a handful of samples produces a
        staircase rather than a curve. */
     var h = Math.max(0.055 * span * Math.pow(n, -0.2), 1.1 * span / n);
     var fhat = kernelFit(X, Y, h);
@@ -1884,7 +1884,7 @@ function toneTrials(n, sg, seed){
     var g0 = P.filter(function(q){return q.g===0;}).map(function(q){return [q.x,q.y];});
     var g1 = P.filter(function(q){return q.g===1;}).map(function(q){return [q.x,q.y];});
 
-    /* ---- left: the labelled data ---- */
+    /* ---- left: the labeled data ---- */
     pA.sync(); pA.frame(); pA.grid(xt, yt);
     pA.dots(g0, {r:4, color: alpha(cA,.85)});
     pA.dots(g1, {r:4, color: alpha(cB,.85)});
@@ -1940,8 +1940,8 @@ function toneTrials(n, sg, seed){
   var capEl = document.getElementById("cluCap");
   var K = 3;
   var L = layerToggles("cluLayers", [
-    {k:"clusters", label:"cluster colours", kind:"dot", col:"--c-model"},
-    {k:"centres",  label:"cluster centres", kind:"dot", col:"--ink"}
+    {k:"clusters", label:"cluster colors", kind:"dot", col:"--c-model"},
+    {k:"centers",  label:"cluster centers", kind:"dot", col:"--ink"}
   ], function(){ draw(); });
 
   /* three real groups. The algorithm is never told they exist. */
@@ -2023,7 +2023,7 @@ function toneTrials(n, sg, seed){
                                                   : alpha(col("--ink-faint"), .75)});
     }
     var ctx = pB.ctx;
-    for (c=0; L.on("centres") && c<K; c++){
+    for (c=0; L.on("centers") && c<K; c++){
       var X = pB.x(res.C[c][0]), Y = pB.y(res.C[c][1]);
       ctx.save();
       ctx.strokeStyle = col("--surface"); ctx.lineWidth = 4.5;
@@ -2033,7 +2033,7 @@ function toneTrials(n, sg, seed){
       ctx.restore();
     }
     pB.axes({xt:xt, yt:yt, xlabel:"feature 1", ylabel:"feature 2", fmt:f0});
-    pB.txt("k = " + K + "  ·  crosses are cluster centres", pB.R-7, pB.T+14,
+    pB.txt("k = " + K + "  ·  crosses are cluster centers", pB.R-7, pB.T+14,
            {align:"right", color: col("--ink-soft"), font:'600 10.5px "IBM Plex Mono", monospace'});
 
     /* how much of the real grouping survived - checkable only because the
@@ -2050,7 +2050,7 @@ function toneTrials(n, sg, seed){
     else if (K < 3) verdict = "With <b>k = 2</b> two real groups are forced into one cluster. " +
                            "The split it draws is perfectly reasonable, and wrong.";
     else verdict = "With <b>k = " + K + "</b> the real groups get carved into extra pieces. " +
-                   "The centres still look convincing, but the boundaries between them are invented.";
+                   "The centers still look convincing, but the boundaries between them are invented.";
     capEl.innerHTML = "<b>What the method produces.</b> Cluster sizes " + sizes.join(" / ") +
                       ". " + verdict;
   }

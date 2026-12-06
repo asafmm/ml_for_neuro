@@ -285,7 +285,7 @@ input[type=range]::-moz-range-thumb{
 .stat.valid{border-left-color:var(--c-val-line)} .stat.valid .val{color:var(--c-val-ink)}
 .stat.plain .val{color:var(--ink)}
 
-/* One category's coefficients, with the category's colour down the side. The
+/* One category's coefficients, with the category's color down the side. The
    baseline's box is dashed, like its line on the plot, and has no sliders. */
 .coefset{
   display:flex;flex-direction:column;gap:.4rem;padding:.55rem .65rem;
@@ -305,7 +305,7 @@ input[type=range]::-moz-range-thumb{
 .legend i.dash{height:0;border-top:2px dashed var(--ink-faint);border-radius:0;width:14px}
 /* ------------------------------------------------------------------
    Layer toggles: a legend you can switch off. Each row doubles as the
-   key for its figure, so the colour beside the label is the colour on
+   key for its figure, so the color beside the label is the color on
    the plot. Built by layerToggles() in core.js.
    ------------------------------------------------------------------ */
 .layers{display:flex;flex-wrap:wrap;gap:.32rem .95rem;margin:.7rem 0 0}
@@ -319,7 +319,7 @@ input[type=range]::-moz-range-thumb{
 .lay i.sw{width:11px;height:11px;border-radius:3px;flex:none;display:inline-block}
 .lay i.sw.dot{border-radius:50%}
 .lay i.sw.ring{background:transparent;border:1.5px solid;border-radius:50%}
-/* a class told apart by shape rather than colour */
+/* a class told apart by shape rather than color */
 .lay i.sw.tri{border-radius:0;clip-path:polygon(50% 0,100% 100%,0 100%);width:13px;height:12px}
 /* an X, for centroids */
 .lay i.sw.cross{border-radius:0;clip-path:polygon(0 18%,18% 0,50% 32%,82% 0,100% 18%,68% 50%,100% 82%,82% 100%,50% 68%,18% 100%,0 82%,32% 50%)}
@@ -376,10 +376,10 @@ input[type=range]::-moz-range-thumb{
   overflow-x:auto;line-height:1.9;
 }
 .eq.tight{padding:.7rem;font-size:1rem;margin:.8rem 0}
-/* Stacked maths (fractions, sums with limits).
+/* Stacked math (fractions, sums with limits).
    An inline-flex column takes its baseline from its FIRST item, so a summation
    would sit with the upper limit on the text baseline and the sigma dangling a
-   line below it. vertical-align:middle centres the whole stack on the text
+   line below it. vertical-align:middle centers the whole stack on the text
    instead, which is where both a fraction bar and a sigma belong. */
 .frac{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;margin:0 .18em;font-size:.92em;line-height:1.15}
 .frac>span:first-child{border-bottom:1px solid currentColor;padding:0 .4em .14em}
@@ -401,7 +401,7 @@ input[type=range]::-moz-range-thumb{
 /* several equations stacked inside one .eq block, left aligned as a group */
 .mline{display:block;width:fit-content;margin:.32rem auto;text-align:left}
 /* lines read in order (an algorithm, a chain of steps): left aligned as one
-   block, the block centred in its .eq. An indented line takes .in */
+   block, the block centered in its .eq. An indented line takes .in */
 .algo{display:inline-block;text-align:left;line-height:2.05}
 .algo .in{padding-left:1.8em}
 /* a big product sign, for the likelihood */
@@ -788,7 +788,7 @@ section.tabpanel{padding:2.6rem 0 0}
     <p data-ed="part6/02-selecting-by-a-criterion.html:4">A common criterion is the correlation <span class="m">r</span> between the feature and <span class="m">y</span>.
       <br>For different tasks, we can also use a <span class="m">t</span>-statistic or an <span class="m">F</span>-statistic of each feature.
       <br>Here we use the correlation with age, computed on the 60 training subjects.</p>
-    <p data-ed="part6/02-selecting-by-a-criterion.html:5">How many features should we keep? <span class="m">k</span> is a setting like the polynomial degree, or the number of neighbours in KNN, so we choose it the same way: by cross-validation (class 3).</p>
+    <p data-ed="part6/02-selecting-by-a-criterion.html:5">How many features should we keep? <span class="m">k</span> is a setting like the polynomial degree, or the number of neighbors in KNN, so we choose it the same way: by cross-validation (class 3).</p>
   </div>
 
   <div class="panel">
@@ -833,7 +833,7 @@ section.tabpanel{padding:2.6rem 0 0}
 
   <div class="prose">
     <h3 data-ed="part6/02-selecting-by-a-criterion.html:13">What this kind of selection cannot do</h3>
-    <p data-ed="part6/02-selecting-by-a-criterion.html:14">The criterion looks at one feature at a time. It cannot tell when two features carry the same information, like neighbouring regions, or the same region on the left and on the right.</p>
+    <p data-ed="part6/02-selecting-by-a-criterion.html:14">The criterion looks at one feature at a time. It cannot tell when two features carry the same information, like neighboring regions, or the same region on the left and on the right.</p>
     <p data-ed="part6/02-selecting-by-a-criterion.html:15">The next tabs take a different route: keep every feature, and let the fit itself decide how much each one counts.</p>
   </div>
 </section>
@@ -963,7 +963,7 @@ section.tabpanel{padding:2.6rem 0 0}
       <br><span class="m">X</span><sup>T</sup><span class="m">X</span> + <span class="m">&lambda;</span><span class="m">I</span> can always be inverted when <span class="m">&lambda;</span> &gt; 0, so ridge has exactly one answer, even with 360 regions and 60 subjects.</p>
     <h3 data-ed="part6/03-ridge.html:24">Scale the features first</h3>
     <p data-ed="part6/03-ridge.html:25">The penalty adds up <span class="m">&beta;<sub>j</sub></span><sup>2</sup> over all the features, so the units of each feature matter.
-      <br>If one region's thickness were recorded in micrometres instead of millimetres, its values would be 1000 times larger, its coefficient 1000 times smaller, and its penalty a million times smaller.
+      <br>If one region's thickness were recorded in micrometers instead of millimeters, its values would be 1000 times larger, its coefficient 1000 times smaller, and its penalty a million times smaller.
       <br>Features measured on large scales would be almost free to use, and features measured on small scales would be punished.</p>
     <p data-ed="part6/03-ridge.html:26">So before fitting, we put every feature on the same scale by standardizing it:</p>
   </div>
@@ -1275,7 +1275,7 @@ section.tabpanel{padding:2.6rem 0 0}
   <div class="crosslink">
     <div>
       <div class="cl-t" data-ed="part6/07-glossary.html:42">Class 4: Classification</div>
-      <p class="cl-d" data-ed="part6/07-glossary.html:43">Classification, logistic regression, the decision boundary, error metrics and the nearest-neighbour classifier.</p>
+      <p class="cl-d" data-ed="part6/07-glossary.html:43">Classification, logistic regression, the decision boundary, error metrics and the nearest-neighbor classifier.</p>
     </div>
     <a href="class4_classification.html" data-local="class4_classification.html">Back to class 4 &rarr;</a>
   </div>
@@ -1418,7 +1418,7 @@ function mkPlot(id, opts){
       } }
     ctx.fillStyle = col("--ink-soft");
     if (cfg.xlabel){
-      /* centred on the plot, not the canvas, so the nearer edge decides */
+      /* centered on the plot, not the canvas, so the nearer edge decides */
       fitFont(cfg.xlabel, 2*Math.min((p.L+p.R)/2, p.W - (p.L+p.R)/2) - 8);
       ctx.textAlign="center"; ctx.textBaseline="bottom"; ctx.fillText(cfg.xlabel, (p.L+p.R)/2, p.H-1);
     }
@@ -1441,7 +1441,7 @@ function mkPlot(id, opts){
     ctx.restore();
   };
   /* s.shape: "circle" (default) or "triangle". Two classes told apart by shape
-     survive a bad projector and a colour-blind reader, which colour alone does
+     survive a bad projector and a color-blind reader, which color alone does
      not. The triangle is sized to carry the same ink as the circle it replaces,
      so neither class looks heavier than the other. */
   p.dots = function(pts, s){
@@ -1455,7 +1455,7 @@ function mkPlot(id, opts){
       if (tri){
         /* equal-area: a triangle of circumradius r covers about 0.41 of the
            circle, so scale up to match, then sit it a little low so its
-           centre of mass lands on the data point rather than its apex */
+           center of mass lands on the data point rather than its apex */
         var R = r * 1.56, dy = R * 0.14;
         ctx.moveTo(X, Y - R + dy);
         ctx.lineTo(X + R*0.866, Y + R*0.5 + dy);
@@ -1753,7 +1753,7 @@ function layerToggles(hostId, spec, onChange){
     var style = (kind === "ln" || kind === "dash") ? "border-top-color:" + v
               : (kind === "ring") ? "border-color:" + v
               : "background:" + v;
-    /* s.ring outlines a light marker in a deeper colour, as the plot does.
+    /* s.ring outlines a light marker in a deeper color, as the plot does.
        The triangle swatch is cut out by clip-path, which would cut the
        outline off too, so an outlined triangle is drawn as a tiny SVG. */
     var sw = '<i class="sw ' + kind + '" style="' + style +
@@ -2209,7 +2209,7 @@ var ABIDE_TH = (function(){
       for (j=0;j<P;j++){ row.push(0.6*g + gauss(r)); s += TRUE[j]*row[j]; }
       X.push(row); y.push(s + 1.6*gauss(r));
     }
-    /* standardize the columns and centre y, then RSS + lambda * sum |b| */
+    /* standardize the columns and center y, then RSS + lambda * sum |b| */
     for (j=0;j<P;j++){
       var col_ = X.map(function(rw){ return rw[j]; }), m = mean(col_), s2 = sd(col_);
       for (i=0;i<N;i++) X[i][j] = (X[i][j] - m)/s2;
@@ -2515,7 +2515,7 @@ function c5Null(q, v, top, xNow){
   q.txt(lab, X, Y, {color: soft, align:"left", font:font});
 }
 /* a marker on top of a picture: a cross for least squares, a dot for the
-   lowest point of a penalized loss. Both carry a halo in the surface colour. */
+   lowest point of a penalized loss. Both carry a halo in the surface color. */
 function c5Mark(ctx, x, y, kind, color){
   ctx.save();
   if (kind === "cross"){
@@ -3388,7 +3388,7 @@ function c5ElasticExact(S, b0, lam, gam){
   for (j=0;j<C5_P;j++) if (b0[j] !== 0){ A.push(j); s.push(b0[j] > 0 ? 1 : -1); mag.push(Math.abs(b0[j])); }
   for (var round=0; round<10; round++){
     if (!(l2 > 0) && A.length >= n){
-      /* the lasso holds at most n - 1 coefficients (the columns are centred):
+      /* the lasso holds at most n - 1 coefficients (the columns are centered):
          keep the largest, and let the check below bring back any it needs */
       var keep = A.map(function(x, p){ return p; }).sort(function(p1, p2){ return mag[p2] - mag[p1]; }).slice(0, n - 1);
       A = keep.map(function(p){ return A[p]; }); s = keep.map(function(p){ return s[p]; }); mag = keep.map(function(p){ return mag[p]; });

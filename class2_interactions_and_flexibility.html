@@ -285,7 +285,7 @@ input[type=range]::-moz-range-thumb{
 .stat.valid{border-left-color:var(--c-val-line)} .stat.valid .val{color:var(--c-val-ink)}
 .stat.plain .val{color:var(--ink)}
 
-/* One category's coefficients, with the category's colour down the side. The
+/* One category's coefficients, with the category's color down the side. The
    baseline's box is dashed, like its line on the plot, and has no sliders. */
 .coefset{
   display:flex;flex-direction:column;gap:.4rem;padding:.55rem .65rem;
@@ -305,7 +305,7 @@ input[type=range]::-moz-range-thumb{
 .legend i.dash{height:0;border-top:2px dashed var(--ink-faint);border-radius:0;width:14px}
 /* ------------------------------------------------------------------
    Layer toggles: a legend you can switch off. Each row doubles as the
-   key for its figure, so the colour beside the label is the colour on
+   key for its figure, so the color beside the label is the color on
    the plot. Built by layerToggles() in core.js.
    ------------------------------------------------------------------ */
 .layers{display:flex;flex-wrap:wrap;gap:.32rem .95rem;margin:.7rem 0 0}
@@ -319,7 +319,7 @@ input[type=range]::-moz-range-thumb{
 .lay i.sw{width:11px;height:11px;border-radius:3px;flex:none;display:inline-block}
 .lay i.sw.dot{border-radius:50%}
 .lay i.sw.ring{background:transparent;border:1.5px solid;border-radius:50%}
-/* a class told apart by shape rather than colour */
+/* a class told apart by shape rather than color */
 .lay i.sw.tri{border-radius:0;clip-path:polygon(50% 0,100% 100%,0 100%);width:13px;height:12px}
 /* an X, for centroids */
 .lay i.sw.cross{border-radius:0;clip-path:polygon(0 18%,18% 0,50% 32%,82% 0,100% 18%,68% 50%,100% 82%,82% 100%,50% 68%,18% 100%,0 82%,32% 50%)}
@@ -376,10 +376,10 @@ input[type=range]::-moz-range-thumb{
   overflow-x:auto;line-height:1.9;
 }
 .eq.tight{padding:.7rem;font-size:1rem;margin:.8rem 0}
-/* Stacked maths (fractions, sums with limits).
+/* Stacked math (fractions, sums with limits).
    An inline-flex column takes its baseline from its FIRST item, so a summation
    would sit with the upper limit on the text baseline and the sigma dangling a
-   line below it. vertical-align:middle centres the whole stack on the text
+   line below it. vertical-align:middle centers the whole stack on the text
    instead, which is where both a fraction bar and a sigma belong. */
 .frac{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;margin:0 .18em;font-size:.92em;line-height:1.15}
 .frac>span:first-child{border-bottom:1px solid currentColor;padding:0 .4em .14em}
@@ -401,7 +401,7 @@ input[type=range]::-moz-range-thumb{
 /* several equations stacked inside one .eq block, left aligned as a group */
 .mline{display:block;width:fit-content;margin:.32rem auto;text-align:left}
 /* lines read in order (an algorithm, a chain of steps): left aligned as one
-   block, the block centred in its .eq. An indented line takes .in */
+   block, the block centered in its .eq. An indented line takes .in */
 .algo{display:inline-block;text-align:left;line-height:2.05}
 .algo .in{padding-left:1.8em}
 /* a big product sign, for the likelihood */
@@ -678,7 +678,7 @@ section.tabpanel{padding:2.6rem 0 0}
     <div>
       <div class="kicker">Class 2 &middot; Interactive companion</div>
       <h1>Interactions and<br><em>Flexibility</em></h1>
-      <p class="lede">Four ways of letting a model bend, and the bill that arrives with each one. Interactions, nearest neighbours, and the trade that decides how much bending is worth paying for.</p>
+      <p class="lede">Four ways of letting a model bend, and the bill that arrives with each one. Interactions, nearest neighbors, and the trade that decides how much bending is worth paying for.</p>
       <p class="credits">
         Asaf Madar, PhD &middot; lecturer
       </p>
@@ -916,7 +916,7 @@ section.tabpanel{padding:2.6rem 0 0}
 <section id="s21">
   <div class="shead"><div class="num">03</div><h2 data-ed="part3/03-interaction-with-a-group.html:0">Interaction with a group</h2></div>
   <div class="prose">
-    <p data-ed="part3/03-interaction-with-a-group.html:1">In the previous tab we put the dummy next to age, and got two parallel lines, modelling a constant memory gap between the sexes at every age.<br>But, in some cases we may think sex affects memory differently in different ages. In other words, sex may alter the way age affects memory, i.e., changes the <b>slope</b>.<br>&nbsp;To model this, we add one more column: the product of <span class="m">age</span> and <span class="m">sex:</span></p>
+    <p data-ed="part3/03-interaction-with-a-group.html:1">In the previous tab we put the dummy next to age, and got two parallel lines, modeling a constant memory gap between the sexes at every age.<br>But, in some cases we may think sex affects memory differently in different ages. In other words, sex may alter the way age affects memory, i.e., changes the <b>slope</b>.<br>&nbsp;To model this, we add one more column: the product of <span class="m">age</span> and <span class="m">sex:</span></p>
   </div>
 
   <div class="eq">
@@ -1091,7 +1091,7 @@ section.tabpanel{padding:2.6rem 0 0}
 
 <!-- ==================== 23 ==================== -->
 <section id="s23">
-  <div class="shead"><div class="num">06</div><h2 data-ed="part3/06-knn-regression.html:0">K-nearest-neighbours regression</h2></div>
+  <div class="shead"><div class="num">06</div><h2 data-ed="part3/06-knn-regression.html:0">K-nearest-neighbors regression</h2></div>
   <div class="prose">
     <p data-ed="part3/06-knn-regression.html:1">Every model so far assumed a shape (linearity, quadratic, etc.) and then estimated its coefficients. KNN assumes much less.</p>
     <p data-ed="part3/06-knn-regression.html:2">To predict at a point <span class="m">x<sub>0</sub></span>: find the <span class="m">K</span> training points closest to it, and average their <span class="m">y</span>.</p>
@@ -1107,7 +1107,7 @@ section.tabpanel{padding:2.6rem 0 0}
   <div class="prose">
     <p data-ed="part3/06-knn-regression.html:3">Where <span class="m">N<sub>0</sub></span> is the "neighborhood" of the point <span class="m">x<sub>0</sub></span>, and is defined as the <span class="m">K</span> training points closest to it.</p>
     <p data-ed="part3/06-knn-regression.html:4">That is the whole method, the model <em>is</em> the data, and we just average outcomes based on distances. Methods like this are called <strong>non-parametric</strong>, because the number of things they remember grows with <span class="m">n</span> instead of being fixed at <span class="m">p</span> + 1 parameters (like <span class="m">&beta;</span> in linear models).</p>
-    <p data-ed="part3/06-knn-regression.html:5"><span class="m">K</span> controls how much smoothing happens. <span class="m">K</span> = 1 copies the nearest neighbour exactly (very noisy). Large <span class="m">K</span> averages over a wide neighbourhood and as <span class="m">K</span> reaches <span class="m">n</span>, the prediction becomes the overall mean.</p>
+    <p data-ed="part3/06-knn-regression.html:5"><span class="m">K</span> controls how much smoothing happens. <span class="m">K</span> = 1 copies the nearest neighbor exactly (very noisy). Large <span class="m">K</span> averages over a wide neighborhood and as <span class="m">K</span> reaches <span class="m">n</span>, the prediction becomes the overall mean.</p>
   </div>
 
   <div class="panel">
@@ -1129,7 +1129,7 @@ section.tabpanel{padding:2.6rem 0 0}
       </div>
       <div class="ctl">
         <div class="ctl-row">
-          <label>neighbours <span class="m">K</span> <span class="v" id="knKv">10</span></label>
+          <label>neighbors <span class="m">K</span> <span class="v" id="knKv">10</span></label>
           <input type="range" id="knK" min="1" max="40" value="10" step="1">
         </div>
         <div class="stats" id="knnStats"></div>
@@ -1149,15 +1149,15 @@ section.tabpanel{padding:2.6rem 0 0}
 
 
   <div class="prose">
-    <h3 data-ed="part3/06-knn-regression.html:10">What a neighbourhood actually looks like</h3>
-    <p data-ed="part3/06-knn-regression.html:11">With one predictor the neighbours are just the points to the left and right (one dimension), but usually we have more than one predictor. 
-    <br>With two predictors, a neighbourhood is a circle/disc (2D), and the prediction is the average <span class="m">y</span> of whatever falls inside it.</p>
+    <h3 data-ed="part3/06-knn-regression.html:10">What a neighborhood actually looks like</h3>
+    <p data-ed="part3/06-knn-regression.html:11">With one predictor the neighbors are just the points to the left and right (one dimension), but usually we have more than one predictor. 
+    <br>With two predictors, a neighborhood is a circle/disc (2D), and the prediction is the average <span class="m">y</span> of whatever falls inside it.</p>
     <p data-ed="part3/06-knn-regression.html:12">Click anywhere in the panel to move the query point.</p>
   </div>
 
   <div class="panel">
     <div class="panel-bar">
-      <div class="t" data-ed="part3/06-knn-regression.html:13">The neighbourhood, and what it predicts</div>
+      <div class="t" data-ed="part3/06-knn-regression.html:13">The neighborhood, and what it predicts</div>
       <div class="hint" data-ed="part3/06-knn-regression.html:14">click anywhere to move the query point</div>
     </div>
     <div class="panel-body panel-split">
@@ -1168,11 +1168,11 @@ section.tabpanel{padding:2.6rem 0 0}
       </div>
       <div class="ctl">
         <div class="ctl-row">
-          <label>neighbours <span class="m">K</span> <span class="v" id="nbK">8</span></label>
+          <label>neighbors <span class="m">K</span> <span class="v" id="nbK">8</span></label>
           <input type="range" id="nbKs" min="1" max="30" value="8" step="1">
         </div>
         <div class="stats" id="nbrStats"></div>
-        <p class="notecap" data-ed="part3/06-knn-regression.html:15">Colour is the outcome <span class="m">y</span>: pale for low, dark for high. The arrow on the scale is the current prediction.
+        <p class="notecap" data-ed="part3/06-knn-regression.html:15">Color is the outcome <span class="m">y</span>: pale for low, dark for high. The arrow on the scale is the current prediction.
           <br>Switch on the prediction surface to see what the model says <em>everywhere</em>, not just where you clicked. At <span class="m">K</span> = 1 it breaks into defined small tiles, one per training point, and raising <span class="m">K</span> blurs these tiles.</p>
       </div>
     </div>
@@ -1180,7 +1180,7 @@ section.tabpanel{padding:2.6rem 0 0}
 
 
   <div class="prose">
-    <p data-ed="part3/06-knn-regression.html:16">We can also view this in 3D with <span class="m">y</span> as height. Now what KNN is really doing becomes more clear: it returns one number for a whole neighbourhood, so the surface is a staircase, instead of a smooth slope in linear regression.</p>
+    <p data-ed="part3/06-knn-regression.html:16">We can also view this in 3D with <span class="m">y</span> as height. Now what KNN is really doing becomes more clear: it returns one number for a whole neighborhood, so the surface is a staircase, instead of a smooth slope in linear regression.</p>
   </div>
 
   <div class="panel">
@@ -1196,7 +1196,7 @@ section.tabpanel{padding:2.6rem 0 0}
       </div>
       <div class="ctl">
         <div class="ctl-row">
-          <label>neighbours <span class="m">K</span> <span class="v" id="nb3K">1</span></label>
+          <label>neighbors <span class="m">K</span> <span class="v" id="nb3K">1</span></label>
           <input type="range" id="nb3Ks" min="1" max="30" value="1" step="1">
         </div>
         <div class="stats" id="nbr3Stats"></div>
@@ -1216,7 +1216,7 @@ section.tabpanel{padding:2.6rem 0 0}
 <section id="s28">
   <div class="shead"><div class="num">07</div><h2 data-ed="part3/07-curse-of-dimensionality.html:0">The curse of dimensionality</h2></div>
   <div class="prose">
-    <p data-ed="part3/07-curse-of-dimensionality.html:1">KNN needs neighbours that are genuinely <strong>near</strong>. In one dimension that is easy. But it turns out that as <span class="m">p</span> grows, the space empties out: to capture 10&#37; of the data you need to reach 10&#37; of the range along one axis, 32&#37; along each of two, and 79&#37; along each of ten. The &ldquo;nearest&rdquo; neighbours are no longer near, and the average is taken over points that have little to do with <span class="m">x<sub>0</sub></span>.</p>
+    <p data-ed="part3/07-curse-of-dimensionality.html:1">KNN needs neighbors that are genuinely <strong>near</strong>. In one dimension that is easy. But it turns out that as <span class="m">p</span> grows, the space empties out: to capture 10&#37; of the data you need to reach 10&#37; of the range along one axis, 32&#37; along each of two, and 79&#37; along each of ten. The &ldquo;nearest&rdquo; neighbors are no longer near, and the average is taken over points that have little to do with <span class="m">x<sub>0</sub></span>.</p>
   </div>
 
   <div class="panel">
@@ -1250,7 +1250,7 @@ section.tabpanel{padding:2.6rem 0 0}
   </div>
 
   <div class="prose">
-    <p data-ed="part3/07-curse-of-dimensionality.html:5">The next plot shows the same thing in a different view. We determine the percentage of data we want to capture, and then ask how far must a neighbourhood reach along each axis.</p>
+    <p data-ed="part3/07-curse-of-dimensionality.html:5">The next plot shows the same thing in a different view. We determine the percentage of data we want to capture, and then ask how far must a neighborhood reach along each axis.</p>
   </div>
 
   <div class="panel">
@@ -1434,10 +1434,10 @@ section.tabpanel{padding:2.6rem 0 0}
     <div class="gitem"><div class="gt" data-ed="part3/10-glossary.html:10">moderator</div><div class="gd" data-ed="part3/10-glossary.html:11">The predictor doing the changing. In <span class="m">&beta;<sub>3</sub></span><span class="m">x<sub>1</sub></span><span class="m">x<sub>2</sub></span> either one can be read as the moderator.</div></div>
     <div class="gitem"><div class="gt" data-ed="part3/10-glossary.html:12">polynomial<br>regression</div><div class="gd" data-ed="part3/10-glossary.html:13">Adding <span class="m">x</span><sup>2</sup>, <span class="m">x</span><sup>3</sup> and so on as extra columns. Still a linear model.</div></div>
     <div class="gitem"><div class="gt" data-ed="part3/10-glossary.html:14">parametric</div><div class="gd" data-ed="part3/10-glossary.html:15">A model with a fixed number of coefficients, chosen in advance. Linear regression is parametric.</div></div>
-    <div class="gitem"><div class="gt" data-ed="part3/10-glossary.html:16">non-parametric</div><div class="gd" data-ed="part3/10-glossary.html:17">A model that keeps the data instead of summarising it. KNN is non-parametric.</div></div>
+    <div class="gitem"><div class="gt" data-ed="part3/10-glossary.html:16">non-parametric</div><div class="gd" data-ed="part3/10-glossary.html:17">A model that keeps the data instead of summarizing it. KNN is non-parametric.</div></div>
     <div class="gitem"><div class="gt" data-ed="part3/10-glossary.html:18">KNN</div><div class="gd" data-ed="part3/10-glossary.html:19">Predict at a point by averaging the <span class="m">y</span> of its <span class="m">K</span> nearest training points.</div></div>
-    <div class="gitem"><div class="gt" data-ed="part3/10-glossary.html:20"><span class="m">K</span></div><div class="gd" data-ed="part3/10-glossary.html:21">How many neighbours to average. Small <span class="m">K</span> is flexible and noisy, large <span class="m">K</span> is smooth and broad.</div></div>
-    <div class="gitem"><div class="gt" data-ed="part3/10-glossary.html:22">curse of dimensionality</div><div class="gd" data-ed="part3/10-glossary.html:23">In many dimensions, the nearest neighbours are not near. Flexible local methods lose their advantage.</div></div>
+    <div class="gitem"><div class="gt" data-ed="part3/10-glossary.html:20"><span class="m">K</span></div><div class="gd" data-ed="part3/10-glossary.html:21">How many neighbors to average. Small <span class="m">K</span> is flexible and noisy, large <span class="m">K</span> is smooth and broad.</div></div>
+    <div class="gitem"><div class="gt" data-ed="part3/10-glossary.html:22">curse of dimensionality</div><div class="gd" data-ed="part3/10-glossary.html:23">In many dimensions, the nearest neighbors are not near. Flexible local methods lose their advantage.</div></div>
     <div class="gitem"><div class="gt" data-ed="part3/10-glossary.html:24">flexibility</div><div class="gd" data-ed="part3/10-glossary.html:25">How many shapes a model can take. Polynomial degree and 1/<span class="m">K</span> are both measures of it.</div></div>
     <div class="gitem"><div class="gt" data-ed="part3/10-glossary.html:26">bias</div><div class="gd" data-ed="part3/10-glossary.html:27">How far the average fit sits from the truth. The error of being the wrong shape.</div></div>
     <div class="gitem"><div class="gt" data-ed="part3/10-glossary.html:28">variance</div><div class="gd" data-ed="part3/10-glossary.html:29">How much the fit changes from one sample to the next.</div></div>
@@ -1600,7 +1600,7 @@ function mkPlot(id, opts){
       } }
     ctx.fillStyle = col("--ink-soft");
     if (cfg.xlabel){
-      /* centred on the plot, not the canvas, so the nearer edge decides */
+      /* centered on the plot, not the canvas, so the nearer edge decides */
       fitFont(cfg.xlabel, 2*Math.min((p.L+p.R)/2, p.W - (p.L+p.R)/2) - 8);
       ctx.textAlign="center"; ctx.textBaseline="bottom"; ctx.fillText(cfg.xlabel, (p.L+p.R)/2, p.H-1);
     }
@@ -1623,7 +1623,7 @@ function mkPlot(id, opts){
     ctx.restore();
   };
   /* s.shape: "circle" (default) or "triangle". Two classes told apart by shape
-     survive a bad projector and a colour-blind reader, which colour alone does
+     survive a bad projector and a color-blind reader, which color alone does
      not. The triangle is sized to carry the same ink as the circle it replaces,
      so neither class looks heavier than the other. */
   p.dots = function(pts, s){
@@ -1637,7 +1637,7 @@ function mkPlot(id, opts){
       if (tri){
         /* equal-area: a triangle of circumradius r covers about 0.41 of the
            circle, so scale up to match, then sit it a little low so its
-           centre of mass lands on the data point rather than its apex */
+           center of mass lands on the data point rather than its apex */
         var R = r * 1.56, dy = R * 0.14;
         ctx.moveTo(X, Y - R + dy);
         ctx.lineTo(X + R*0.866, Y + R*0.5 + dy);
@@ -1935,7 +1935,7 @@ function layerToggles(hostId, spec, onChange){
     var style = (kind === "ln" || kind === "dash") ? "border-top-color:" + v
               : (kind === "ring") ? "border-color:" + v
               : "background:" + v;
-    /* s.ring outlines a light marker in a deeper colour, as the plot does.
+    /* s.ring outlines a light marker in a deeper color, as the plot does.
        The triangle swatch is cut out by clip-path, which would cut the
        outline off too, so an outlined triangle is drawn as a tiny SVG. */
     var sw = '<i class="sw ' + kind + '" style="' + style +
@@ -2089,7 +2089,7 @@ var TABS = (function(){
    Taken from the NeuroDataSets R package (OASIS_cross_tbl_df), via Rdatasets.
    Kept: the 316 participants with no dementia (CDR 0, or not rated because
    under 60), first scan only; the 20 same-day reliability rescans are dropped.
-   age: years. nwbv: normalised whole-brain volume, as a percentage of the
+   age: years. nwbv: normalized whole-brain volume, as a percentage of the
    estimated intracranial volume (the column x 100, to one decimal). */
 var OASIS = {
   age: [74,55,28,18,24,21,20,74,52,30,81,19,21,39,89,48,24,58,43,21,65,89,80,51,27,23,38,21,47,29,57,20,48,24,21,20,21,46,20,20,73,48,77,90,67,33,63,49,60,43,83,18,20,64,25,25,18,90,70,47,21,40,20,18,22,28,47,23,19,29,18,19,24,20,81,20,25,61,84,23,69,83,62,52,25,19,26,22,21,30,18,68,24,22,65,64,24,80,72,23,24,22,34,82,25,23,20,25,23,23,20,86,40,57,20,18,74,41,50,88,71,35,23,88,54,44,80,49,48,44,84,48,22,43,21,31,23,76,89,21,69,60,85,23,71,48,78,51,55,22,20,74,48,18,71,26,75,94,49,22,26,81,55,19,20,22,75,37,20,72,29,74,80,22,28,21,20,85,71,70,21,78,87,28,46,24,54,51,93,89,58,50,22,73,78,28,45,18,91,20,59,64,69,20,20,28,90,90,22,67,48,54,20,22,20,27,86,33,31,19,65,50,27,73,50,19,80,54,72,26,41,81,77,19,71,88,68,20,54,23,22,43,21,22,74,73,68,55,65,21,20,87,74,45,46,22,73,23,70,59,46,31,25,58,20,59,58,38,22,26,26,55,24,22,26,25,20,71,54,19,73,25,55,22,34,23,25,21,23,30,21,22,22,69,75,82,84,45,22,58,50,23,22,66,21,23,52,30,90,80,22,71,19,61,61,62],
@@ -2704,7 +2704,7 @@ var FAN = { b0:50, b1:2.0, b2:-0.25, b3:0 };
     return out;
   })();
 
-  /* age -> colour, so a point and its line match */
+  /* age -> color, so a point and its line match */
   function ageCol(a){
     var t = (a + 14)/28;
     var lo = hex2rgb(col("--c-test")), hi = hex2rgb(col("--c-model"));
@@ -2737,7 +2737,7 @@ var FAN = { b0:50, b1:2.0, b2:-0.25, b3:0 };
         if (yEnd > YD[0]+1 && yEnd < YD[1]-1) labs.push({a:a, Y:p.y(yEnd)});
       });
       /* the lines meet near sleep = 3 whenever the fan is narrow, so spread the
-         labels to at least GAP px apart, keeping their order, centred on where
+         labels to at least GAP px apart, keeping their order, centered on where
          the lines end */
       var GAP = 17;
       labs.sort(function(u, v){ return u.Y - v.Y; });
@@ -2957,7 +2957,7 @@ var FAN = { b0:50, b1:2.0, b2:-0.25, b3:0 };
     /* 20 and 40 would sit on top of 10 at this font size */
     var tk = [1,2,5,10];
     pu.axes({xt: tk.map(function(v){ return 1/v; }), yt: ticks(lo,hi,4),
-             xlabel:"more flexible  ->  fewer neighbours",
+             xlabel:"more flexible  ->  fewer neighbors",
              fmt:function(v){ return String(Math.round(1/v)); },
              fmtY:function(v){ return v.toFixed(2); }});
     pu.txt("KNN test MSE", pu.R-6, pu.T+11, {align:"right", color: col("--c-model"), font:'10px "IBM Plex Mono", monospace'});
@@ -2996,9 +2996,9 @@ var FAN = { b0:50, b1:2.0, b2:-0.25, b3:0 };
 
 
 /* ============================================================
-   06b — what a neighbourhood looks like, in two dimensions
+   06b — what a neighborhood looks like, in two dimensions
    ============================================================ */
-/* The data and the KNN maths, shared by the flat view and the 3D view below,
+/* The data and the KNN math, shared by the flat view and the 3D view below,
    so both panels are demonstrably the same model on the same points. */
 var KNN2D = (function(){
   function trueF(a, b){ return 1.8*Math.sin(2.0*a)*Math.cos(1.6*b); }
@@ -3055,7 +3055,7 @@ var KNN2D = (function(){
     t = t < 0 ? 0 : (t > 1 ? 1 : t);
     return PAL[Math.min(PAL.length-1, (t*PAL.length)|0)];
   }
-  /* mean absolute difference between neighbouring grid cells, for comparison */
+  /* mean absolute difference between neighboring grid cells, for comparison */
   function stepAt(K, G){
     var h = [], i, j;
     for (i=0;i<=G;i++){
@@ -3083,8 +3083,8 @@ var KNN2D = (function(){
   var L = layerToggles("nbrLayers", [
     {k:"surf",  label:"prediction surface", kind:"dot",  col:"--c-seq-hi", on:false},
     {k:"pts",   label:"training points",    kind:"dot",  col:"--c-data"},
-    {k:"disc",  label:"the neighbourhood",  kind:"dash", col:"--ink"},
-    {k:"links", label:"links to neighbours",kind:"ln",   col:"--ink-soft"}
+    {k:"disc",  label:"the neighborhood",  kind:"dash", col:"--ink"},
+    {k:"links", label:"links to neighbors",kind:"ln",   col:"--ink-soft"}
   ], function(){ draw(); });
 
   var P = KNN2D.P, VLO = KNN2D.VLO, VHI = KNN2D.VHI;
@@ -3092,8 +3092,8 @@ var KNN2D = (function(){
   var nearest = KNN2D.nearest, predict = KNN2D.predict;
   function rgbStr(c){ return "rgb(" + c[0] + "," + c[1] + "," + c[2] + ")"; }
 
-  /* the scale, so the colours are readable as numbers */
-  function colourbar(ctx, PAL, mark){
+  /* the scale, so the colors are readable as numbers */
+  function colorbar(ctx, PAL, mark){
     var bx = p.R + 14, bw = 15, by = p.T + 4, bh = (p.B - p.T) - 8;
     var i;
     for (i=0;i<PAL.length;i++){
@@ -3223,7 +3223,7 @@ var KNN2D = (function(){
     ctx.strokeStyle = col("--ink"); ctx.lineWidth = 2.6; ctx.stroke();
     ctx.restore();
 
-    colourbar(ctx, PAL2, res.v);
+    colorbar(ctx, PAL2, res.v);
     p.axes({xt:[-1,-0.5,0,0.5,1], yt:[-1,-0.5,0,0.5,1],
             xlabel:"x1", ylabel:"x2", fmt:function(v){ return v.toFixed(1); }});
 
@@ -3236,7 +3236,7 @@ var KNN2D = (function(){
 
     capEl.innerHTML = K === 1
       ? "At <b>K = 1</b> the disc holds a single point and the prediction copies it exactly, noise included. The surface is a tiling of flat cells, one per training point."
-      : "The " + K + " ringed points are the neighbourhood. Their average height is the prediction, drawn in the centre marker. " +
+      : "The " + K + " ringed points are the neighborhood. Their average height is the prediction, drawn in the center marker. " +
         "Notice the disc grows wherever the data thin out: the same K reaches much further in an empty corner.";
   }
 
@@ -3383,8 +3383,8 @@ var KNN2D = (function(){
       row("plain", "distinct heights possible", K === 1 ? "80, one per point" : "many combinations of " + K);
 
     capEl.innerHTML = K === 1
-      ? "At <b>K = 1</b> the surface is a terrain of flat plateaus, one per training point, with a sheer drop at every boundary. The model has memorised the data exactly."
-      : "Each tile is still flat, because KNN returns one number for a whole neighbourhood. Raising <b>K</b> lowers the risers: the average step between neighbouring cells is now " +
+      ? "At <b>K = 1</b> the surface is a terrain of flat plateaus, one per training point, with a sheer drop at every boundary. The model has memorized the data exactly."
+      : "Each tile is still flat, because KNN returns one number for a whole neighborhood. Raising <b>K</b> lowers the risers: the average step between neighboring cells is now " +
         fmt(step,3) + ", against " + fmt(KNN2D.stepAt(1, G), 3) + " at K = 1.";
   }
 
@@ -3409,7 +3409,7 @@ var KNN2D = (function(){
 
   var L = layerToggles("curse3Layers", [
     {k:"pts",  label:"the 100 points",   kind:"dot",  col:"--c-data"},
-    {k:"hood", label:"the neighbourhood",kind:"dot",  col:"--c-seq-hi"},
+    {k:"hood", label:"the neighborhood",kind:"dot",  col:"--c-seq-hi"},
     {k:"box",  label:"axes",             kind:"dash", col:"--ink-faint"}
   ], function(){ draw(); });
 
@@ -3440,7 +3440,7 @@ var KNN2D = (function(){
     S3.sync();
     if (L.on("box")) S3.box();
 
-    var e = toBox(s);                       /* far edge of the neighbourhood */
+    var e = toBox(s);                       /* far edge of the neighborhood */
     var items = [];
 
     if (L.on("hood")){
@@ -3522,7 +3522,7 @@ var KNN2D = (function(){
       (P_ === 1
         ? "In one dimension a short reach is already a big share of the data."
         : "The same reach caught " + c1 + " in one dimension. Every axis you add multiplies the share by " +
-          (100*s).toFixed(0) + "&#37; again, and the neighbourhood empties out.");
+          (100*s).toFixed(0) + "&#37; again, and the neighborhood empties out.");
   }
 
   var seg = document.getElementById("cu3Seg");
@@ -3775,8 +3775,8 @@ var KNN2D = (function(){
     for (var i=0;i<40;i++){ var t = r(); x.push(t); y.push(trueF(t) + gauss(r)*SIG); }
     return { x:x, y:y };
   })();
-  /* Var(epsilon) as this sample actually realised it. The nominal SIG*SIG is
-     0.303, the 40 draws came out at 0.311, and it is the realised figure that
+  /* Var(epsilon) as this sample actually realized it. The nominal SIG*SIG is
+     0.303, the 40 draws came out at 0.311, and it is the realized figure that
      the measured test MSE contains. */
   var IRR = (function(){
     var s2 = 0;
@@ -3804,7 +3804,7 @@ var KNN2D = (function(){
      swings hardest, while uniform test points almost never land there. Using
      the grid overstated variance by a factor of two at degree 10 and broke the
      identity that test error is bias + variance + noise. */
-  function analyse(n, d){
+  function analyze(n, d){
     var cs = makeCohorts(n), curves = [], tpred = [], k, g, i;
     var trainMSE = 0, testMSE = 0;
     for (k=0;k<REPS;k++){
@@ -3852,7 +3852,7 @@ var KNN2D = (function(){
     if (sweepKey === key) return sweepCache;
     var b = [], v = [], tr = [], te = [];
     for (var d=1; d<=DMAX; d++){
-      var a = analyse(n, d);
+      var a = analyze(n, d);
       b.push(a.bias2); v.push(a.vari); tr.push(a.train); te.push(a.test);
     }
     sweepCache = {b:b, v:v, tr:tr, te:te}; sweepKey = key;
@@ -3862,7 +3862,7 @@ var KNN2D = (function(){
   function draw(){
     var d = +elD.value, n = +elN.value;
     lbD.textContent = d; lbN.textContent = n;
-    var A = analyse(n, d);
+    var A = analyze(n, d);
 
     p.sync(); p.frame();
     var xt = [0,0.25,0.5,0.75,1], yt = [-3,-2,-1,0,1,2,3];

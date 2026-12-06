@@ -285,7 +285,7 @@ input[type=range]::-moz-range-thumb{
 .stat.valid{border-left-color:var(--c-val-line)} .stat.valid .val{color:var(--c-val-ink)}
 .stat.plain .val{color:var(--ink)}
 
-/* One category's coefficients, with the category's colour down the side. The
+/* One category's coefficients, with the category's color down the side. The
    baseline's box is dashed, like its line on the plot, and has no sliders. */
 .coefset{
   display:flex;flex-direction:column;gap:.4rem;padding:.55rem .65rem;
@@ -305,7 +305,7 @@ input[type=range]::-moz-range-thumb{
 .legend i.dash{height:0;border-top:2px dashed var(--ink-faint);border-radius:0;width:14px}
 /* ------------------------------------------------------------------
    Layer toggles: a legend you can switch off. Each row doubles as the
-   key for its figure, so the colour beside the label is the colour on
+   key for its figure, so the color beside the label is the color on
    the plot. Built by layerToggles() in core.js.
    ------------------------------------------------------------------ */
 .layers{display:flex;flex-wrap:wrap;gap:.32rem .95rem;margin:.7rem 0 0}
@@ -319,7 +319,7 @@ input[type=range]::-moz-range-thumb{
 .lay i.sw{width:11px;height:11px;border-radius:3px;flex:none;display:inline-block}
 .lay i.sw.dot{border-radius:50%}
 .lay i.sw.ring{background:transparent;border:1.5px solid;border-radius:50%}
-/* a class told apart by shape rather than colour */
+/* a class told apart by shape rather than color */
 .lay i.sw.tri{border-radius:0;clip-path:polygon(50% 0,100% 100%,0 100%);width:13px;height:12px}
 /* an X, for centroids */
 .lay i.sw.cross{border-radius:0;clip-path:polygon(0 18%,18% 0,50% 32%,82% 0,100% 18%,68% 50%,100% 82%,82% 100%,50% 68%,18% 100%,0 82%,32% 50%)}
@@ -376,10 +376,10 @@ input[type=range]::-moz-range-thumb{
   overflow-x:auto;line-height:1.9;
 }
 .eq.tight{padding:.7rem;font-size:1rem;margin:.8rem 0}
-/* Stacked maths (fractions, sums with limits).
+/* Stacked math (fractions, sums with limits).
    An inline-flex column takes its baseline from its FIRST item, so a summation
    would sit with the upper limit on the text baseline and the sigma dangling a
-   line below it. vertical-align:middle centres the whole stack on the text
+   line below it. vertical-align:middle centers the whole stack on the text
    instead, which is where both a fraction bar and a sigma belong. */
 .frac{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;margin:0 .18em;font-size:.92em;line-height:1.15}
 .frac>span:first-child{border-bottom:1px solid currentColor;padding:0 .4em .14em}
@@ -401,7 +401,7 @@ input[type=range]::-moz-range-thumb{
 /* several equations stacked inside one .eq block, left aligned as a group */
 .mline{display:block;width:fit-content;margin:.32rem auto;text-align:left}
 /* lines read in order (an algorithm, a chain of steps): left aligned as one
-   block, the block centred in its .eq. An indented line takes .in */
+   block, the block centered in its .eq. An indented line takes .in */
 .algo{display:inline-block;text-align:left;line-height:2.05}
 .algo .in{padding-left:1.8em}
 /* a big product sign, for the likelihood */
@@ -1022,7 +1022,7 @@ section.tabpanel{padding:2.6rem 0 0}
           <input type="range" id="b1d1" min="-80" max="80" value="18" step="1">
         </div>
         <div class="stats" id="bnd1Stats"></div>
-        <p class="notecap" data-ed="part4/03-decision-boundary.html:7">The strip along the bottom is the same probability, drawn as a colour instead of a height.<br>We will need it in the next plot, where both axes are taken by predictors.</p>
+        <p class="notecap" data-ed="part4/03-decision-boundary.html:7">The strip along the bottom is the same probability, drawn as a color instead of a height.<br>We will need it in the next plot, where both axes are taken by predictors.</p>
       </div>
     </div>
   </div>
@@ -1410,7 +1410,7 @@ section.tabpanel{padding:2.6rem 0 0}
 <section id="s35">
   <div class="shead"><div class="num">06</div><h2 data-ed="part4/05-knn-classifier.html:0">The KNN classifier</h2></div>
   <div class="prose">
-    <p data-ed="part4/05-knn-classifier.html:1">Class 2 used nearest neighbours for regression: find the <span class="m">K</span> closest training points and average their <span class="m">y</span>.
+    <p data-ed="part4/05-knn-classifier.html:1">Class 2 used nearest neighbors for regression: find the <span class="m">K</span> closest training points and average their <span class="m">y</span>.
       <br>For classification, we use the same idea: find the <span class="m">K</span> closest points and take a vote.</p>
   </div>
 
@@ -1422,7 +1422,7 @@ section.tabpanel{padding:2.6rem 0 0}
   </div>
 
   <div class="prose">
-    <p data-ed="part4/05-knn-classifier.html:2">The fraction of the neighbourhood belonging to class <span class="m">j</span>, used as a probability. Whichever class wins the vote is the prediction.</p>
+    <p data-ed="part4/05-knn-classifier.html:2">The fraction of the neighborhood belonging to class <span class="m">j</span>, used as a probability. Whichever class wins the vote is the prediction.</p>
     <p data-ed="part4/05-knn-classifier.html:3">The difference from simple logistic regression is that the KNN decision boundary can take any shape:</p>
   </div>
 
@@ -1438,7 +1438,7 @@ section.tabpanel{padding:2.6rem 0 0}
       </div>
       <div class="ctl">
         <div class="ctl-row">
-          <label>neighbours <span class="m">K</span> <span class="v" id="bndKv">15</span></label>
+          <label>neighbors <span class="m">K</span> <span class="v" id="bndKv">15</span></label>
           <input type="range" id="bndK" min="1" max="60" value="15" step="1">
         </div>
         <div class="btnrow">
@@ -1491,7 +1491,7 @@ section.tabpanel{padding:2.6rem 0 0}
     <div class="gitem"><div class="gt" data-ed="part4/06-glossary.html:8">logit</div><div class="gd" data-ed="part4/06-glossary.html:9">log(<span class="m">p</span>/(1&minus;<span class="m">p</span>)), the log odds. The scale on which logistic regression is a straight line.</div></div>
     <div class="gitem"><div class="gt" data-ed="part4/06-glossary.html:10">odds ratio</div><div class="gd" data-ed="part4/06-glossary.html:11"><span class="m">e</span><sup><span class="m">&beta;<sub>1</sub></span></sup>. What the odds are multiplied by for one more unit of <span class="m">X</span>.</div></div>
     <div class="gitem"><div class="gt" data-ed="part4/06-glossary.html:12">likelihood</div><div class="gd" data-ed="part4/06-glossary.html:13">The probability of the data we collected, read as a function of the coefficients.</div></div>
-    <div class="gitem"><div class="gt" data-ed="part4/06-glossary.html:14">log-likelihood</div><div class="gd" data-ed="part4/06-glossary.html:15">Its log, which turns the product into a sum. What the optimiser actually maximises.</div></div>
+    <div class="gitem"><div class="gt" data-ed="part4/06-glossary.html:14">log-likelihood</div><div class="gd" data-ed="part4/06-glossary.html:15">Its log, which turns the product into a sum. What the optimizer actually maximizes.</div></div>
     <div class="gitem"><div class="gt" data-ed="part4/06-glossary.html:16">maximum<br>likelihood</div><div class="gd" data-ed="part4/06-glossary.html:17">Choosing the coefficients that make the observed data most probable.</div></div>
     <div class="gitem"><div class="gt" data-ed="part4/06-glossary.html:18">no closed form</div><div class="gd" data-ed="part4/06-glossary.html:19">The score equations cannot be solved algebraically, so the fit is found by iterating.</div></div>
     <div class="gitem"><div class="gt" data-ed="part4/06-glossary.html:20">perfect separation</div><div class="gd" data-ed="part4/06-glossary.html:21">Some value of <span class="m">X</span> splits the classes cleanly, so the likelihood has no maximum and the coefficients diverge.</div></div>
@@ -1664,7 +1664,7 @@ function mkPlot(id, opts){
       } }
     ctx.fillStyle = col("--ink-soft");
     if (cfg.xlabel){
-      /* centred on the plot, not the canvas, so the nearer edge decides */
+      /* centered on the plot, not the canvas, so the nearer edge decides */
       fitFont(cfg.xlabel, 2*Math.min((p.L+p.R)/2, p.W - (p.L+p.R)/2) - 8);
       ctx.textAlign="center"; ctx.textBaseline="bottom"; ctx.fillText(cfg.xlabel, (p.L+p.R)/2, p.H-1);
     }
@@ -1687,7 +1687,7 @@ function mkPlot(id, opts){
     ctx.restore();
   };
   /* s.shape: "circle" (default) or "triangle". Two classes told apart by shape
-     survive a bad projector and a colour-blind reader, which colour alone does
+     survive a bad projector and a color-blind reader, which color alone does
      not. The triangle is sized to carry the same ink as the circle it replaces,
      so neither class looks heavier than the other. */
   p.dots = function(pts, s){
@@ -1701,7 +1701,7 @@ function mkPlot(id, opts){
       if (tri){
         /* equal-area: a triangle of circumradius r covers about 0.41 of the
            circle, so scale up to match, then sit it a little low so its
-           centre of mass lands on the data point rather than its apex */
+           center of mass lands on the data point rather than its apex */
         var R = r * 1.56, dy = R * 0.14;
         ctx.moveTo(X, Y - R + dy);
         ctx.lineTo(X + R*0.866, Y + R*0.5 + dy);
@@ -1999,7 +1999,7 @@ function layerToggles(hostId, spec, onChange){
     var style = (kind === "ln" || kind === "dash") ? "border-top-color:" + v
               : (kind === "ring") ? "border-color:" + v
               : "background:" + v;
-    /* s.ring outlines a light marker in a deeper colour, as the plot does.
+    /* s.ring outlines a light marker in a deeper color, as the plot does.
        The triangle swatch is cut out by clip-path, which would cut the
        outline off too, so an outlined triangle is drawn as a tiny SVG. */
     var sw = '<i class="sw ' + kind + '" style="' + style +
@@ -2270,7 +2270,7 @@ function logitFit(rows, y, iters){
 }
 
 /* ---------- the running example ----------
-   A normalised resting-state connectivity score against whether that subject
+   A normalized resting-state connectivity score against whether that subject
    met criteria for MDD. Simulated, but built the way the real thing behaves:
    the score shifts the odds, it does not determine the diagnosis. */
 var MDD = (function(){
@@ -2290,14 +2290,14 @@ var MDD = (function(){
 })();
 function mddRows(x){ return x.map(function(v){ return [1, v]; }); }
 
-/* A colour at some strength, already mixed with the plot's background. Opaque on
+/* A color at some strength, already mixed with the plot's background. Opaque on
    purpose: shaded cells overlap by a pixel to hide seams, and see-through ones
    would darken every overlap into a plaid. */
 function washOver(bg, c, a){
   function mix(i){ return Math.round(bg[i] + (c[i] - bg[i])*a); }
   return "rgb(" + mix(0) + "," + mix(1) + "," + mix(2) + ")";
 }
-/* A fitted probability as a colour, from the controls' hue at 0 to the patients'
+/* A fitted probability as a color, from the controls' hue at 0 to the patients'
    at 1, shared by the boundary plots so the strip under the curve matches the
    shading on the plane. */
 function probTints(){
@@ -2423,7 +2423,7 @@ function probTints(){
       ctx.fillRect(P.L, P.y(1), P.R - P.L, P.y(0) - P.y(1));
     }
     P.grid(XT, S.yt);
-    /* dashed as well as red: the two parts stay apart without colour */
+    /* dashed as well as red: the two parts stay apart without color */
     if (L.on("out"))
       P.fnline(function(v){ var q = S.f(v); return (q < 0 || q > 1) ? q : NaN; },
                {color: col("--c-error"), w:2.2, dash:[6,4]});
@@ -2723,9 +2723,9 @@ function probTints(){
    03a — one predictor: the boundary is one point on the axis
    ============================================================
    One model drawn twice over the same X axis: as a height (the logistic function)
-   and as a colour (the strip), which is the only way the two-predictor plot can
+   and as a color (the strip), which is the only way the two-predictor plot can
    show it. The boundary is the same X in both: where the height crosses 0.5, and
-   where the colour passes its midpoint. */
+   where the color passes its midpoint. */
 (function(){
   var XD = [-3.6, 3.6], STRIP = [-0.3, -0.12];
   var p = mkPlot("cvBnd1", {xd:XD, yd:[STRIP[0], 1.08], padL:46, padT:26, padB:38});
@@ -2842,7 +2842,7 @@ function probTints(){
       : "The curve crosses 0.5 at <b>" + XV + " = " + fmt(mid, 2) + "</b>, and that is where the decision flips.<br>" +
         "To the " + (b1 > 0 ? "right" : "left") + " of it " + P + " is above 0.5 and we decide patient. " +
         "To the " + (b1 > 0 ? "left" : "right") + " it is below 0.5 and we decide control.<br>" +
-        "Points outlined in the boundary's colour are on the wrong side of it.";
+        "Points outlined in the boundary's color are on the wrong side of it.";
   }
 
   e0.addEventListener("input", draw);
@@ -2934,7 +2934,7 @@ function probTints(){
     }
     p.grid([-2,-1,0,1,2], [-2,-1,0,1,2]);
 
-    /* shape carries the class, colour only reinforces it: a lecture-room
+    /* shape carries the class, color only reinforces it: a lecture-room
        projector flattens the two hues long before it flattens the outlines.
        Filled is training and hollow is test, as in the earlier classes, and an
        ink outline on either one means the wrong side of this boundary. */
@@ -2988,7 +2988,7 @@ function probTints(){
         teR + " of the " + TE.length + "</b> test subjects.<br>" +
         "For comparison, the maximum-likelihood fit (the button) gets " + FIT_TR + " training and " + FIT_TE + " test subjects right.<br>" +
         "The test subjects were never used to fit it, so the test count is the honest one.<br>" +
-        "Points outlined in the boundary's colour are on the wrong side of it.<br>" +
+        "Points outlined in the boundary's color are on the wrong side of it.<br>" +
         "Scaling all three coefficients together leaves the line exactly where it is and only sharpens the shading.";
   }
 
@@ -3208,7 +3208,7 @@ function probTints(){
   for (var v=3.3; v>=-3.3; v-=0.3) SPOTS.push(v);
 
   /* A category's name beside its own line, at the first spot with no line running
-     through the text. Centred over a flat stretch; a steep stretch only clears the
+     through the text. Centered over a flat stretch; a steep stretch only clears the
      text with the name off to one side. Says whether it found a spot. With none the
      line goes without for now: the legend under the plots still names it. */
   function nameLine(P, taken, str, color, f, drawn, spots){
@@ -3491,7 +3491,7 @@ var MET = (function(){
   ], function(){ MET.emit(); });
 
   /* A smoothed picture of the 400 scores, reflected at 0 and 1 so the
-     boundaries are not under-counted, and normalised per class so that the
+     boundaries are not under-counted, and normalized per class so that the
      area above the threshold is the rate for that class. Cached: it depends
      on the cohort, not on where the threshold happens to be. */
   var dcache = {};
@@ -3740,7 +3740,7 @@ var KNNC = (function(){
     }
     if (L.on("logit"))
       p.fnline(function(a){ return -(B[0] + B[1]*a)/B[2]; }, {color: col("--c-alt"), w:2.6});
-    /* shape, not just colour: the two shaded regions behind these points are
+    /* shape, not just color: the two shaded regions behind these points are
        already carrying the same two hues */
     TR.forEach(function(d){
       if (!L.on(d.y ? "pat" : "ctrl")) return;
@@ -3837,7 +3837,7 @@ var KNNC = (function(){
     KS.forEach(function(K){
       var a = 0, b = 0;
       /* training error at K = 1 is zero by construction: every point is its
-         own nearest neighbour, so it is scored including itself, as it would
+         own nearest neighbor, so it is scored including itself, as it would
          be in practice */
       TR.forEach(function(d){ if (vote(TR, K, d.a, d.b, false) !== d.y) a++; });
       TE.forEach(function(d){ if (vote(TR, K, d.a, d.b, false) !== d.y) b++; });

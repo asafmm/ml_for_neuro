@@ -285,7 +285,7 @@ input[type=range]::-moz-range-thumb{
 .stat.valid{border-left-color:var(--c-val-line)} .stat.valid .val{color:var(--c-val-ink)}
 .stat.plain .val{color:var(--ink)}
 
-/* One category's coefficients, with the category's colour down the side. The
+/* One category's coefficients, with the category's color down the side. The
    baseline's box is dashed, like its line on the plot, and has no sliders. */
 .coefset{
   display:flex;flex-direction:column;gap:.4rem;padding:.55rem .65rem;
@@ -305,7 +305,7 @@ input[type=range]::-moz-range-thumb{
 .legend i.dash{height:0;border-top:2px dashed var(--ink-faint);border-radius:0;width:14px}
 /* ------------------------------------------------------------------
    Layer toggles: a legend you can switch off. Each row doubles as the
-   key for its figure, so the colour beside the label is the colour on
+   key for its figure, so the color beside the label is the color on
    the plot. Built by layerToggles() in core.js.
    ------------------------------------------------------------------ */
 .layers{display:flex;flex-wrap:wrap;gap:.32rem .95rem;margin:.7rem 0 0}
@@ -319,7 +319,7 @@ input[type=range]::-moz-range-thumb{
 .lay i.sw{width:11px;height:11px;border-radius:3px;flex:none;display:inline-block}
 .lay i.sw.dot{border-radius:50%}
 .lay i.sw.ring{background:transparent;border:1.5px solid;border-radius:50%}
-/* a class told apart by shape rather than colour */
+/* a class told apart by shape rather than color */
 .lay i.sw.tri{border-radius:0;clip-path:polygon(50% 0,100% 100%,0 100%);width:13px;height:12px}
 /* an X, for centroids */
 .lay i.sw.cross{border-radius:0;clip-path:polygon(0 18%,18% 0,50% 32%,82% 0,100% 18%,68% 50%,100% 82%,82% 100%,50% 68%,18% 100%,0 82%,32% 50%)}
@@ -376,10 +376,10 @@ input[type=range]::-moz-range-thumb{
   overflow-x:auto;line-height:1.9;
 }
 .eq.tight{padding:.7rem;font-size:1rem;margin:.8rem 0}
-/* Stacked maths (fractions, sums with limits).
+/* Stacked math (fractions, sums with limits).
    An inline-flex column takes its baseline from its FIRST item, so a summation
    would sit with the upper limit on the text baseline and the sigma dangling a
-   line below it. vertical-align:middle centres the whole stack on the text
+   line below it. vertical-align:middle centers the whole stack on the text
    instead, which is where both a fraction bar and a sigma belong. */
 .frac{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;margin:0 .18em;font-size:.92em;line-height:1.15}
 .frac>span:first-child{border-bottom:1px solid currentColor;padding:0 .4em .14em}
@@ -401,7 +401,7 @@ input[type=range]::-moz-range-thumb{
 /* several equations stacked inside one .eq block, left aligned as a group */
 .mline{display:block;width:fit-content;margin:.32rem auto;text-align:left}
 /* lines read in order (an algorithm, a chain of steps): left aligned as one
-   block, the block centred in its .eq. An indented line takes .in */
+   block, the block centered in its .eq. An indented line takes .in */
 .algo{display:inline-block;text-align:left;line-height:2.05}
 .algo .in{padding-left:1.8em}
 /* a big product sign, for the likelihood */
@@ -695,15 +695,15 @@ section.tabpanel{padding:2.6rem 0 0}
 <section id="s85">
   <div class="shead"><div class="num">01</div><h2 data-ed="part9/00-a-toy-example.html:0">A toy example</h2></div>
   <div class="prose">
-    <p data-ed="part9/00-a-toy-example.html:1">So far, every problem came with features <span class="m">X</span> and a target <span class="m">y</span>: supervised learning.
-      <br>In <strong>unsupervised learning</strong> we do not have a target <span class="m">y</span>. We look for patterns in the features <span class="m">X</span> that can benefit us somewhere down the road:</p>
+    <p data-ed="part9/00-a-toy-example.html:1">So far, we talked about supervised learning, where every data came with features <span class="m">X</span> and a target <span class="m">y</span>.
+      <br>Today, we first talk about about&nbsp;<strong>unsupervised learning,</strong>&nbsp;where we do not have a target <span class="m">y</span>.&nbsp;<br>We look for patterns in the features <span class="m">X</span> that can benefit us somewhere down the road:</p>
     <ol>
       <li data-ed="part9/00-a-toy-example.html:2"><strong>Visualization:</strong> seeing data with many features in one plot.</li>
       <li data-ed="part9/00-a-toy-example.html:3"><strong>Dimensionality reduction:</strong> replacing many features with a few.</li>
-      <li data-ed="part9/00-a-toy-example.html:4"><strong>Clustering:</strong> finding groups of similar subjects (class 1).</li>
+      <li data-ed="part9/00-a-toy-example.html:4"><strong>Clustering:</strong> finding groups of similar subjects.</li>
     </ol>
     <p data-ed="part9/00-a-toy-example.html:5"><strong>Principal component analysis</strong> (PCA) does the first two. It looks for the directions in which the subjects differ the most.</p>
-    <p data-ed="part9/00-a-toy-example.html:6">A toy example: we measured the length and the height of 60 fish.
+    <p data-ed="part9/00-a-toy-example.html:6">A synthetic toy example: we measured the length and the height of 60 fish.
       <br>Bigger fish are both longer and taller, so the two features rise together, and most of what tells one fish from another is a single thing: its size.
       <br>PCA finds that direction, and makes it a new axis.</p>
   </div>
@@ -732,26 +732,22 @@ section.tabpanel{padding:2.6rem 0 0}
             <tr><td>height</td><td>0.71</td><td>0.71</td></tr>
           </table>
         </div>
-        <p class="notecap" data-ed="part9/00-a-toy-example.html:9">Each dot is one fish: its length and its height, standardized, so the centre is the average fish. The fish are simulated.
-          <br>The first half of the slider turns the picture until the PC1 axis lies flat. The second half flattens the cloud onto it, dropping PC2.
-          <br>At the end, the fish that sit at &minus;3, 0 and +3 along the new axis are drawn to scale.</p>
+        <p class="notecap" data-ed="part9/00-a-toy-example.html:9">Each dot is one fish: its length and its height, standardized, so the center is the average fish.<br>The first half of the slider turns the picture until the PC1 axis lies as the new axis. Then, the points are projected to this new axis.<br>At the end, the fish that sit at −3, 0 and +3 along the new axis are drawn to scale.</p>
       </div>
     </div>
   </div>
 
   <div class="prose">
     <p data-ed="part9/00-a-toy-example.html:10">Each fish's place along the new axis is a new feature, the <strong>first principal component</strong> (PC1), and its value for each fish is that fish's <strong>score</strong>: one number instead of two. Here PC1 is the size of the fish: small fish at the left end, big fish at the right.
-      <br>PC1 is a weighted sum of the two features, and the weights are its <strong>loadings</strong> (the table): a fish's score is 0.71 &times; length + 0.71 &times; height, both standardized. Length and height count the same.</p>
-    <p data-ed="part9/00-a-toy-example.html:11">Turning the picture loses nothing. Flattening it drops the <strong>second principal component</strong> (PC2), each fish's place along the PC2 arrow, at right angles to the first: the shape of the fish, long and flat or short and tall.
-      <br>Its loadings are &minus;0.71 for length and 0.71 for height, so fish that are tall for their length score high on PC2.
-      <br>PC2 held only 17% of the variance, so one number still tells the fish apart well.</p>
+      <br>PC1 is a weighted sum of the two features, and the weights are called&nbsp;<strong>loadings</strong> (shown in the small table): a fish's score is 0.71 × length + 0.71 × height</p>
+    <p data-ed="part9/00-a-toy-example.html:11">When projecting the points to PC1, we can still separate the different fish quite well. This is shown by the fact that PC1 keeps 83% of the variability in the original data (out of var(height) + var(length)).</p>
   </div>
 
   <div class="prose">
     <h3 data-ed="part9/00-a-toy-example.html:12">PC1 is not a regression line</h3>
-    <p data-ed="part9/00-a-toy-example.html:13">A line through the cloud may remind us of linear regression (class 1), but it is not the same line.
+    <p data-ed="part9/00-a-toy-example.html:13">This line through a cloud of points may remind us of linear regression, but it is not the same line.
       <br>Regression has a target. To predict height from length, it measures each error vertically, in height, and least squares makes those errors as small as possible.
-      <br>PCA has no target: length and height count the same. So it measures each fish's distance at right angles to the line.</p>
+      <br>PCA has no target: length and height count the same. So it measures each fish's distance at right angles to the line. The point is to find the best combination of features that capture the most variance.</p>
   </div>
 
   <div class="panel">
@@ -782,14 +778,12 @@ section.tabpanel{padding:2.6rem 0 0}
   </div>
 
   <div class="prose">
-    <p data-ed="part9/00-a-toy-example.html:17">The regression line is flatter. With both features standardized, its slope is their correlation, <span class="m">r</span> = 0.67 (class 1), while PC1's slope is 1.
-      <br>Since the correlation is not perfect, the predicted height of a long fish stays closer to the average height.
-      <br>Predicting length from height would give a third line, steeper than PC1. Regression depends on which feature is the target; PCA gives one line for both.</p>
+    <p data-ed="part9/00-a-toy-example.html:17">The regression line is flatter. With both features standardized, its slope is their correlation, <span class="m">r</span> = 0.67, while PC1's slope is 1.</p>
   </div>
 
   <div class="key">
     <div class="lbl" data-ed="part9/00-a-toy-example.html:18">Key idea</div>
-    <p data-ed="part9/00-a-toy-example.html:19">PCA turns the data onto new axes. The subjects' places along them are new features, the principal components, ordered by how much they vary. Keeping only the first few describes each subject with fewer numbers, while losing little.
+    <p data-ed="part9/00-a-toy-example.html:19">PCA turns the data onto new axes. The subjects' places along them are new features, the principal components. Keeping only the first few PCs describes each subject with fewer numbers, while losing little.
       <br>Unlike a regression line, PC1 has no target: it treats all the features the same.</p>
   </div>
 </section>
@@ -798,11 +792,9 @@ section.tabpanel{padding:2.6rem 0 0}
 <section id="s81">
   <div class="shead"><div class="num">02</div><h2 data-ed="part9/01-principal-components.html:0">Principal components</h2></div>
   <div class="prose">
-    <p data-ed="part9/01-principal-components.html:1">How does PCA find its direction? Let's look at real data, again with two features: the cortical thickness of IP0, a region in the intraparietal sulcus, in the left and in the right hemisphere, for 60 of the ABIDE participants of class 5.
+    <p data-ed="part9/01-principal-components.html:1">How does PCA find its direction?&nbsp;<br>Let's look at real data, again with two features: the cortical thickness of IP0, a region in the intraparietal sulcus, in the left and in the right hemisphere, for 60 of the ABIDE participants.
       <br>The two are correlated (<span class="m">r</span> = 0.65): a participant with a thick left IP0 tends to have a thick right IP0.</p>
-    <p data-ed="part9/01-principal-components.html:2">Below, both thicknesses are centred: we subtract each one's mean, so the average participant sits at 0, 0.
-      <br>Each participant is projected onto a line through 0 (the short grey lines).
-      <br>Turn the line: in which direction do the projections spread out the most?</p>
+    <p data-ed="part9/01-principal-components.html:2">Below, both thicknesses are centered: we subtract each one's mean, so the average participant sits at (0, 0). This is important for PCA, as we will soon see.<br>Each participant is projected onto a line (the short gray lines). We can turn the line and see in which direction the projections spread out the most.</p>
   </div>
 
   <div class="panel">
@@ -827,17 +819,16 @@ section.tabpanel{padding:2.6rem 0 0}
         </div>
         <div class="stats" id="plStats"></div>
         <p class="notecap" data-ed="part9/01-principal-components.html:5">Each dot is one participant: their left and right IP0 thickness, in mm, minus the mean of the 60. The line passes through 0, the average participant.
-          <br>Each orange dot is a participant's projection onto the line, at the end of the grey line that meets it at a right angle.
-          <br>The two loadings give the direction of the line: how much each hemisphere counts along it. Their squares always add up to 1.
-          <br>The two axes share one scale, so right angles look right.</p>
+          <br>Each orange dot is a participant's projection onto the line, at the end of the gray line that meets it at a right angle.
+          <br>The two loadings give the direction of the line: how much each hemisphere counts along it. Their squares always add up to 1.</p>
       </div>
     </div>
   </div>
 
   <div class="prose">
-    <p data-ed="part9/01-principal-components.html:6">The direction of most variance is at 47&deg;, close to the diagonal: the projections onto it keep 82% of the total variance.
-      <br>The variance along the line and the mean squared distance to it always add up to the total. So it is also the line that passes closest to the points.</p>
-    <p data-ed="part9/01-principal-components.html:7">Each participant's position along this line is a new feature, the <strong>first principal component</strong> (PC1), and its value for each participant is their <strong>score</strong>. PC1 is a weighted sum of the old features (each one centred to mean 0):</p>
+    <p data-ed="part9/01-principal-components.html:6">The direction of most variance is at 47°, close to the diagonal: the projections onto it keep 82% of the total variance.
+      <br>When a projection keeps a high proportion of variance, it means we can differentiate between subjects by using this new projection, instead of the original two features.</p>
+    <p data-ed="part9/01-principal-components.html:7">Each participant's position along this line is a new feature, the <strong>first principal component</strong> (PC1), and its value for each participant is their <strong>score</strong>. PC1 is a weighted sum of the old features (each one centered to mean 0):</p>
   </div>
 
   <div class="eq">
@@ -857,17 +848,16 @@ section.tabpanel{padding:2.6rem 0 0}
   </div>
 
   <div class="prose">
-    <p data-ed="part9/01-principal-components.html:9">The scores have mean 0, so the mean of their squares is their variance. Without the constraint it could grow without limit: multiplying every loading by 10 multiplies the variance by 100.
-      <br>Together, the loadings make PC1's <strong>loading vector</strong>, (<span class="m">l<sub>11</sub></span>,&nbsp;<span class="m">l<sub>21</sub></span>,&nbsp;&hellip;,&nbsp;<span class="m">l<sub>p1</sub></span>), which points along the line. Its length is 1, like the original axes: the left IP0 axis is (1, 0).
+    <p data-ed="part9/01-principal-components.html:9">The scores have mean 0, so the mean of their squares is their variance (if this sentence was confusing, write the equation for variance and see what happens when the mean is 0).&nbsp;<br>The loadings are constrained to sum to 1. Without it, they could grow without limit: multiplying every loading by 10 multiplies the variance by 100, so we wouldn't find a solution to this problem. As we are comparing the variance of the projections, we want them to be on the same scale.&nbsp;<br><br>Together, the loadings make PC1's <strong>loading vector</strong>, (<span class="m">l<sub>11</sub></span>,&nbsp;<span class="m">l<sub>21</sub></span>,&nbsp;…,&nbsp;<span class="m">l<sub>p1</sub></span>), which points along the line. Its length is 1, like the original axes: the left IP0 axis is (1, 0).
       <br>Here <span class="m">p</span> = 2, and the loading vector is (0.68,&nbsp;0.73): PC1 adds up the two hemispheres, almost equally, so it measures the overall thickness of IP0.</p>
-    <p data-ed="part9/01-principal-components.html:10">The <strong>second principal component</strong> (PC2) is the position along the direction of most variance at right angles to the first. In two dimensions only one direction is left, close to the other diagonal, with loading vector (&minus;0.73,&nbsp;0.68). PC2 is the difference between the hemispheres, and it keeps the other 18%.</p>
+    <p data-ed="part9/01-principal-components.html:10">The <strong>second principal component</strong> (PC2) is defined as the direction of most variance at right angles to the first. In two dimensions only one direction is left, close to the other diagonal, with loading vector (−0.73,&nbsp;0.68). PC2 is the difference between the hemispheres, and it keeps the other 18%.</p>
     <p data-ed="part9/01-principal-components.html:11">With <span class="m">p</span> features there are up to <span class="m">p</span> components (or <span class="m">n</span> &minus; 1, if that is smaller). The direction of each one is at right angles to all the ones before it, and each keeps less of the variance.</p>
     <p data-ed="part9/01-principal-components.html:12">In scikit-learn, watch for the names: the loading vectors are called <em>components_</em>, and <em>transform</em> gives the scores.</p>
   </div>
 
   <div class="key">
     <div class="lbl" data-ed="part9/01-principal-components.html:13">Key idea</div>
-    <p data-ed="part9/01-principal-components.html:14">PCA replaces the features with new ones, the principal components: weighted sums of the original features, with the loadings as weights. PC1 is the weighted sum with the most variance; each next component has the most of what is left, along a direction at right angles to the ones before.</p>
+    <p data-ed="part9/01-principal-components.html:14">PCA replaces the features with new ones, the principal components: weighted sums of the original features, with the loadings as weights. PC1 is the weighted sum with the most variance, and each next component has the most of what is left, along a direction at perpendicular to the ones before.</p>
   </div>
 </section>
 
@@ -876,15 +866,15 @@ section.tabpanel{padding:2.6rem 0 0}
   <div class="shead"><div class="num">03</div><h2 data-ed="part9/02-loadings-and-scaling.html:0">Loadings and scaling</h2></div>
   <div class="prose">
     <p data-ed="part9/02-loadings-and-scaling.html:1">With more than two or three features we cannot draw the cloud, but we can draw what PCA finds in it.
-      <br>Back to the OASIS participants of class 6: 216 of them, with five columns: age, sex (female = 1), education, SES and MMSE.</p>
-    <p data-ed="part9/02-loadings-and-scaling.html:2">A <strong>biplot</strong> shows two things at once: each participant at their scores on PC1 and PC2 (the dots), and each column's loadings on PC1 and PC2 (the arrows).
-      <br>Columns whose arrows point the same way rise and fall together, and opposite arrows move against each other.</p>
+      <br>Now we will use 216 OASIS participants, each with five columns: age, sex (female = 1), education, SES and MMSE.</p>
+    <p data-ed="part9/02-loadings-and-scaling.html:2">To view the PCs, we will use a <b>biplot</b>.<br>A <strong>biplot</strong> shows two things at once: each participant at their scores on PC1 and PC2 (the dots), and each feature's loadings on PC1 and PC2 (the arrows).
+      <br>Features whose arrows point the same way rise and fall together, and opposite arrows move against each other.</p>
   </div>
 
   <div class="panel">
     <div class="panel-bar">
       <div class="t" data-ed="part9/02-loadings-and-scaling.html:3">A biplot of five columns</div>
-      <div class="hint" data-ed="part9/02-loadings-and-scaling.html:4">switch the centring and the scaling</div>
+      <div class="hint" data-ed="part9/02-loadings-and-scaling.html:4">switch the centering and the scaling</div>
     </div>
     <div class="panel-body panel-split wide-ctl">
       <div>
@@ -894,7 +884,7 @@ section.tabpanel{padding:2.6rem 0 0}
       </div>
       <div class="ctl">
         <div class="ctl-row">
-          <label><span>centre each column (mean 0)</span></label>
+          <label><span>center each column (mean 0)</span></label>
           <div class="btnrow">
             <div class="seg" id="biCen">
               <button class="on" data-v="1">yes</button>
@@ -915,7 +905,7 @@ section.tabpanel{padding:2.6rem 0 0}
         <div class="tblwrap">
           <table class="tbl" id="biTbl"></table>
         </div>
-        <p class="notecap" data-ed="part9/02-loadings-and-scaling.html:5">Dots: the 216 participants, at their scores on the first two components.
+        <p class="notecap" data-ed="part9/02-loadings-and-scaling.html:5">Note: SES ranges from 1 to 5, where 1 is the highest socioeconomic status.<br><br>Dots: the 216 participants, at their scores on the first two components.
           <br>Arrows: each column's loadings on the same two components, all stretched by one factor so they can be seen next to the scores. The table gives the loadings themselves.
           <br>A component's sign is arbitrary. Here PC1 is turned to grow with age, and PC2 with education.</p>
       </div>
@@ -924,22 +914,19 @@ section.tabpanel{padding:2.6rem 0 0}
 
   <div class="prose">
     <p data-ed="part9/02-loadings-and-scaling.html:6">Standardized, the first two components keep 62% of the variance of the five columns.
-      <br>Education points away from SES, since an SES of 1 is the highest status: more educated participants tend to have a higher status.
-      <br>Age points away from the MMSE: older participants have lower scores.
-      <br>Sex lies almost at right angles to PC1 (loading 0.06): it hardly moves with the other columns, so PC1 leaves it out.</p>
+      <br>Education and SES are negatively correlated because SES ranges from 1 to 5, and 1 is the highest status, and more educated participants tend to have a higher status. That's why the arrows point at opposite directions.<br>The same for age and MMSE pointing away from each other: older participants have lower scores.
+      <br>Sex lies almost at right angles to PC1 (loading 0.06): it hardly moves with the other features, so PC1 leaves it out.</p>
     <p data-ed="part9/02-loadings-and-scaling.html:7">Not scaled, PCA only sees the numbers: age varies by 12 years, while the female column varies by half a unit.
       <br>PC1 is almost exactly age (loading 1.00), and keeps 92% of the variance. Not because age matters most, but because it has the biggest numbers.</p>
-    <p data-ed="part9/02-loadings-and-scaling.html:8">Not centred, PCA measures every participant from 0 instead of from the average, and PC1 just points from 0 to the average participant.
-      <br>Scaled but not centred, that is mostly the MMSE (loading 0.76) and age (0.56): their means are the furthest from 0, at 8.0 and 5.9 SDs.
-      <br>PCA reports that this PC1 keeps 96.3%, but it counts the distances from 0, means included. Of the variance, PC1 keeps only 14%, less than PC2.</p>
-    <p data-ed="part9/02-loadings-and-scaling.html:9">That's why we always centre every feature, and usually standardize it (mean 0, SD 1), as we did for ridge and the lasso in class 5.
-      <br>When all the features share one unit, like the thickness in mm of the previous tab, scaling is optional. Centring is not.
-      <br>scikit-learn's PCA centres the features by itself, but does not scale them.</p>
+    <p data-ed="part9/02-loadings-and-scaling.html:8">Not centered, PCA measures every participant from 0 instead of from the average, and PC1 just points from 0 to the average participant.</p>
+    <p data-ed="part9/02-loadings-and-scaling.html:9">That's why we always center every feature, and usually standardize it (mean 0, SD 1), as we did for ridge and the lasso in class 5.
+      <br>When all the features share one unit, like the thickness in mm of the previous tab, scaling is optional. Centering is not.
+      <br>scikit-learn's PCA centers the features by itself, but does not scale them.</p>
   </div>
 
   <div class="key">
     <div class="lbl" data-ed="part9/02-loadings-and-scaling.html:10">Key idea</div>
-    <p data-ed="part9/02-loadings-and-scaling.html:11">The loadings tell what each component is made of, and a biplot draws them over the scores. Always centre the features, or PC1 just points at the average subject. Standardize them too, unless they share a unit: otherwise the feature with the biggest numbers takes over the first component.</p>
+    <p data-ed="part9/02-loadings-and-scaling.html:11">The loadings tell what each component is made of, and a biplot draws them over the scores. Always center the features, or PC1 just points at the average subject. You can standardize them too, otherwise the feature with the biggest scale takes over the first component.</p>
   </div>
 </section>
 
@@ -947,7 +934,7 @@ section.tabpanel{padding:2.6rem 0 0}
 <section id="s83">
   <div class="shead"><div class="num">04</div><h2 data-ed="part9/03-how-many-components.html:0">How many components?</h2></div>
   <div class="prose">
-    <p data-ed="part9/03-how-many-components.html:1">Each component keeps a share of the total variance, its <strong>proportion of variance explained</strong> (PVE). For the first component:</p>
+    <p data-ed="part9/03-how-many-components.html:1">Each principal component's objective is to find the direction which maximizes the variance of the projected data. Thus, it is common to calculate the share of the total variance that each PC holds, its <strong>proportion of variance explained</strong> (PVE). For the first component:</p>
   </div>
 
   <div class="eq">
@@ -956,9 +943,9 @@ section.tabpanel{padding:2.6rem 0 0}
   </div>
 
   <div class="prose">
-    <p data-ed="part9/03-how-many-components.html:2">The PVEs of all the components add up to 1, and each component keeps less than the one before it.
+    <p data-ed="part9/03-how-many-components.html:2">The denominator is simply the sum of the variance of all features, and the nominator is the variance of PC1. The PVEs of all the components add up to 1, and each component keeps less than the one before it.
       <br>So how many components should we keep?</p>
-    <p data-ed="part9/03-how-many-components.html:3">Let's take a real high-dimensional case: the thickness of all 360 cortical regions of ABIDE (class 5), standardized, in the 260 participants.</p>
+    <p data-ed="part9/03-how-many-components.html:3">Let's take a real high-dimensional case: the thickness of all 360 cortical regions of ABIDE, standardized, in the 260 participants.</p>
   </div>
 
   <div class="panel">
@@ -987,11 +974,11 @@ section.tabpanel{padding:2.6rem 0 0}
   </div>
 
   <div class="prose">
-    <p data-ed="part9/03-how-many-components.html:7">PC1 alone keeps 35.7% of the variance of 360 regions. All its loadings have the same sign: PC1 is the overall thickness of the cortex, which falls with age (<span class="m">r</span> = &minus;0.64 between PC1 and age, although PCA never saw age).
-      <br>After it, each component adds little: 6.2%, 3.8%, 2.3%, &hellip;
-      <br>Keeping 80% of the variance takes 59 components, and 90% takes 101.</p>
-    <p data-ed="part9/03-how-many-components.html:8">There is no single right answer. A common rule is to look for the <strong>elbow</strong> of the scree plot, where the curve flattens out: here right after the first component, or after the first few.
-      <br>When the components feed a model, we can choose their number by cross-validation.</p>
+    <p data-ed="part9/03-how-many-components.html:7">The left plot above is called a <b>scree plot</b>, showing the PVE of each PC.<br>PC1 alone keeps 35.7% of the variance of 360 regions. All its loadings have the same sign: PC1 is the overall thickness of the cortex, which falls with age (<span class="m">r</span> = −0.64 between PC1 and age, although PCA never saw age).
+      <br>After it, each component adds little: 6.2%, 3.8%, 2.3%, …
+      <br>Keeping 80% of the variance takes 59 components, and 90% takes 101 (out of 259).</p>
+    <p data-ed="part9/03-how-many-components.html:8">There is no single right answer for the number of components to use.&nbsp;<br>A common rule is to look for the <strong>elbow</strong> of the scree plot, where the curve flattens out: here right after the first component, or after the first few.
+      <br>When the components go into a predictive model, we can choose their number by cross-validation.</p>
   </div>
 
   <div class="key">
@@ -1004,8 +991,7 @@ section.tabpanel{padding:2.6rem 0 0}
 <section id="s91">
   <div class="shead"><div class="num">05</div><h2 data-ed="part10/04-principal-component-regression.html:0">Principal component regression</h2></div>
   <div class="prose">
-    <p data-ed="part10/04-principal-component-regression.html:1">Remember class 5: 60 ABIDE participants to train on, 360 regions, and the goal of predicting age.
-      <br>With more features than subjects, least squares could not even be fitted, and ridge and the lasso solved it by shrinking the coefficients.</p>
+    <p data-ed="part10/04-principal-component-regression.html:1">One popular implementation of PCA is to use it as a dimensionality reduction step before regression (or classification).&nbsp;<br>Briefly, we fit PCA, extract <span class="m">M</span> PCs, and train a regression on those <span class="m">M</span> PCs instead of the entire feature set. This helps to prevent overfitting and multi-collinearity.&nbsp;<br><br>For example, let's take 60 ABIDE participants to train on, 360 regions, with the goal of predicting age. With more features than subjects, least squares can not even be fitted, and ridge and the lasso solved it by shrinking the coefficients.</p>
     <p data-ed="part10/04-principal-component-regression.html:2">PCA gives another way out: replace the 360 regions with their first <span class="m">M</span> principal components, and fit a linear regression on those.
       <br>This is <strong>principal component regression</strong> (PCR):</p>
   </div>
@@ -1015,8 +1001,7 @@ section.tabpanel{padding:2.6rem 0 0}
   </div>
 
   <div class="prose">
-    <p data-ed="part10/04-principal-component-regression.html:3">Here <span class="m">s<sub>1</sub></span> is a participant's score on PC1, <span class="m">s<sub>2</sub></span> on PC2, and so on.
-      <br>PCA is part of the model, so it is fit on the training set only: the means, SDs and loadings all come from the 60 training participants. The test participants are then standardized and projected with those same numbers:</p>
+    <p data-ed="part10/04-principal-component-regression.html:3">Here <span class="m">s<sub>1</sub></span> is a participant's score on PC1, <span class="m">s<sub>2</sub></span> on PC2, and so on. PCA is part of the model, so it is fit on the training set only: the means, SDs and loadings all come from the 60 training participants. The test participants are then standardized and projected with those same numbers:</p>
   </div>
 
   <div class="eq">
@@ -1027,7 +1012,7 @@ section.tabpanel{padding:2.6rem 0 0}
   </div>
 
   <div class="prose">
-    <p data-ed="part10/04-principal-component-regression.html:4">Fitting PCA on all 260 participants would leak the test set into the model (class 3).</p>
+    <p data-ed="part10/04-principal-component-regression.html:4">Fitting PCA on all 260 participants would leak the test set into the model.&nbsp;</p>
   </div>
 
   <div class="panel">
@@ -1057,13 +1042,9 @@ section.tabpanel{padding:2.6rem 0 0}
   </div>
 
   <div class="prose">
-    <p data-ed="part10/04-principal-component-regression.html:8">With <span class="m">M</span> = 0, the model predicts the mean age for everyone: test MSE 78.6.
-      <br>PC1 alone, the overall thickness of the cortex, brings it down to 47.1. Three components reach 36.0: close to ridge in class 5 (34.2), with 3 numbers per participant instead of 360.
-      <br>More components keep lowering the training error, but barely move the test error. With all 59, the training fit is perfect, and the test MSE is 37.9.</p>
-    <p data-ed="part10/04-principal-component-regression.html:9">The model on the scores does not have to be least squares: ridge, the lasso or the elastic net (class 5) can take its place.
-      <br>What we lose is the features themselves. A coefficient now belongs to a component, not to a region. To see what a component stands for, we look at its loadings.</p>
-    <p data-ed="part10/04-principal-component-regression.html:10">And PCA does not use <span class="m">y</span>. It keeps the directions in which the regions vary most, which are not necessarily the ones that predict age best.
-      <br>So <span class="m">M</span> is chosen like any other hyperparameter, by cross-validation, with PCA fit again inside every fold, on the training folds only.</p>
+    <p data-ed="part10/04-principal-component-regression.html:8">With <span class="m">M</span> = 0, the model predicts the mean age for everyone: test MSE 78.6. PC1 alone, the overall thickness of the cortex, brings it down to 47.1. Three components reach 36.0: close to ridge in class 5 (34.2), with 3 numbers per participant instead of 360.&nbsp;<br>More components keep lowering the training error, but barely move the test error. With all 59, the training fit is perfect, and the test MSE is 37.9. Of course, we can choose <span class="m">M</span> by cross-validation.</p>
+    <p data-ed="part10/04-principal-component-regression.html:9">The model on the scores does not have to be least squares: it can be ridge, lasso or elastic net. You can also train any other, non-linear model, after performing PCA, but PCR usually refers to a linear regression.<br><br>We do lose some interpretability in this process. The coefficients do not refer to the features anymore, but to components. To see what a component stands for, we need to look at its loadings.</p>
+    <p data-ed="part10/04-principal-component-regression.html:10">Finally, note that PCA does not use <span class="m">y</span>.&nbsp;<br>It keeps the directions in which the regions vary most, which are not necessarily the ones that predict age best.&nbsp;</p>
   </div>
 
   <div class="key">
@@ -1076,21 +1057,18 @@ section.tabpanel{padding:2.6rem 0 0}
 <section id="s95">
   <div class="shead"><div class="num">06</div><h2 data-ed="part10/04b-clustering.html:0">Clustering</h2></div>
   <div class="prose">
-    <p data-ed="part10/04b-clustering.html:1">PCA looked for new features. <strong>Clustering</strong> looks for groups: an unsupervised way to group the samples together, so that samples in the same group are similar and the groups differ.
-      <br>In terms of variance: low variance within the clusters, and high variance between them.</p>
-    <p data-ed="part10/04b-clustering.html:2">Groups are worth finding when no one has labelled them. A shop groups its customers, to make each group its own offers.
-      <br>Doctors split the patients with one disease into subtypes that may need different treatments: in 2018, adult-onset diabetes was split this way into five subtypes.
-      <br>And neuroscientists group neurons into cell types.</p>
-    <p data-ed="part10/04b-clustering.html:3">Here is a real example: 1,819 neurons that the Allen Institute recorded one at a time, in slices of mouse cortex. We describe each neuron with two numbers:
-      <br>the shape of its spikes, as the <strong>upstroke/downstroke ratio</strong>: how fast the voltage rises during a spike, divided by how fast it falls back;
-      <br>and its firing rate, in spikes per second, during a one-second step of injected current.
+    <p data-ed="part10/04b-clustering.html:1">Now we will discuss a different type of unsupervised learning: Clustering.<br><br><strong>Clustering</strong> looks for groups: an unsupervised way to group the samples together, so that samples in the same group are similar and the groups differ.
+      <br>It's common to think in terms of variance: we search for low variance within the clusters, and high variance between them.</p>
+    <p data-ed="part10/04b-clustering.html:2">Clustering is usually used when we have no labels for the samples.&nbsp;<br>For example, an e-commerce shop groups its customers, to make each group its own offers. In medicine, we could also split patients with one disease into subtypes that may need different treatments. In neuroscience, we can think of grouping neurons into cell types.</p>
+    <p data-ed="part10/04b-clustering.html:3">Here is a real example: 1,819 neurons that the Allen Institute recorded one at a time, in slices of mouse cortex.&nbsp;<br>We describe each neuron with two numbers:
+      <br>the shape of its spikes, as the upstroke/downstroke ratio: how fast the voltage rises during a spike, divided by how fast it falls back,<br>and its firing rate, in spikes per second, during a one-second step of injected current.
       <br>No one tells us which neuron is of which type. Do they form groups?</p>
   </div>
 
   <div class="panel">
     <div class="panel-bar">
       <div class="t" data-ed="part10/04b-clustering.html:4">Real neurons, two numbers each</div>
-      <div class="hint" data-ed="part10/04b-clustering.html:5">look for groups, then colour the neurons</div>
+      <div class="hint" data-ed="part10/04b-clustering.html:5">look for groups, then color the neurons</div>
     </div>
     <div class="panel-body panel-split wide-ctl">
       <div>
@@ -1100,7 +1078,7 @@ section.tabpanel{padding:2.6rem 0 0}
       </div>
       <div class="ctl">
         <div class="ctl-row">
-          <label><span>colour the neurons by</span></label>
+          <label><span>color the neurons by</span></label>
           <div class="btnrow">
             <div class="seg" id="ctMode">
               <button class="on" data-v="none">nothing</button>
@@ -1117,17 +1095,16 @@ section.tabpanel{padding:2.6rem 0 0}
 
   <div class="prose">
     <p data-ed="part10/04b-clustering.html:7">One group stands apart, at the top left: neurons whose spikes fall back almost as fast as they rise (a ratio of about 1.3), and that fire fast: about 70 spikes per second, against about 15 for the other neurons.
-      <br>Colour the neurons by their dendrites, seen under the microscope after the recording, and almost all of that group turns out to have dendrites with few or no spines, the mark of inhibitory interneurons.
+      <br>We can color the neurons by their dendrites, as seen under the microscope after the recording, and find that all of that group turns out to be inhibitory interneurons.
       <br>These are the <strong>fast-spiking interneurons</strong>, which in the cortex mostly express parvalbumin (PV).</p>
-    <p data-ed="part10/04b-clustering.html:8">The other neurons form one big cloud, where the excitatory neurons and the other interneurons overlap: these two numbers do not tell them apart.
+    <p data-ed="part10/04b-clustering.html:8">The other neurons form one big cloud, where the excitatory neurons and the other interneurons overlap: these two features do not differentiate between them.
       <br>With many more measurements of each neuron, clustering split the neurons of this database into 17 types (Gouwens et al., 2019).</p>
-    <p data-ed="part10/04b-clustering.html:9">That's what clustering is for: it finds the groups that the data hold, without labels. What a group is, we learn afterwards, from information that the clustering did not use, like the dendrites here.
-      <br>The next tab shows K-means, an algorithm that finds the clusters for us.</p>
+    <p data-ed="part10/04b-clustering.html:9">That's what clustering is for: it finds the groups that the data hold, without labels. Sometimes we learn afterwards what a group actually is, from information that the clustering did not use, like the dendrites here.</p>
   </div>
 
   <div class="key">
     <div class="lbl" data-ed="part10/04b-clustering.html:10">Key idea</div>
-    <p data-ed="part10/04b-clustering.html:11">Clustering looks for groups of similar samples, without labels. A group that stands apart in the data can be something real, like a cell type: here, the fast-spiking interneurons. What a group is, we learn afterwards, from information that the clustering did not use.</p>
+    <p data-ed="part10/04b-clustering.html:11">Clustering looks for groups of similar samples, without labels. A group that stands apart in the data can be something real, like a cell type: here, the fast-spiking interneurons. We don't always know what a group is, or how useful the separation would be.</p>
   </div>
 </section>
 
@@ -1135,10 +1112,7 @@ section.tabpanel{padding:2.6rem 0 0}
 <section id="s92">
   <div class="shead"><div class="num">07</div><h2 data-ed="part10/05-k-means.html:0">K-means clustering</h2></div>
   <div class="prose">
-    <p data-ed="part10/05-k-means.html:1">Another classic case in neuroscience is <strong>spike sorting</strong>. An electrode in the cortex picks up the spikes of several neurons around it, and each neuron's spikes have their own shape and size.
-      <br>Each spike is a short waveform, here 40 voltage samples (1.3 ms), and PCA turns it into a few numbers: its scores on the first components.
-      <br>Which neuron fired each spike is not recorded. Clustering has to find it.</p>
-    <p data-ed="part10/05-k-means.html:2"><strong>K-means</strong> splits the samples into <span class="m">k</span> clusters, a number we choose in advance. It looks for the split with the smallest <strong>within-cluster variation</strong>, <span class="m">W</span>: the sum of the squared distances from each sample to the <strong>centroid</strong> of its cluster, the mean of the samples in it.
+    <p data-ed="part10/05-k-means.html:1">But how can we cluster points? One common algorithm is called K-means clustering.<br><br><strong>K-means</strong> splits the samples into <span class="m">k</span> clusters, a number we choose in advance. It looks for the split with the smallest <strong>within-cluster variation</strong>, <span class="m">W</span>: the sum of the squared distances from each sample to the <strong>centroid</strong> of its cluster, the mean of the samples in it.
       <br>There are far too many ways to split the samples to try them all, so K-means improves its split one step at a time:</p>
   </div>
 
@@ -1153,8 +1127,8 @@ section.tabpanel{padding:2.6rem 0 0}
 
   <div class="panel">
     <div class="panel-bar">
-      <div class="t" data-ed="part10/05-k-means.html:3">K-means, one step at a time</div>
-      <div class="hint" data-ed="part10/05-k-means.html:4">step through it, then start again</div>
+      <div class="t" data-ed="part10/05-k-means.html:2">K-means, one step at a time</div>
+      <div class="hint" data-ed="part10/05-k-means.html:3">step through it, then start again</div>
     </div>
     <div class="panel-body panel-split wide-ctl">
       <div>
@@ -1171,24 +1145,24 @@ section.tabpanel{padding:2.6rem 0 0}
           <button class="btn" id="kmNew">new random start</button>
         </div>
         <div class="stats" id="kmStats"></div>
-        <p class="notecap" data-ed="part10/05-k-means.html:5">Each dot is one spike, at its scores on PC1 and PC2. The spikes are simulated: 250 of them, from three neurons, and the two components keep 83% of the variance of their 40 samples.
-          <br>Here <span class="m">k</span> = 3. Colour and shape give each spike's cluster. The crosses are the centroids, and the thin lines their paths so far.
-          <br><span class="m">W</span> is given as a share of the total variation: the squared distances from every spike to the mean of all 250.</p>
+        <p class="notecap" data-ed="part10/05-k-means.html:4">Each dot is one sample, at its values of two features. The samples are simulated: 150 of them, 50 from each of three groups.
+          <br>Here <span class="m">k</span> = 3. Color and shape give each sample's cluster. The crosses are the centroids, and the thin lines their paths so far.
+          <br><span class="m">W</span> is given as a share of the total variation: the squared distances from every sample to the mean of all 150.</p>
       </div>
     </div>
   </div>
 
   <div class="prose">
-    <p data-ed="part10/05-k-means.html:6">Neither step can raise <span class="m">W</span>, so K-means always stops. But it stops at the best split near its start, which is not necessarily the best split overall.
-      <br>Start again a few times. Most starts end with <span class="m">W</span> = 7.3% of the total, one neuron per cluster. Some end at 28.6%: two centroids split one neuron's spikes between them, and the third takes the spikes of both other neurons.
+    <p data-ed="part10/05-k-means.html:5">Neither step can raise <span class="m">W</span>, so K-means always stops. But it stops at the best split near its random start, which is not necessarily the best split overall.
+      <br>Start again a few times. Most starts end with <span class="m">W</span> = 8.5% of the total, one group per cluster. Some end at 29.9%: two centroids split the top group between them, and the third takes both bottom groups.
       <br>From there, neither step changes anything, so K-means stays: a <strong>local optimum</strong>.</p>
-    <p data-ed="part10/05-k-means.html:7">That's why K-means is run from several random starts, and we keep the split with the smallest <span class="m">W</span> (<em>n_init</em> in scikit-learn).
+    <p data-ed="part10/05-k-means.html:6">That's why K-means is usually run from several random starts, and we keep the split with the smallest <span class="m">W</span> (<em>n_init</em> in scikit-learn).
       <br>By default, scikit-learn also picks the first centroids spread apart (<em>k-means++</em>), which makes bad starts rarer.</p>
   </div>
 
   <div class="key">
-    <div class="lbl" data-ed="part10/05-k-means.html:8">Key idea</div>
-    <p data-ed="part10/05-k-means.html:9">K-means splits the samples into <span class="m">k</span> clusters, chosen in advance, by repeating two steps: assign each sample to its closest centroid, then move each centroid to the mean of its cluster. It always stops, but where it stops depends on the random start: run it several times, and keep the split with the smallest within-cluster variation.</p>
+    <div class="lbl" data-ed="part10/05-k-means.html:7">Key idea</div>
+    <p data-ed="part10/05-k-means.html:8">K-means splits the samples into <span class="m">k</span> clusters, chosen in advance, by repeating two steps: assign each sample to its closest centroid, then move each centroid to the mean of its cluster. It always stops, but where it stops depends on the random start: run it several times, and keep the split with the smallest within-cluster variation.</p>
   </div>
 </section>
 
@@ -1196,14 +1170,13 @@ section.tabpanel{padding:2.6rem 0 0}
 <section id="s94">
   <div class="shead"><div class="num">08</div><h2 data-ed="part10/07-hierarchical-clustering.html:0">Hierarchical clustering</h2></div>
   <div class="prose">
-    <p data-ed="part10/07-hierarchical-clustering.html:1">K-means needs <span class="m">k</span> before it starts. <strong>Hierarchical clustering</strong> does not: it builds every clustering at once, from <span class="m">n</span> clusters down to one, as a tree.</p>
-    <p data-ed="part10/07-hierarchical-clustering.html:2">It starts with every sample as a cluster of its own. Then, again and again, it merges the two closest clusters, until one cluster is left.
-      <br>Once samples start to merge, we also need the distance between a sample and a cluster, and between two clusters. The rule for it is the <strong>linkage</strong>.
-      <br>Here we use <strong>average linkage</strong>. The distance between a sample and a cluster is the average of the sample's distances to each sample in the cluster. Between two clusters, it is the average distance over every pair of samples, one from each cluster.
+    <p data-ed="part10/07-hierarchical-clustering.html:1">K-means needs <span class="m">k</span> before it starts.&nbsp;<br>There are other forms of clustering, which do not require this.<br>The next algorithm we introduce is&nbsp;<strong>hierarchical clustering.</strong>&nbsp;It builds every cluster at once, from <span class="m">n</span> clusters down to one, as a tree.</p>
+    <p data-ed="part10/07-hierarchical-clustering.html:2">For hierarchical clustering, we first need to define a distance metric between samples, such as Euclidean distance.<br><br>The process starts with every sample as a cluster of its own.&nbsp;<br>Then, it merges the two closest clusters based on their distance, again and again, until one cluster is left.<br><br>Once samples start to merge into clusters, we also need to define the distance between a sample and a cluster, and between two clusters. The rule for it is called the <strong>linkage</strong>.
+      <br>Here we use <strong>average linkage:</strong>&nbsp;the distance between a sample and a cluster is the average of the sample's distances to each sample in the cluster.&nbsp;Between two clusters, it is the average distance over every pair of samples, one from each cluster.
       <br>Complete linkage takes the largest of these distances instead, and single linkage the smallest.</p>
-    <p data-ed="part10/07-hierarchical-clustering.html:3">The tree of merges is the <strong>dendrogram</strong>. Two branches join at the height of the distance between the clusters they merged, so samples that join low down are close to each other.
+    <p data-ed="part10/07-hierarchical-clustering.html:3">The tree of merges is called the <strong>dendrogram </strong>(like dendrite! [déndron is tree in Greek]).&nbsp;<br>The dendrogram is plotted with the samples on the x-axis, and the distance on y-axis. Each cluster-merge is plotted at the height equal to the distance between the clusters. So, samples that joined low down are close to each other.
       <br>To get clusters, we cut the tree at some height: every branch the cut crosses is one cluster.
-      <br>We start with a small example: eight made-up points. Next to their tree is their <strong>distance matrix</strong>: the distance between every two points, as a grid of coloured cells.</p>
+      <br>We start with a small example: eight made-up points. Next to their tree is their <strong>distance matrix</strong>: the distance between every two points, as a grid of colored cells.</p>
   </div>
 
   <div class="panel">
@@ -1238,12 +1211,12 @@ section.tabpanel{padding:2.6rem 0 0}
 
   <div class="prose">
     <p data-ed="part10/07-hierarchical-clustering.html:7">The closest pairs merge first, low down: 4 and 5, then 1 and 2, then 7 and 8. After five merges, three clusters are left, and the next merge has to jump from a height of 2.1 to 4.8.
-      <br>A long gap like this is how a dendrogram shows clusters: a cut anywhere inside it, between 2.1 and 4.8, gives the same three.</p>
-    <p data-ed="part10/07-hierarchical-clustering.html:8">Every merge comes from the distance matrix. The first takes its smallest number, 0.9, between points 4 and 5.
+      <br>A long gap like this is how a dendrogram shows clusters: a cut anywhere inside it, between 2.1 and 4.8, gives the same three clusters.</p>
+    <p data-ed="part10/07-hierarchical-clustering.html:8">The merges come from the distance matrix. The first takes its smallest number, 0.9, between points 4 and 5.
       <br>Later merges average its cells. At merge 5, point 3 joins the cluster of points 1 and 2. It is 2.0 from point 1 and 2.2 from point 2, so its distance to the cluster is their average, 2.1. For the newest merge, the cells it averaged are outlined in orange.
       <br>The matrix is in the order of the dendrogram's leaves, so each cluster is a block on its diagonal.</p>
-    <p data-ed="part10/07-hierarchical-clustering.html:9">Now the spikes: the first 36 of the recording, with the same average linkage.
-      <br>Their tree is bigger, and their distance matrix has room only for the colours, not the numbers. Ordered like the leaves of the dendrogram, the samples of each cluster sit side by side again.</p>
+    <p data-ed="part10/07-hierarchical-clustering.html:9">Let's look at another synthetic example, with the same average linkage.
+      <br>This tree is bigger, and their distance matrix is randomly ordered, so we can't see the clusters. If we order it like the leaves of the dendrogram, the samples of each cluster sit side by side again.</p>
   </div>
 
   <div class="panel">
@@ -1269,23 +1242,23 @@ section.tabpanel{padding:2.6rem 0 0}
           <label><span>order of the matrix</span></label>
           <div class="btnrow">
             <div class="seg" id="hcOrd">
-              <button class="on" data-v="rec">as recorded</button>
+              <button class="on" data-v="rand">random</button>
               <button data-v="tree">dendrogram</button>
             </div>
           </div>
         </div>
         <div class="stats" id="hcStats"></div>
-        <p class="notecap" data-ed="part10/07-hierarchical-clustering.html:12">Left: the dendrogram of 36 spikes, the first 36 of the recording, with average linkage on their scores on PC1 and PC2. The dashed line is the cut, at the height that gives <span class="m">k</span> clusters; they are numbered under the leaves.
-          <br>Right: the distance between every two of the 36 spikes. In the dendrogram's order, the outlined squares are the clusters.</p>
+        <p class="notecap" data-ed="part10/07-hierarchical-clustering.html:12">Left: the dendrogram of 36 samples, the first 36 points of the K-means tab, with average linkage on their two features. The dashed line is the cut, at the height that gives <span class="m">k</span> clusters; they are numbered under the leaves.
+          <br>Right: the distance between every two of the 36 samples. In the dendrogram's order, the outlined squares are the clusters.</p>
       </div>
     </div>
   </div>
 
   <div class="prose">
-    <p data-ed="part10/07-hierarchical-clustering.html:13">Within each neuron, the spikes merge low down, below a height of 40. Then the two pyramidal cells join at 113, and the interneuron joins them last, at 164.
-      <br>So any cut between 40 and 113 gives three clusters, one per neuron, and the long gap in the tree is the sign of it. Cut higher, and the two pyramidal cells share a cluster; cut lower, and a neuron splits.</p>
-    <p data-ed="part10/07-hierarchical-clustering.html:14">In the order of the recording, the matrix looks like noise. In the dendrogram's order, the three neurons show up as three blocks along the diagonal. Off the diagonal, the two pyramidal cells are closer to each other than either is to the interneuron.
-      <br>This picture is common in neuroscience, for example with the correlations between brain regions or between the responses to different stimuli: ordered by a dendrogram, its blocks show which ones belong together.</p>
+    <p data-ed="part10/07-hierarchical-clustering.html:13">Within each group, the samples merge low down, below a height of 1.6. Then the two bottom groups join at 3.7, and the top group joins them last, at 5.7.
+      <br>So any cut between 1.6 and 3.7 gives three clusters. Cut higher, and the two bottom groups share a cluster.</p>
+    <p data-ed="part10/07-hierarchical-clustering.html:14">In the original, random order, the distance matrix looks like noise.&nbsp;<br>In the dendrogram's order, the three groups show up as three blocks along the diagonal. Off the diagonal, the two bottom groups are closer to each other than they are to the top group.
+      <br>This picture is common in neuroscience, for example with the correlations between brain regions or between the responses to different stimuli. An unordered matrix would look random, but when ordered by a dendrogram, its blocks show meaningful patterns.</p>
   </div>
 
   <div class="key">
@@ -1304,21 +1277,20 @@ section.tabpanel{padding:2.6rem 0 0}
   <div class="gloss">
     <div class="gitem"><div class="gt" data-ed="part10/08-glossary.html:2">PCR</div><div class="gd" data-ed="part10/08-glossary.html:3">Principal component regression: a linear regression on the scores of the first <span class="m">M</span> principal components, instead of on the features.</div></div>
     <div class="gitem"><div class="gt" data-ed="part10/08-glossary.html:4">clustering</div><div class="gd" data-ed="part10/08-glossary.html:5">Grouping the samples without a target, so that samples in the same cluster are similar and the clusters differ.</div></div>
-    <div class="gitem"><div class="gt" data-ed="part10/08-glossary.html:6">spike sorting</div><div class="gd" data-ed="part10/08-glossary.html:7">Telling apart the spikes of the neurons that one electrode picks up, usually by clustering the spikes' scores on the first principal components of their waveforms.</div></div>
-    <div class="gitem"><div class="gt" data-ed="part10/08-glossary.html:8">K-means</div><div class="gd" data-ed="part10/08-glossary.html:9">Clustering into <span class="m">k</span> clusters, chosen in advance, by repeating two steps: assign each sample to its closest centroid, then move each centroid to the mean of its cluster.</div></div>
-    <div class="gitem"><div class="gt" data-ed="part10/08-glossary.html:10">centroid</div><div class="gd" data-ed="part10/08-glossary.html:11">The mean of the samples in a cluster: its centre.</div></div>
-    <div class="gitem"><div class="gt" data-ed="part10/08-glossary.html:12">within-cluster variation, <span class="m">W</span></div><div class="gd" data-ed="part10/08-glossary.html:13">The sum of the squared distances from each sample to its cluster's centroid. What K-means makes small.</div></div>
-    <div class="gitem"><div class="gt" data-ed="part10/08-glossary.html:14">local optimum</div><div class="gd" data-ed="part10/08-glossary.html:15">A split that neither step of K-means can improve, although a better one exists. Where K-means ends depends on its random start, so it is run several times (<em>n_init</em>).</div></div>
-    <div class="gitem"><div class="gt" data-ed="part10/08-glossary.html:16">hierarchical clustering</div><div class="gd" data-ed="part10/08-glossary.html:17">Clustering by merging the two closest clusters again and again, from every sample on its own up to a single cluster.</div></div>
-    <div class="gitem"><div class="gt" data-ed="part10/08-glossary.html:18">linkage</div><div class="gd" data-ed="part10/08-glossary.html:19">The distance between two clusters, or between a sample and a cluster: the average (average linkage), the largest (complete) or the smallest (single) of the distances between their samples.</div></div>
-    <div class="gitem"><div class="gt" data-ed="part10/08-glossary.html:20">dendrogram</div><div class="gd" data-ed="part10/08-glossary.html:21">The tree of merges, each drawn at the height of the distance between the clusters it joined. Cutting it at a height gives the clusters.</div></div>
-    <div class="gitem"><div class="gt" data-ed="part10/08-glossary.html:22">distance matrix</div><div class="gd" data-ed="part10/08-glossary.html:23">The distance between every two samples, as a grid. Ordered like the leaves of a dendrogram, the clusters show up as blocks along its diagonal.</div></div>
+    <div class="gitem"><div class="gt" data-ed="part10/08-glossary.html:6">K-means</div><div class="gd" data-ed="part10/08-glossary.html:7">Clustering into <span class="m">k</span> clusters, chosen in advance, by repeating two steps: assign each sample to its closest centroid, then move each centroid to the mean of its cluster.</div></div>
+    <div class="gitem"><div class="gt" data-ed="part10/08-glossary.html:8">centroid</div><div class="gd" data-ed="part10/08-glossary.html:9">The mean of the samples in a cluster: its center.</div></div>
+    <div class="gitem"><div class="gt" data-ed="part10/08-glossary.html:10">within-cluster variation, <span class="m">W</span></div><div class="gd" data-ed="part10/08-glossary.html:11">The sum of the squared distances from each sample to its cluster's centroid. What K-means makes small.</div></div>
+    <div class="gitem"><div class="gt" data-ed="part10/08-glossary.html:12">local optimum</div><div class="gd" data-ed="part10/08-glossary.html:13">A split that neither step of K-means can improve, although a better one exists. Where K-means ends depends on its random start, so it is run several times (<em>n_init</em>).</div></div>
+    <div class="gitem"><div class="gt" data-ed="part10/08-glossary.html:14">hierarchical clustering</div><div class="gd" data-ed="part10/08-glossary.html:15">Clustering by merging the two closest clusters again and again, from every sample on its own up to a single cluster.</div></div>
+    <div class="gitem"><div class="gt" data-ed="part10/08-glossary.html:16">linkage</div><div class="gd" data-ed="part10/08-glossary.html:17">The distance between two clusters, or between a sample and a cluster: the average (average linkage), the largest (complete) or the smallest (single) of the distances between their samples.</div></div>
+    <div class="gitem"><div class="gt" data-ed="part10/08-glossary.html:18">dendrogram</div><div class="gd" data-ed="part10/08-glossary.html:19">The tree of merges, each drawn at the height of the distance between the clusters it joined. Cutting it at a height gives the clusters.</div></div>
+    <div class="gitem"><div class="gt" data-ed="part10/08-glossary.html:20">distance matrix</div><div class="gd" data-ed="part10/08-glossary.html:21">The distance between every two samples, as a grid. Ordered like the leaves of a dendrogram, the clusters show up as blocks along its diagonal.</div></div>
   </div>
 
   <div class="crosslink">
     <div>
-      <div class="cl-t" data-ed="part10/08-glossary.html:24">Class 7: PCA</div>
-      <p class="cl-d" data-ed="part10/08-glossary.html:25">Unsupervised learning: the directions in which subjects differ most, loadings and scaling, how many components to keep, and the PCA glossary.</p>
+      <div class="cl-t" data-ed="part10/08-glossary.html:22">Class 7: PCA</div>
+      <p class="cl-d" data-ed="part10/08-glossary.html:23">Unsupervised learning: the directions in which subjects differ most, loadings and scaling, how many components to keep, and the PCA glossary.</p>
     </div>
     <a href="class7_part2_pca.html" data-local="class7_part2_pca.html">Back to class 7 &rarr;</a>
   </div>
@@ -1326,7 +1298,7 @@ section.tabpanel{padding:2.6rem 0 0}
   <footer>
     Machine Learning for Neuroscience &middot; 1501.1027 &middot; Semester A, 5787<br>
     Course text: James, Witten, Hastie &amp; Tibshirani, <em>An Introduction to Statistical Learning with Applications in Python</em> (2023). Chapter 12.2 covers PCA, 6.3.1 principal component regression, and 12.4 clustering.<br>
-    Data: cortical thickness and age from ABIDE II (Di Martino et al., 2017, <em>Sci Data</em>), and age, sex, education, socioeconomic status and MMSE from OASIS-1 (Marcus et al., 2007, <em>J Cogn Neurosci</em>). Spike shape, firing rate and dendrite type of 1,819 mouse neurons from the Allen Cell Types Database (Allen Institute for Brain Science, 2015, <a href="https://celltypes.brain-map.org" target="_blank" rel="noopener">celltypes.brain-map.org</a>). The fish and the spikes are simulated, as is the figure at the top of the page.<br>
+    Data: cortical thickness and age from ABIDE II (Di Martino et al., 2017, <em>Sci Data</em>), and age, sex, education, socioeconomic status and MMSE from OASIS-1 (Marcus et al., 2007, <em>J Cogn Neurosci</em>). Spike shape, firing rate and dendrite type of 1,819 mouse neurons from the Allen Cell Types Database (Allen Institute for Brain Science, 2015, <a href="https://celltypes.brain-map.org" target="_blank" rel="noopener">celltypes.brain-map.org</a>). The fish and the points of the K-means and hierarchical clustering tabs are simulated, as is the figure at the top of the page.<br>
     Cited: Ahlqvist et al. (2018), <em>Lancet Diabetes Endocrinol</em>, on five subtypes of adult-onset diabetes; Gouwens et al. (2019), <em>Nat Neurosci</em>, on 17 types of neurons in the Allen data.
   </footer>
 </section>
@@ -1462,7 +1434,7 @@ function mkPlot(id, opts){
       } }
     ctx.fillStyle = col("--ink-soft");
     if (cfg.xlabel){
-      /* centred on the plot, not the canvas, so the nearer edge decides */
+      /* centered on the plot, not the canvas, so the nearer edge decides */
       fitFont(cfg.xlabel, 2*Math.min((p.L+p.R)/2, p.W - (p.L+p.R)/2) - 8);
       ctx.textAlign="center"; ctx.textBaseline="bottom"; ctx.fillText(cfg.xlabel, (p.L+p.R)/2, p.H-1);
     }
@@ -1485,7 +1457,7 @@ function mkPlot(id, opts){
     ctx.restore();
   };
   /* s.shape: "circle" (default) or "triangle". Two classes told apart by shape
-     survive a bad projector and a colour-blind reader, which colour alone does
+     survive a bad projector and a color-blind reader, which color alone does
      not. The triangle is sized to carry the same ink as the circle it replaces,
      so neither class looks heavier than the other. */
   p.dots = function(pts, s){
@@ -1499,7 +1471,7 @@ function mkPlot(id, opts){
       if (tri){
         /* equal-area: a triangle of circumradius r covers about 0.41 of the
            circle, so scale up to match, then sit it a little low so its
-           centre of mass lands on the data point rather than its apex */
+           center of mass lands on the data point rather than its apex */
         var R = r * 1.56, dy = R * 0.14;
         ctx.moveTo(X, Y - R + dy);
         ctx.lineTo(X + R*0.866, Y + R*0.5 + dy);
@@ -1797,7 +1769,7 @@ function layerToggles(hostId, spec, onChange){
     var style = (kind === "ln" || kind === "dash") ? "border-top-color:" + v
               : (kind === "ring") ? "border-color:" + v
               : "background:" + v;
-    /* s.ring outlines a light marker in a deeper colour, as the plot does.
+    /* s.ring outlines a light marker in a deeper color, as the plot does.
        The triangle swatch is cut out by clip-path, which would cut the
        outline off too, so an outlined triangle is drawn as a tiny SVG. */
     var sw = '<i class="sw ' + kind + '" style="' + style +
@@ -2240,7 +2212,7 @@ var ABIDE_TH = (function(){
    below recorded: aged 33 to 96, 83 of them with some degree of dementia (CDR above 0).
    In a fixed random order (the site's rng, seed 36): the first 130 are the training set, the
    other 86 the test set.
-   nwbv: normalised whole-brain volume, as a percentage of the intracranial volume.
+   nwbv: normalized whole-brain volume, as a percentage of the intracranial volume.
    age: years. female: 1 for women, 0 for men.
    educ: 1 less than high school, 2 high school graduate, 3 some college, 4 college graduate,
    5 beyond college. ses: socioeconomic status (Hollingshead index), 1 highest to 5 lowest.
@@ -2277,7 +2249,7 @@ var ALLEN = {
 /* ============================================================
    HERO — 300 simulated points in three clouds, and K-means at work. Three
    centroids start close together near the middle. Then, round after round,
-   every point takes the colour of its closest centroid, and every centroid
+   every point takes the color of its closest centroid, and every centroid
    glides to the mean of its points, until nothing changes.
    ============================================================ */
 (function(){
@@ -2329,7 +2301,7 @@ var ALLEN = {
     var pw = p.R - p.L, ph = p.B - p.T, s = Math.max(2*2.75/pw, 2*1.75/ph);
     p.dom([-s*pw/2, s*pw/2], [0.1 - s*ph/2, 0.1 + s*ph/2]);
     var ctx = p.ctx, cs = COLS.map(function(c){ return col(c); });
-    /* which round, and how far into it: first the points change colour,
+    /* which round, and how far into it: first the points change color,
        then the centroids glide to their new means */
     var u = Math.max(0, tsec - HOLD)/STEP, rd = Math.min(ROUNDS - 1, Math.floor(u)), f = tsec < HOLD ? -1 : Math.min(1, u - rd);
     if (tsec >= TOTAL){ rd = ROUNDS - 1; f = 1; }
@@ -2341,7 +2313,7 @@ var ALLEN = {
       var prev = rd > 0 ? labs[rd - 1][i] : -1, now = f < 0 ? -1 : labs[rd][i];
       var change = now >= 0 && now !== prev, keep = change ? 1 - fade : 1;
       ctx.beginPath(); ctx.arc(X, Y, 2.6, 0, 6.2832);
-      /* a point that changes cluster fades from the old colour to the new */
+      /* a point that changes cluster fades from the old color to the new */
       if (keep > 0){ ctx.fillStyle = prev < 0 ? alpha(col("--c-data"), .3*keep) : alpha(cs[prev], .55*keep); ctx.fill(); }
       if (change && fade > 0){ ctx.fillStyle = alpha(cs[now], .55*fade); ctx.fill(); }
     }
@@ -2401,8 +2373,8 @@ function c7pSeg(host, fn){
   });
 }
 /* Set a plot's two domains so that one unit is as long across as up, around
-   a centre: angles and distances then look like what they are. half is the
-   most the data reach from the centre, in each direction. */
+   a center: angles and distances then look like what they are. half is the
+   most the data reach from the center, in each direction. */
 function c7pSquare(p, cx, cy, hx, hy){
   var pw = p.R - p.L, ph = p.B - p.T, s = Math.max(2*hx/pw, 2*hy/ph);
   p.dom([cx - s*pw/2, cx + s*pw/2], [cy - s*ph/2, cy + s*ph/2]);
@@ -2416,7 +2388,7 @@ function c7pStats(rows){
   for (j=0;j<P;j++) sg[j] = Math.sqrt(sg[j]/(n - 1)) || 1;
   return {mu: mu, sg: sg};
 }
-/* centre each column, and scale it to SD 1 when scale is true */
+/* center each column, and scale it to SD 1 when scale is true */
 function c7pPrep(rows, s, scale){
   return rows.map(function(r){
     var z = new Float64Array(r.length);
@@ -2521,7 +2493,7 @@ function c7pEig(A){
 }
 /* PCA through the subjects: with n rows and p columns, the eigenvectors u of
    the n x n matrix Z Z^T give the scores (u times its singular value) and
-   the loadings (Z^T u over it), whatever the size of p. Z is centred. */
+   the loadings (Z^T u over it), whatever the size of p. Z is centered. */
 function c7pPcaRows(Z, kmax){
   var n = Z.length, P = Z[0].length, G = [], i, j, k, t;
   for (i=0;i<n;i++) G.push(new Float64Array(n));
@@ -2541,7 +2513,7 @@ function c7pPcaRows(Z, kmax){
 
 /* ============================================================
    00 — a toy example, after slide 13: 60 simulated fish, their length and
-   height standardized, so the average fish sits at the centre. With both
+   height standardized, so the average fish sits at the center. With both
    features at SD 1, PC1 is exactly the diagonal. The first half of the
    slider turns the picture until PC1 lies flat (a rotation: every fish
    keeps its place relative to the others); the second half flattens the
@@ -2563,7 +2535,7 @@ var C7P_FISH = (function(){
 })();
 /* a fish's length and height in cm, from the standardized ones */
 function c7pCm(zl, zh){ return [30 + 6*zl, 12 + 3*zh]; }
-/* a fish facing right, w by h px, centred at (x, y): a tail and an oval body */
+/* a fish facing right, w by h px, centered at (x, y): a tail and an oval body */
 function c7pFishGlyph(ctx, x, y, w, h, fill, stroke){
   var bx = x + 0.1*w, rx = 0.4*w, ry = 0.5*h;
   ctx.save();
@@ -2787,7 +2759,7 @@ function c7pFishGlyph(ctx, x, y, w, h, fill, stroke){
 
 /* ============================================================
    01 — the first principal component: the left and right IP0 of 60 ABIDE
-   participants, in mm, centred. A line through the centre turns with the
+   participants, in mm, centered. A line through the center turns with the
    slider; each participant is projected onto it, and the line's direction
    gives the two loadings, (cos, sin) of its angle. The variance along the
    line and the mean squared distance to it always add up to the total.
@@ -2831,7 +2803,7 @@ var C7P_IP0 = (function(){
     if (!c7pShown(p)) return;
     var t = deg*Math.PI/180, ux = Math.cos(t), uy = Math.sin(t), ctx = p.ctx, i;
     p.sync();
-    /* the data are centred: the average participant sits at 0, 0 */
+    /* the data are centered: the average participant sits at 0, 0 */
     c7pSquare(p, 0, 0, 1.06*Math.max(hx, hy), 1.06*Math.max(hx, hy));
     p.frame();
     var xt = ticks(p.o.xd[0], p.o.xd[1], 6), yt = ticks(p.o.yd[0], p.o.yd[1], 5);
@@ -2858,7 +2830,7 @@ var C7P_IP0 = (function(){
     p.unclip(); ctx.restore();
     if (L.on("pts")) p.dots(D.X.map(function(v, k){ return [v - D.mx, D.Y[k] - D.my]; }), {r:5.2, color: alpha(col("--c-data"), .7), ring: alpha(col("--surface"), .9)});
     if (L.on("prj")) p.dots(feet, {r:4.4, color: col("--c-model"), ring: col("--surface")});
-    p.axes({xt: xt, yt: yt, xlabel: "left IP0 thickness, centred (mm)", ylabel: "right IP0 thickness, centred (mm)",
+    p.axes({xt: xt, yt: yt, xlabel: "left IP0 thickness, centered (mm)", ylabel: "right IP0 thickness, centered (mm)",
             fmt: function(v){ return (Math.abs(v) < 1e-9 ? "0" : v.toFixed(1)).replace("-", "\u2212"); }});
 
     /* the line's direction is its two loadings: (cos, sin) of its angle */
@@ -2878,7 +2850,7 @@ var C7P_IP0 = (function(){
             c7pPct(along/D.tot, 0) + ": what is left once the first component is taken. PC2 measures how much thicker one hemisphere is than the other.";
     else if (deg === 0 || deg === 90)
       cap = "<strong>The line is the " + (deg === 0 ? "left" : "right") + " IP0 axis itself,</strong> with loadings " + (deg === 0 ? "1 and 0" : "0 and 1") +
-            ": each projection is just that hemisphere's centred thickness, and keeps " +
+            ": each projection is just that hemisphere's centered thickness, and keeps " +
             c7pPct(along/D.tot, 0) + " of the total variance. Turn the line to spread the projections more.";
     else
       cap = "<strong>At " + deg + "&deg;</strong> the projections keep " + c7pPct(along/D.tot, 0) + " of the total variance, and the rest, " +
@@ -2892,7 +2864,7 @@ var C7P_IP0 = (function(){
 
 /* ============================================================
    02 — loadings and scaling: PCA of five OASIS columns of class 6 (216
-   participants; brain volume, class 6's target, is left out), centred or
+   participants; brain volume, class 6's target, is left out), centered or
    not, scaled or not. A biplot: every participant at their scores on the
    first two components, and an arrow for each column, its loadings on the
    two, all stretched by one factor so the longest arrow reaches most of the
@@ -2913,9 +2885,9 @@ var C7P_IP0 = (function(){
   c7pSeg(document.getElementById("biCen"), function(v){ cen = v === "1"; draw(); });
   c7pSeg(document.getElementById("biSca"), function(v){ scaled = v === "1"; draw(); });
 
-  /* Not centred, the same code finds the directions of the largest mean
+  /* Not centered, the same code finds the directions of the largest mean
      square around 0, not of the largest variance. "kept" is always the
-     variance of the scores over the total variance (the PVE of a centred
+     variance of the scores over the total variance (the PVE of a centered
      PCA); "ss" is the share PCA itself reports, of the sum of squares */
   function fit(ce, sc){
     var key = (ce ? "c" : "-") + (sc ? "s" : "-");
@@ -2948,11 +2920,11 @@ var C7P_IP0 = (function(){
       c7pRow("plain", "by PC2", c7pPct(F.pve[1])) +
       c7pRow("plain", "by the two together", c7pPct(F.pve[0] + F.pve[1])) +
       (cen ? "" : c7pRow("plain", "what PCA reports for PC1", c7pPct(F.ss)));
-    /* not centred: the two columns PC1 leans on most */
+    /* not centered: the two columns PC1 leans on most */
     var top = NAMES.map(function(nm, j){ return j; }).sort(function(a, b){ return Math.abs(F.load[0][b]) - Math.abs(F.load[0][a]); });
     var t0 = top[0], t1 = top[1];
     capEl.innerHTML = !cen
-      ? "<strong>Not centred:</strong> PCA measures every participant from 0, so PC1 points from 0 to the average participant (the ring), mostly along " + SAY[t0] + " and " + SAY[t1] +
+      ? "<strong>Not centered:</strong> PCA measures every participant from 0, so PC1 points from 0 to the average participant (the ring), mostly along " + SAY[t0] + " and " + SAY[t1] +
         (scaled ? ", whose means are the furthest from 0: " + fmt(S.mu[t0]/S.sg[t0], 1) + " and " + fmt(S.mu[t1]/S.sg[t1], 1) + " SDs."
                 : ", the columns with the biggest means (" + fmt(S.mu[t0], 0) + " and " + fmt(S.mu[t1], 0) + ").") +
         " PCA reports that PC1 keeps " + c7pPct(F.ss) + ", but that counts the means too. Of the variance, it keeps " + c7pPct(F.pve[0]) +
@@ -2968,7 +2940,7 @@ var C7P_IP0 = (function(){
     for (j=0;j<P;j++) mxL = Math.max(mxL, Math.hypot(F.load[0][j], F.load[1][j]));
     var k = 0.85*Math.max(hx, hy)/mxL;
     p.sync();
-    /* centred, the cloud sits around 0; not centred, the box takes in both
+    /* centered, the cloud sits around 0; not centered, the box takes in both
        the origin and the cloud, far from it */
     if (cen) c7pSquare(p, 0, 0, 1.05*hx, 1.05*hy);
     else c7pSquare(p, (x0 + x1)/2, (y0 + y1)/2, 0.54*(x1 - x0), 0.54*(y1 - y0));
@@ -2986,7 +2958,7 @@ var C7P_IP0 = (function(){
     p.seg(0, p.o.yd[0], 0, p.o.yd[1], {color: col("--c-axis"), w:1});
     if (L.on("pts")){
       p.dots(F.score, {r:3.2, color: alpha(col("--c-data"), .5)});
-      /* not centred, the average participant is far from 0: ring it */
+      /* not centered, the average participant is far from 0: ring it */
       if (!cen){
         var MX = p.x(F.mid[0]), MY = p.y(F.mid[1]);
         ctx.save(); ctx.beginPath(); ctx.arc(MX, MY, 9, 0, 6.2832);
@@ -3122,9 +3094,9 @@ function c7pAll(){
    ============================================================ */
 
 /* ---------- shared ---------- */
-/* The three cluster colours, in this order. Of the site's hues these are the
+/* The three cluster colors, in this order. Of the site's hues these are the
    only three that stay apart for every pair, in both themes and for readers
-   with red-green colour blindness (checked with the dataviz validator, all
+   with red-green color blindness (checked with the dataviz validator, all
    pairs, as a scatter needs). Each cluster also gets its own shape. */
 var C8_COLS = ["--c-model", "--c-test", "--c-scz"];
 var C8_SHAPES = ["circle", "triangle", "square"];
@@ -3141,7 +3113,7 @@ function c8Mark(ctx, X, Y, r, shape){
     ctx.rect(X - h, Y - h, 2*h, 2*h);
   } else ctx.arc(X, Y, r, 0, 6.2832);
 }
-/* a centroid: a cross in its cluster's colour, with a halo */
+/* a centroid: a cross in its cluster's color, with a halo */
 function c8Cross(ctx, X, Y, s, color){
   ctx.save(); ctx.lineCap = "round";
   ctx.beginPath(); ctx.moveTo(X - s, Y - s); ctx.lineTo(X + s, Y + s); ctx.moveTo(X + s, Y - s); ctx.lineTo(X - s, Y + s);
@@ -3212,14 +3184,18 @@ function c8Hclust(D){
   (function walk(v){ if (v < n) order.push(v); else { walk(kids[v][0]); walk(kids[v][1]); } })(id - 1);
   return {n: n, merges: merges, kids: kids, root: id - 1, order: order};
 }
-/* a colour between two CSS colours, t from 0 to 1 */
+/* a color between two CSS colors, t from 0 to 1 */
 function c8Mix(a, b, t){
   var A = hex2rgb(a), B = hex2rgb(b);
   return "rgb(" + [0, 1, 2].map(function(k){ return Math.round(A[k] + (B[k] - A[k])*t); }).join(",") + ")";
 }
-/* the true neuron of each spike, by cluster: which clusters hold the spikes
-   of more than one neuron, and which neurons are split between clusters */
-var C8_NEURON = ["the big pyramidal cell", "the small pyramidal cell", "the interneuron"];
+/* the true group of each sample, by cluster: which clusters hold the samples
+   of more than one group, and which groups are split between clusters */
+var C8_GROUP = ["the bottom-left group", "the bottom-right group", "the top group"];
+function c8Both(who){
+  return who.length === 2 && who[0] === 0 && who[1] === 1 ? "both bottom groups"
+    : who.map(function(b){ return C8_GROUP[b]; }).join(" and ");
+}
 function c8Story(L, tru, k){
   var m = [], a, b;
   for (a=0;a<k;a++) m.push([0, 0, 0]);
@@ -3241,71 +3217,41 @@ function c8Story(L, tru, k){
 
 
 /* ============================================================
-   THE SPIKES of tabs 06 to 08. 250 simulated spikes picked up by one
-   electrode, from three neurons: two pyramidal cells with the same broad
-   shape, one close to the electrode (big spikes) and one further away
-   (small), and a narrow-spiking interneuron, which fires the most. Each spike
-   is 40 samples at 30 kHz (1.3 ms): its neuron's template, scaled by a few
-   per cent, plus correlated noise of 7 µV. The spikes are shuffled into the
-   order of a recording. PCA then gives each one its scores on PC1 and PC2:
-   centred, not scaled, since every sample is in µV.
+   THE POINTS of tabs 07 and 08: 150 simulated samples with two features,
+   50 from each of three groups. Two groups sit close together at the
+   bottom, centered on (2.5, 3.0) and (5.8, 2.4) with an SD of 0.6, and the
+   third, wider one at the top, centered on (6.0, 7.6) with SDs of 0.9
+   across and 0.5 up. Drawn once in Python (normal draws, rounded to two
+   decimals) and shuffled, so the first 36 mix all three groups. K-means
+   finds the three groups with W = 8.5% of the total. About one start in
+   five from random samples gets stuck at 29.9%: both bottom groups in one
+   cluster, and the top group split between the other two.
    ============================================================ */
-var C8_SPK = (function(){
-  var T = 40, DT = 1/30, T0 = 10/30, RHO = 0.7, NOISE = 7, AMP = 0.07;
-  /* each neuron: the depth of the trough (µV) and its width (ms); the height
-     of the bump after it (µV), its delay after the trough (ms) and its width;
-     the number of spikes */
-  var NEUR = [[115, 0.085, 115*0.235, 0.45, 0.18,  70],
-              [ 65, 0.085,  65*0.235, 0.45, 0.18,  70],
-              [ 90, 0.045,  50,       0.22, 0.09, 110]];
-  var r = rng(2026), W = [], tru = [], i, j, k, t;
-  NEUR.forEach(function(nr, kk){
-    var tp = [];
-    for (t=0;t<T;t++){
-      var a = t*DT - T0, b = t*DT - T0 - nr[3];
-      tp.push(-nr[0]*Math.exp(-a*a/(2*nr[1]*nr[1])) + nr[2]*Math.exp(-b*b/(2*nr[4]*nr[4])));
-    }
-    for (i=0;i<nr[5];i++){
-      var g = 1 + AMP*gauss(r), e = 0, w = new Float64Array(T);
-      for (t=0;t<T;t++){ e = RHO*e + Math.sqrt(1 - RHO*RHO)*NOISE*gauss(r); w[t] = g*tp[t] + e; }
-      W.push(w); tru.push(kk);
-    }
-  });
-  for (i=W.length-1;i>0;i--){
-    j = Math.floor(r()*(i + 1));
-    var tw = W[i]; W[i] = W[j]; W[j] = tw;
-    var tl = tru[i]; tru[i] = tru[j]; tru[j] = tl;
-  }
-  var n = W.length, mu = new Float64Array(T), C = [];
-  W.forEach(function(w){ for (t=0;t<T;t++) mu[t] += w[t]/n; });
-  for (i=0;i<T;i++) C.push(new Float64Array(T));
-  W.forEach(function(w){
-    for (i=0;i<T;i++){ var di = w[i] - mu[i]; for (j=0;j<T;j++) C[i][j] += di*(w[j] - mu[j])/(n - 1); }
-  });
-  var E = c7pEig(C), tot = 0;
-  for (k=0;k<T;k++) tot += E.d[k];
-  /* a component's sign is arbitrary: PC1 is turned so that its loading 13
-     samples in is positive, PC2 so that its loading at the trough is negative */
-  var L1 = [], L2 = [];
-  for (t=0;t<T;t++){ L1.push(E.V[t][0]); L2.push(E.V[t][1]); }
-  if (L1[13] < 0) L1 = L1.map(function(v){ return -v; });
-  if (L2[10] > 0) L2 = L2.map(function(v){ return -v; });
-  var X = W.map(function(w){
-    var a = 0, b = 0;
-    for (t=0;t<T;t++){ var d = w[t] - mu[t]; a += d*L1[t]; b += d*L2[t]; }
-    return [a, b];
-  });
-  var tss = 0, x0 = Infinity, x1 = -Infinity, y0 = Infinity, y1 = -Infinity;
-  X.forEach(function(x){ tss += x[0]*x[0] + x[1]*x[1];
-    x0 = Math.min(x0, x[0]); x1 = Math.max(x1, x[0]); y0 = Math.min(y0, x[1]); y1 = Math.max(y1, x[1]); });
-  return {n: n, X: X, tru: tru, tss: tss, pve: [E.d[0]/tot, E.d[1]/tot], box: [x0, x1, y0, y1]};
+var C8_PTS = (function(){
+  var XY = [5.57,8.18,5.89,2.35,6.19,1.42,5.35,3.15,5.29,1.82,5.81,3.66,6.33,2.91,3.16,2.58,
+    2.57,2.84,6.56,8.26,6.39,7.55,4.37,8,6.18,7.61,5.85,2.6,6.47,2.58,6.11,8.17,4.58,7.67,2.12,
+    2.99,2.18,2.64,6.51,7.52,6.1,3.58,3.51,2.78,1.7,2.24,6.09,2.12,5.64,7.62,6.14,1.78,2.19,
+    3.11,6.14,2.53,3.39,3.25,2.03,2.89,5.71,2.24,6.34,1.78,1.28,3.77,5.09,7.31,2.02,2.85,2.22,
+    3.21,2.9,2.99,4.27,8.27,5.18,7.62,5.23,8.62,1.98,2.63,6.81,7.2,6.55,7.96,6.11,7.13,2.36,
+    3.73,4.12,7.32,5.94,3.6,2.85,3.1,5.45,8.5,3.31,3.24,6.06,1.58,6.06,7.42,6.6,1.75,6.67,2.23,
+    5.65,2.09,1.8,2.45,6.48,2.35,5.22,2.01,2.73,2.84,2.62,2.63,2.54,3.54,6.52,6.74,4.06,7.83,
+    2.52,3.28,5.98,7.55,6.05,8.57,6.35,1.87,6.14,2.52,5.15,7.47,2.77,3.43,2.79,3.6,2.8,4.34,
+    2.58,2.17,2.24,3.04,2.19,3.78,2.99,3.06,2.54,2.58,1.96,3.1,2.69,2.83,6.01,2.19,2.17,3.69,
+    5.92,2.55,3.06,3.25,4.1,7.07,6.5,2.06,6.51,1.89,6.23,7.85,5.77,1.03,6.9,1.6,5.73,2.66,1.88,
+    2.97,2.63,3.25,3.6,2.52,3.68,2.09,5.96,2.43,1.89,3.78,5.45,6.99,5.54,7.7,6.94,8.06,6.44,
+    7.74,7.31,2.12,2.16,3.21,6.41,2.54,2.9,3.16,5.08,2.53,2.37,1.83,2.36,1.49,6.12,7,6.15,6.29,
+    2.39,3.38,5.75,7.37,5.05,8.27,3.02,2.04,5.82,2.81,3.36,2.22,5.71,7.45,7.61,7.31,2.62,2.44,
+    6.43,2.33,1.37,4.04,6.28,6.93,5.29,1.65,6.05,1.44,5.81,2.45,5.65,7.97,6.41,2.36,4.58,8.02,
+    2.46,3.07,6.25,2.49,3.44,2.47,6.18,7.18,6.44,7.38,5.54,2.41,6.03,2.34,6.71,7.32,5.38,8.54,
+    7.71,7.66,6.91,8.48,6.2,7.31,5.26,7.39,6.05,2.21,5.89,1.79,5.55,1.93,5.64,3.75,6.97,8.09,
+    7.26,7.54,5.83,3.02,6.18,7.41,6.09,1.72,5.81,4.49];
+  var G = "211111100222211220021001210100110200022202220210201211101100022022112000000000010102112111000010222210101002202201022010211121201022112222221111221211";
+  var X = [], tru = [], mx = 0, my = 0, tss = 0, i;
+  for (i=0;i<G.length;i++){ X.push([XY[2*i], XY[2*i + 1]]); tru.push(+G[i]); mx += XY[2*i]; my += XY[2*i + 1]; }
+  mx /= X.length; my /= X.length;
+  X.forEach(function(x){ tss += (x[0] - mx)*(x[0] - mx) + (x[1] - my)*(x[1] - my); });
+  return {n: X.length, X: X, tru: tru, tss: tss};
 })();
-/* the scores' frame, a little larger than the cloud, one unit as long across as up */
-function c8Frame(p){
-  var B = C8_SPK.box;
-  c7pSquare(p, (B[0] + B[1])/2, (B[2] + B[3])/2, 0.53*(B[1] - B[0]), 0.55*(B[3] - B[2]));
-}
-function c8Minus(v){ return String(v).replace("-", "−"); }
 
 
 /* ============================================================
@@ -3376,7 +3322,7 @@ function c8Minus(v){ return String(v).replace("-", "−"); }
     q.sync(); q.frame();
     var xt = [0, 10, 20, 30, 40, 50, MMAX], yt = ticks(0, top, 4);
     q.grid(xt, yt);
-    /* the two reference levels, labelled at the right end: the mean above
+    /* the two reference levels, labeled at the right end: the mean above
        its line, ridge below its own, where the test curve does not run */
     function lvl(v, lab, dy){
       q.seg(0, v, MMAX + 1, v, {color: col("--ink-soft"), w:1.2, dash:[5, 4]});
@@ -3420,10 +3366,10 @@ function c8Minus(v){ return String(v).replace("-", "−"); }
 /* ============================================================
    06 — clustering: 1,819 real neurons from the Allen Cell Types Database
    (data-allen.js), at the shape of their spikes and their firing rate, the
-   rate on a log scale. They start grey, since no one tells us their types.
-   Then they can be coloured by their dendrites, which the two numbers did
+   rate on a log scale. They start gray, since no one tells us their types.
+   Then they can be colored by their dendrites, which the two numbers did
    not use: spiny (excitatory), or aspiny or sparsely spiny (inhibitory).
-   Inhibitory takes the first cluster colour and shape, excitatory the
+   Inhibitory takes the first cluster color and shape, excitatory the
    second, as in the K-means tab.
    ============================================================ */
 (function(){
@@ -3450,7 +3396,7 @@ function c8Minus(v){ return String(v).replace("-", "−"); }
       c7pRow("plain", "spiny dendrites: excitatory", dend ? count(nExc) : "&ndash;") +
       c7pRow("plain", "few or no spines: inhibitory", dend ? count(n - nExc) : "&ndash;");
     capEl.innerHTML = dend
-      ? "<strong>Coloured by the dendrites,</strong> which the two numbers did not use: spiny dendrites mark excitatory neurons, and dendrites with few or no spines (aspiny or sparsely spiny) mark inhibitory interneurons."
+      ? "<strong>Colored by the dendrites,</strong> which the two numbers did not use: spiny dendrites mark excitatory neurons, and dendrites with few or no spines (aspiny or sparsely spiny) mark inhibitory interneurons."
       : "<strong>No labels:</strong> each neuron sits at its two numbers, and nothing else. Where are the groups?";
     if (!c7pShown(p)) return;
 
@@ -3460,12 +3406,12 @@ function c8Minus(v){ return String(v).replace("-", "−"); }
     var xt = [1, 2, 3, 4, 5, 6], yt = [2, 5, 10, 20, 50, 100, 200].map(LOG);
     p.grid(xt, yt);
     ctx.save(); p.clip();
-    var grey = alpha(col("--c-data"), .4), fill = [alpha(col(C8_COLS[0]), .62), alpha(col(C8_COLS[1]), .62)];
+    var gray = alpha(col("--c-data"), .4), fill = [alpha(col(C8_COLS[0]), .62), alpha(col(C8_COLS[1]), .62)];
     for (i=0;i<n;i++){
       var t = A.sp.charAt(i) === "1" ? 1 : 0;
       if (dend && !Lay.on(t ? "exc" : "inh")) continue;
       c8Mark(ctx, p.x(A.ud[i]), p.y(Y[i]), 2.7, dend ? C8_SHAPES[t] : "circle");
-      ctx.fillStyle = dend ? fill[t] : grey; ctx.fill();
+      ctx.fillStyle = dend ? fill[t] : gray; ctx.fill();
     }
     p.unclip(); ctx.restore();
     p.axes({xt: xt, yt: yt, xlabel: "upstroke / downstroke ratio", ylabel: "firing rate (spikes/s)",
@@ -3477,17 +3423,18 @@ function c8Minus(v){ return String(v).replace("-", "−"); }
 
 
 /* ============================================================
-   07 — K-means, one step at a time, on the 250 spikes, with k = 3. The
+   07 — K-means, one step at a time, on the 150 points, with k = 3. The
    starts come from one seeded generator, so the same sequence plays in
-   every class: the first start finds the best split in five rounds, the
-   second gets stuck. A stuck start is recognised against the best W of 40
-   starts of its own, and described with the spikes' true neurons, which a
-   real recording would not have.
+   every class: the first start finds the best split in four rounds, the
+   second gets stuck after five, and the third finds the best split again.
+   A stuck start is recognized against the best W of 40 starts of its own,
+   and described with the points' true groups, which real data would not
+   have.
    ============================================================ */
 (function(){
   var p = mkPlot("cvKm", {xd:[-1, 1], yd:[-1, 1], padL:52, padR:16, padB:40, padT:14});
   if (!p) return;
-  var S = C8_SPK, X = S.X, n = S.n, K = 3;
+  var S = C8_PTS, X = S.X, n = S.n, K = 3;
   var capEl = document.getElementById("kmCap"), statsEl = document.getElementById("kmStats");
   var Lay = layerToggles("kmLayers", [
     {k:"c0",   label:"cluster 1",       kind:"dot", col:C8_COLS[0]},
@@ -3497,7 +3444,7 @@ function c8Minus(v){ return String(v).replace("-", "−"); }
     {k:"path", label:"paths",           kind:"ln",  col:"--ink-soft"}
   ], function(){ draw(); });
   var BEST = (function(){ var r = rng(77), b = Infinity; for (var s=0;s<40;s++) b = Math.min(b, c8Kmeans(X, K, r).W); return b; })();
-  var R = rng(39), st = null, runs = 0, low = Infinity;
+  var R = rng(175), st = null, runs = 0, low = Infinity;
 
   function start(){
     var pick = c8Pick(R, n, K);
@@ -3522,7 +3469,6 @@ function c8Minus(v){ return String(v).replace("-", "−"); }
     }
     st.changed = ch; st.L = nl; st.phase = "assign"; st.rounds++;
   }
-  var B = S.box;
 
   function draw(){
     var W = st.L ? w() : NaN, stuck = st.phase === "done" && W*S.tss > BEST*1.001, cap;
@@ -3532,20 +3478,20 @@ function c8Minus(v){ return String(v).replace("-", "−"); }
       c7pRow("plain", "starts finished", String(runs)) +
       c7pRow("plain", "lowest <span class=\"m\">W</span> of the finished starts", runs ? c7pPct(low) : "&ndash;");
     if (st.phase === "start")
-      cap = "<strong>Step 1:</strong> three spikes, picked at random, are the first centroids. No spike belongs to a cluster yet.";
+      cap = "<strong>Step 1:</strong> three samples, picked at random, are the first centroids. No sample belongs to a cluster yet.";
     else if (st.phase === "assign")
       cap = st.rounds === 1
-        ? "<strong>Step 2:</strong> each spike joins the cluster of its closest centroid. <span class=\"m\">W</span> = " + c7pPct(W) + " of the total."
-        : "<strong>Step 2 again:</strong> " + st.changed + (st.changed === 1 ? " spike moves" : " spikes move") + " to the cluster of a closer centroid, and <span class=\"m\">W</span> falls to " + c7pPct(W) + ".";
+        ? "<strong>Step 2:</strong> each sample joins the cluster of its closest centroid. <span class=\"m\">W</span> = " + c7pPct(W) + " of the total."
+        : "<strong>Step 2 again:</strong> " + st.changed + (st.changed === 1 ? " sample moves" : " samples move") + " to the cluster of a closer centroid, and <span class=\"m\">W</span> falls to " + c7pPct(W) + ".";
     else if (st.phase === "move")
       cap = "<strong>Step 3:</strong> each centroid moves to the mean of its cluster, and <span class=\"m\">W</span> falls to " + c7pPct(W) + ".";
     else {
-      cap = "<strong>Done after " + st.rounds + (st.rounds === 1 ? " round" : " rounds") + ":</strong> no spike changes cluster any more, so the centroids stay put. <span class=\"m\">W</span> = " + c7pPct(W) + " of the total.";
-      if (!stuck) cap += " One neuron per cluster: the best split there is.";
+      cap = "<strong>Done after " + st.rounds + (st.rounds === 1 ? " round" : " rounds") + ":</strong> no sample changes cluster anymore, so the centroids stay put. <span class=\"m\">W</span> = " + c7pPct(W) + " of the total.";
+      if (!stuck) cap += " One group per cluster: the best split there is.";
       else {
         var T = c8Story(st.L, S.tru, K), m = T.mixed[0], s = T.split[0];
         cap += " <strong>This start got stuck.</strong> " + (m && s
-          ? "Cluster " + (m.c + 1) + " holds the spikes of two neurons, while clusters " + (s.cs[0] + 1) + " and " + (s.cs[1] + 1) + " split " + C8_NEURON[s.n] + " between them."
+          ? "Cluster " + (m.c + 1) + " holds " + c8Both(m.who) + ", while clusters " + (s.cs[0] + 1) + " and " + (s.cs[1] + 1) + " split " + C8_GROUP[s.n] + " between them."
           : "Its split is worse than the best one.") +
           " The best split has <span class=\"m\">W</span> = " + c7pPct(BEST/S.tss) + ".";
       }
@@ -3557,11 +3503,11 @@ function c8Minus(v){ return String(v).replace("-", "−"); }
 
     var ctx = p.ctx, i, j;
     p.sync();
-    c8Frame(p);
+    c7pSquare(p, 4.5, 4.8, 3.9, 4.3);
     p.frame();
     var xt = ticks(p.o.xd[0], p.o.xd[1], 7), yt = ticks(p.o.yd[0], p.o.yd[1], 5);
     p.grid(xt, yt);
-    /* the spikes: grey before the first assignment, then in their clusters */
+    /* the samples: gray before the first assignment, then in their clusters */
     ctx.save(); p.clip();
     var halo = col("--surface");
     for (i=0;i<n;i++){
@@ -3585,7 +3531,7 @@ function c8Minus(v){ return String(v).replace("-", "−"); }
     p.unclip(); ctx.restore();
     if (Lay.on("cent"))
       for (j=0;j<K;j++) c8Cross(ctx, p.x(st.C[j][0]), p.y(st.C[j][1]), 8, col(C8_COLS[j]));
-    p.axes({xt: xt, yt: yt, xlabel: "PC1 score (µV)", ylabel: "PC2 score (µV)", fmt: c8Minus});
+    p.axes({xt: xt, yt: yt, xlabel: "feature 1", ylabel: "feature 2", fmt: function(v){ return String(v); }});
   }
 
   document.getElementById("kmStep").addEventListener("click", function(){ step(); draw(); });
@@ -3604,8 +3550,8 @@ function c8Minus(v){ return String(v).replace("-", "−"); }
    distance matrix with its numbers: the clusters so far are blocks on its
    diagonal, and the cells the newest merge averaged are outlined in orange.
    The leaves are put in an order that reads 1 to 8: at each merge, the
-   branch with the smaller numbers goes left. Average linkage, as for the
-   spikes.
+   branch with the smaller numbers goes left. Average linkage, as in the
+   second panel.
    ============================================================ */
 (function(){
   var P = [[1.5, 6.5], [2.2, 7.3], [3.0, 5.2], [5.6, 2.2], [6.3, 1.6], [6.8, 2.9], [8.2, 6.9], [8.9, 5.9]];
@@ -3622,7 +3568,7 @@ function c8Minus(v){ return String(v).replace("-", "−"); }
     '<span><i class="ln"></i>the newest merge</span>' +
     '<span><i class="dash" style="border-top-color:var(--c-alt)"></i>the cut, and the clusters it gives</span>' +
     '<span>distance: close <i style="width:64px;border-radius:2px;background:linear-gradient(90deg,var(--c-seq-hi),var(--c-seq-lo))"></i> far</span></div>';
-  /* a colour between two CSS colours, as [r, g, b], and how light it is */
+  /* a color between two CSS colors, as [r, g, b], and how light it is */
   function mixRGB(a, b, t){ var A = hex2rgb(a), B = hex2rgb(b); return [0, 1, 2].map(function(k){ return Math.round(A[k] + (B[k] - A[k])*t); }); }
   function light(c){ return (0.2126*c[0] + 0.7152*c[1] + 0.0722*c[2])/255; }
 
@@ -3783,9 +3729,9 @@ function c8Minus(v){ return String(v).replace("-", "−"); }
 
 
 /* ============================================================
-   08, continued — hierarchical clustering of the first 36 spikes of the recording:
-   average linkage on their scores, the dendrogram with a cut that gives k
-   clusters, and the distance matrix, in the order of the recording or in
+   08, continued — hierarchical clustering of the first 36 of the 150
+   points: average linkage on their two features, the dendrogram with a cut
+   that gives k clusters, and the distance matrix, in random order or in
    the order of the dendrogram's leaves, where the clusters are blocks.
    ============================================================ */
 (function(){
@@ -3793,10 +3739,10 @@ function c8Minus(v){ return String(v).replace("-", "−"); }
   var p = mkPlot("cvDendro", {xd:[-0.8, NH - 0.2], yd:[0, 1], padL:50, padR:10, padB:34, padT:12});
   var q = mkPlot("cvDmat",   {xd:[0, 1], yd:[0, 1], padL:6, padR:6, padB:6, padT:6});
   if (!p || !q) return;
-  var S = C8_SPK, X = S.X.slice(0, NH), D = c8Dist(X), H = c8Hclust(D), n = NH, i;
+  var S = C8_PTS, X = S.X.slice(0, NH), D = c8Dist(X), H = c8Hclust(D), n = NH, i;
   var el = document.getElementById("hcK"), lb = document.getElementById("hcKv");
   var statsEl = document.getElementById("hcStats"), capEl = document.getElementById("hcCap");
-  var order = "rec", DMAX = 0;
+  var order = "rand", DMAX = 0;
   D.forEach(function(row){ row.forEach(function(v){ DMAX = Math.max(DMAX, v); }); });
   c7pSeg(document.getElementById("hcOrd"), function(v){ order = v; draw(); });
   var lg = document.getElementById("hcLegend");
@@ -3831,14 +3777,14 @@ function c8Minus(v){ return String(v).replace("-", "−"); }
     lb.textContent = k;
     var C = cut(k), below = k < n ? H.merges[n - k - 1].h : 0, above = k > 1 ? H.merges[n - k].h : NaN;
     statsEl.innerHTML =
-      c7pRow("alt",   "height of the cut", fmt(C.h, 0) + " µV") +
+      c7pRow("alt",   "height of the cut", fmt(C.h, 1)) +
       c7pRow("plain", "the merge just below it", fmt(below, 1)) +
       c7pRow("plain", "the merge just above it", k > 1 ? fmt(above, 1) : "&ndash;") +
       c7pRow("plain", "cluster sizes", C.spans.map(function(s){ return s[1] - s[0] + 1; }).join(", "));
-    capEl.innerHTML = order === "rec"
-      ? "<strong>In the order of the recording,</strong> the spikes of the three neurons come mixed together, so the matrix looks like noise. Switch the order to the dendrogram's."
-      : "<strong>In the dendrogram's order,</strong> close spikes sit side by side, and each of the " + k + (k === 1 ? " cluster is an outlined block" : " clusters is an outlined block") + " on the diagonal." +
-        (k === 3 ? " Three clusters: one per neuron." : "");
+    capEl.innerHTML = order === "rand"
+      ? "<strong>In random order,</strong> the samples of the three groups come mixed together, so the matrix looks like noise. Switch the order to the dendrogram's."
+      : "<strong>In the dendrogram's order,</strong> close samples sit side by side, and each of the " + k + (k === 1 ? " cluster is an outlined block" : " clusters is an outlined block") + " on the diagonal." +
+        (k === 3 ? " Three clusters: one per group." : "");
     if (!c7pShown(p)) return;
 
     /* ---- the dendrogram ---- */
@@ -3872,7 +3818,7 @@ function c8Minus(v){ return String(v).replace("-", "−"); }
       }
     });
     ctx.restore();
-    p.axes({yt: yt, ylabel: "merge height (µV)", fmt: function(v){ return String(v); }});
+    p.axes({yt: yt, ylabel: "merge height", fmt: function(v){ return String(v); }});
 
     /* ---- the distance matrix ---- */
     q.sync();

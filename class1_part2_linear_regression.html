@@ -285,7 +285,7 @@ input[type=range]::-moz-range-thumb{
 .stat.valid{border-left-color:var(--c-val-line)} .stat.valid .val{color:var(--c-val-ink)}
 .stat.plain .val{color:var(--ink)}
 
-/* One category's coefficients, with the category's colour down the side. The
+/* One category's coefficients, with the category's color down the side. The
    baseline's box is dashed, like its line on the plot, and has no sliders. */
 .coefset{
   display:flex;flex-direction:column;gap:.4rem;padding:.55rem .65rem;
@@ -305,7 +305,7 @@ input[type=range]::-moz-range-thumb{
 .legend i.dash{height:0;border-top:2px dashed var(--ink-faint);border-radius:0;width:14px}
 /* ------------------------------------------------------------------
    Layer toggles: a legend you can switch off. Each row doubles as the
-   key for its figure, so the colour beside the label is the colour on
+   key for its figure, so the color beside the label is the color on
    the plot. Built by layerToggles() in core.js.
    ------------------------------------------------------------------ */
 .layers{display:flex;flex-wrap:wrap;gap:.32rem .95rem;margin:.7rem 0 0}
@@ -319,7 +319,7 @@ input[type=range]::-moz-range-thumb{
 .lay i.sw{width:11px;height:11px;border-radius:3px;flex:none;display:inline-block}
 .lay i.sw.dot{border-radius:50%}
 .lay i.sw.ring{background:transparent;border:1.5px solid;border-radius:50%}
-/* a class told apart by shape rather than colour */
+/* a class told apart by shape rather than color */
 .lay i.sw.tri{border-radius:0;clip-path:polygon(50% 0,100% 100%,0 100%);width:13px;height:12px}
 /* an X, for centroids */
 .lay i.sw.cross{border-radius:0;clip-path:polygon(0 18%,18% 0,50% 32%,82% 0,100% 18%,68% 50%,100% 82%,82% 100%,50% 68%,18% 100%,0 82%,32% 50%)}
@@ -376,10 +376,10 @@ input[type=range]::-moz-range-thumb{
   overflow-x:auto;line-height:1.9;
 }
 .eq.tight{padding:.7rem;font-size:1rem;margin:.8rem 0}
-/* Stacked maths (fractions, sums with limits).
+/* Stacked math (fractions, sums with limits).
    An inline-flex column takes its baseline from its FIRST item, so a summation
    would sit with the upper limit on the text baseline and the sigma dangling a
-   line below it. vertical-align:middle centres the whole stack on the text
+   line below it. vertical-align:middle centers the whole stack on the text
    instead, which is where both a fraction bar and a sigma belong. */
 .frac{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;margin:0 .18em;font-size:.92em;line-height:1.15}
 .frac>span:first-child{border-bottom:1px solid currentColor;padding:0 .4em .14em}
@@ -401,7 +401,7 @@ input[type=range]::-moz-range-thumb{
 /* several equations stacked inside one .eq block, left aligned as a group */
 .mline{display:block;width:fit-content;margin:.32rem auto;text-align:left}
 /* lines read in order (an algorithm, a chain of steps): left aligned as one
-   block, the block centred in its .eq. An indented line takes .in */
+   block, the block centered in its .eq. An indented line takes .in */
 .algo{display:inline-block;text-align:left;line-height:2.05}
 .algo .in{padding-left:1.8em}
 /* a big product sign, for the likelihood */
@@ -750,7 +750,7 @@ section.tabpanel{padding:2.6rem 0 0}
     <p data-ed="part2/01b-a-real-dataset.html:1">Let's look at some real world data.&nbsp;<br>OASIS (Marcus et al., 2007) is an open MRI dataset: 416 adults aged 18 to 96, each with a structural MRI scan.
       <br>Here we use the 316 participants that are labeled without dementia, and ask one question: how does brain volume change with age?</p>
     <p data-ed="part2/01b-a-real-dataset.html:2"><span class="m">x</span> is age, in years.
-      <br><span class="m">y</span> is normalised whole-brain volume: the volume of brain tissue, as a percentage of the space inside the skull (the intracranial volume).
+      <br><span class="m">y</span> is normalized whole-brain volume: the volume of brain tissue, as a percentage of the space inside the skull (the intracranial volume).
       <br>Using the normalized volume controls for participants having bigger or smaller heads, and keeps the metric comparable.</p>
     <p data-ed="part2/01b-a-real-dataset.html:3">Before fitting anything, we split the data at random: 80% for the <b>training set </b>and 20% for the <strong>test set</strong>.
       <br>We will fit the line to the&nbsp;training set, predicting the brain volume from age, and then also check how well it predicts for unseen test set.</p>
@@ -864,7 +864,7 @@ section.tabpanel{padding:2.6rem 0 0}
           <div class="stat error"><span class="k">RSS</span><span class="val" id="niRSS">&mdash;</span></div>
           <div class="stat model"><span class="k">minimum achievable</span><span class="val" id="niMin">&mdash;</span></div>
         </div>
-        <div class="btnrow"><button class="btn primary" id="niFit">minimise</button></div>
+        <div class="btnrow"><button class="btn primary" id="niFit">minimize</button></div>
         <p class="notecap" data-ed="part2/02-least-squares.html:9">12 recordings from one simulated neuron.</p>
       </div>
     </div>
@@ -905,7 +905,7 @@ section.tabpanel{padding:2.6rem 0 0}
           <div class="stat error"><span class="k">RSS, the total to beat</span><span class="val" id="sqRSS">&mdash;</span></div>
           <div class="stat model"><span class="k">minimum achievable</span><span class="val" id="sqMin">&mdash;</span></div>
         </div>
-        <div class="btnrow"><button class="btn primary" id="sqFit">minimise</button></div>
+        <div class="btnrow"><button class="btn primary" id="sqFit">minimize</button></div>
         <p class="notecap" data-ed="part2/02-least-squares.html:14">The same 20 subjects and the same line as the first tab.</p>
       </div>
     </div>
@@ -921,7 +921,7 @@ section.tabpanel{padding:2.6rem 0 0}
         </div>
       </div>
       <div id="surfLayers"></div>
-      <p class="notecap" data-ed="part2/02-least-squares.html:17">Colour bands are evenly spaced in the square root of RSS. Even spacing in RSS itself would put the whole floor of the bowl inside one band, because a paraboloid climbs so steeply.</p>
+      <p class="notecap" data-ed="part2/02-least-squares.html:17">Color bands are evenly spaced in the square root of RSS. Even spacing in RSS itself would put the whole floor of the bowl inside one band, because a paraboloid climbs so steeply.</p>
     </div>
   </div>
 
@@ -1214,18 +1214,18 @@ section.tabpanel{padding:2.6rem 0 0}
     <div class="gitem"><div class="gt" data-ed="part2/08-glossary.html:12"><span class="m"><span class="hat">y</span><sub>i</sub></span></div><div class="gd" data-ed="part2/08-glossary.html:13">The model&rsquo;s prediction for subject <span class="m">i</span>.</div></div>
     <div class="gitem"><div class="gt" data-ed="part2/08-glossary.html:14"><span class="m">n</span> / <span class="m">p</span></div><div class="gd" data-ed="part2/08-glossary.html:15">Number of observations / number of features. In neuroscience <span class="m">p</span> &gt; <span class="m">n</span> is normal, and it breaks things.</div></div>
     <div class="gitem"><div class="gt" data-ed="part2/08-glossary.html:16">residual</div><div class="gd" data-ed="part2/08-glossary.html:17"><span class="m">e<sub>i</sub></span> = <span class="m">y<sub>i</sub></span> &minus; <span class="m"><span class="hat">y</span><sub>i</sub></span>. The vertical miss for one observation.</div></div>
-    <div class="gitem"><div class="gt" data-ed="part2/08-glossary.html:18">RSS</div><div class="gd" data-ed="part2/08-glossary.html:19">Sum of squared residuals. What least squares minimises.</div></div>
+    <div class="gitem"><div class="gt" data-ed="part2/08-glossary.html:18">RSS</div><div class="gd" data-ed="part2/08-glossary.html:19">Sum of squared residuals. What least squares minimizes.</div></div>
     <div class="gitem"><div class="gt" data-ed="part2/08-glossary.html:20">TSS</div><div class="gd" data-ed="part2/08-glossary.html:21">Sum of squared deviations from <span class="m"><span class="bar">y</span></span>. The error of the null model.</div></div>
     <div class="gitem"><div class="gt" data-ed="part2/08-glossary.html:22">MSE</div><div class="gd" data-ed="part2/08-glossary.html:23">RSS divided by <span class="m">n</span>. The standard regression loss.</div></div>
     <div class="gitem"><div class="gt" data-ed="part2/08-glossary.html:24"><span class="m">R</span><sup>2</sup></div><div class="gd" data-ed="part2/08-glossary.html:25">1 &minus; RSS/TSS. Our errors compared with always predicting the mean: 1 is perfect, 0 is no better than the mean. On test data it can be negative.</div></div>
     <div class="gitem"><div class="gt" data-ed="part2/08-glossary.html:26"><span class="m">r</span></div><div class="gd" data-ed="part2/08-glossary.html:27">Pearson correlation. We <i>r</i> between real values and predictions, it says whether they move together, not whether they are right: shifted or stretched predictions keep the same <span class="m">r</span>.</div></div>
     <div class="gitem"><div class="gt" data-ed="part2/08-glossary.html:28"><span class="m">&beta;<sub>0</sub></span>, <span class="m">&beta;<sub>1</sub></span></div><div class="gd" data-ed="part2/08-glossary.html:29">Intercept and slope. The weights the model learns.</div></div>
-    <div class="gitem"><div class="gt" data-ed="part2/08-glossary.html:30">centring</div><div class="gd" data-ed="part2/08-glossary.html:31">Measuring a predictor from its own mean, which makes <span class="m">&beta;<sub>0</sub></span> the prediction for an average subject instead of for an impossible one.</div></div>
+    <div class="gitem"><div class="gt" data-ed="part2/08-glossary.html:30">centering</div><div class="gd" data-ed="part2/08-glossary.html:31">Measuring a predictor from its own mean, which makes <span class="m">&beta;<sub>0</sub></span> the prediction for an average subject instead of for an impossible one.</div></div>
     <div class="gitem"><div class="gt" data-ed="part2/08-glossary.html:32">OLS</div><div class="gd" data-ed="part2/08-glossary.html:33">Ordinary least squares. The method for finding those weights.</div></div>
     <div class="gitem"><div class="gt" data-ed="part2/08-glossary.html:34">training set</div><div class="gd" data-ed="part2/08-glossary.html:35">The data used to choose the weights.</div></div>
     <div class="gitem"><div class="gt" data-ed="part2/08-glossary.html:36">test set</div><div class="gd" data-ed="part2/08-glossary.html:37">Data held back and touched exactly once, to estimate real performance.</div></div>
     <div class="gitem"><div class="gt" data-ed="part2/08-glossary.html:38">overfitting</div><div class="gd" data-ed="part2/08-glossary.html:39">Fitting the noise. Train error falls, test error rises.</div></div>
-    <div class="gitem"><div class="gt" data-ed="part2/08-glossary.html:40">supervised</div><div class="gd" data-ed="part2/08-glossary.html:41">Learning with labelled <span class="m">y</span>. Regression or classification.</div></div>
+    <div class="gitem"><div class="gt" data-ed="part2/08-glossary.html:40">supervised</div><div class="gd" data-ed="part2/08-glossary.html:41">Learning with labeled <span class="m">y</span>. Regression or classification.</div></div>
     <div class="gitem"><div class="gt" data-ed="part2/08-glossary.html:42">unsupervised</div><div class="gd" data-ed="part2/08-glossary.html:43">Structure-finding with no <span class="m">y</span>. Clustering, dimensionality reduction.</div></div>
     <div class="gitem"><div class="gt" data-ed="part2/08-glossary.html:44">accuracy</div><div class="gd" data-ed="part2/08-glossary.html:45">Proportion of correct classifications.</div></div>
     <div class="gitem"><div class="gt" data-ed="part2/08-glossary.html:46"></div><div class="gd" data-ed="part2/08-glossary.html:47"></div></div>
@@ -1387,7 +1387,7 @@ function mkPlot(id, opts){
       } }
     ctx.fillStyle = col("--ink-soft");
     if (cfg.xlabel){
-      /* centred on the plot, not the canvas, so the nearer edge decides */
+      /* centered on the plot, not the canvas, so the nearer edge decides */
       fitFont(cfg.xlabel, 2*Math.min((p.L+p.R)/2, p.W - (p.L+p.R)/2) - 8);
       ctx.textAlign="center"; ctx.textBaseline="bottom"; ctx.fillText(cfg.xlabel, (p.L+p.R)/2, p.H-1);
     }
@@ -1410,7 +1410,7 @@ function mkPlot(id, opts){
     ctx.restore();
   };
   /* s.shape: "circle" (default) or "triangle". Two classes told apart by shape
-     survive a bad projector and a colour-blind reader, which colour alone does
+     survive a bad projector and a color-blind reader, which color alone does
      not. The triangle is sized to carry the same ink as the circle it replaces,
      so neither class looks heavier than the other. */
   p.dots = function(pts, s){
@@ -1424,7 +1424,7 @@ function mkPlot(id, opts){
       if (tri){
         /* equal-area: a triangle of circumradius r covers about 0.41 of the
            circle, so scale up to match, then sit it a little low so its
-           centre of mass lands on the data point rather than its apex */
+           center of mass lands on the data point rather than its apex */
         var R = r * 1.56, dy = R * 0.14;
         ctx.moveTo(X, Y - R + dy);
         ctx.lineTo(X + R*0.866, Y + R*0.5 + dy);
@@ -1722,7 +1722,7 @@ function layerToggles(hostId, spec, onChange){
     var style = (kind === "ln" || kind === "dash") ? "border-top-color:" + v
               : (kind === "ring") ? "border-color:" + v
               : "background:" + v;
-    /* s.ring outlines a light marker in a deeper colour, as the plot does.
+    /* s.ring outlines a light marker in a deeper color, as the plot does.
        The triangle swatch is cut out by clip-path, which would cut the
        outline off too, so an outlined triangle is drawn as a tiny SVG. */
     var sw = '<i class="sw ' + kind + '" style="' + style +
@@ -1876,7 +1876,7 @@ var TABS = (function(){
    Taken from the NeuroDataSets R package (OASIS_cross_tbl_df), via Rdatasets.
    Kept: the 316 participants with no dementia (CDR 0, or not rated because
    under 60), first scan only; the 20 same-day reliability rescans are dropped.
-   age: years. nwbv: normalised whole-brain volume, as a percentage of the
+   age: years. nwbv: normalized whole-brain volume, as a percentage of the
    estimated intracranial volume (the column x 100, to one decimal). */
 var OASIS = {
   age: [74,55,28,18,24,21,20,74,52,30,81,19,21,39,89,48,24,58,43,21,65,89,80,51,27,23,38,21,47,29,57,20,48,24,21,20,21,46,20,20,73,48,77,90,67,33,63,49,60,43,83,18,20,64,25,25,18,90,70,47,21,40,20,18,22,28,47,23,19,29,18,19,24,20,81,20,25,61,84,23,69,83,62,52,25,19,26,22,21,30,18,68,24,22,65,64,24,80,72,23,24,22,34,82,25,23,20,25,23,23,20,86,40,57,20,18,74,41,50,88,71,35,23,88,54,44,80,49,48,44,84,48,22,43,21,31,23,76,89,21,69,60,85,23,71,48,78,51,55,22,20,74,48,18,71,26,75,94,49,22,26,81,55,19,20,22,75,37,20,72,29,74,80,22,28,21,20,85,71,70,21,78,87,28,46,24,54,51,93,89,58,50,22,73,78,28,45,18,91,20,59,64,69,20,20,28,90,90,22,67,48,54,20,22,20,27,86,33,31,19,65,50,27,73,50,19,80,54,72,26,41,81,77,19,71,88,68,20,54,23,22,43,21,22,74,73,68,55,65,21,20,87,74,45,46,22,73,23,70,59,46,31,25,58,20,59,58,38,22,26,26,55,24,22,26,25,20,71,54,19,73,25,55,22,34,23,25,21,23,30,21,22,22,69,75,82,84,45,22,58,50,23,22,66,21,23,52,30,90,80,22,71,19,61,61,62],
@@ -1946,7 +1946,7 @@ function oasisSplit(seed){
 var LR = (function(){
   var S = { pts: [], b0: 0, b1: 0, subs: [] };
   /* x is measured as a difference from the group mean, so x = 0 is an
-     average-sized hippocampus and sits in the centre of the plot. Changing
+     average-sized hippocampus and sits in the center of the plot. Changing
      the slope then pivots the line about a point you can actually see. */
   var XD = [-1.15, 1.15], YD = [0, 18];
   S.XD = XD; S.YD = YD;
@@ -2328,7 +2328,7 @@ function lsMarker(ctx, x, y, kind, color){
     }
     return out;
   }
-  /* Even bands in RSS would put the whole bowl floor in one colour, because a
+  /* Even bands in RSS would put the whole bowl floor in one color, because a
      paraboloid climbs so fast. Banding the square root keeps the bottom
      legible without misreporting the shape. */
   function bandOf(z, zmin, zspan){
@@ -2656,7 +2656,7 @@ function lsMarker(ctx, x, y, kind, color){
   var B = { b0: 9.0, b1: 1.2, b2: 0.10 };
 
   /* ---- data: recall predicted by hippocampal volume and by age ----
-     Both centred on the group mean, so 0 is an average subject. */
+     Both centered on the group mean, so 0 is an average subject. */
   var N = 44;
   var X1 = [], X2 = [], Y = [];
   (function(){
@@ -2709,7 +2709,7 @@ function lsMarker(ctx, x, y, kind, color){
 
   /* ---- 3D projection: yaw about the vertical axis, then tilt ---- */
   var W = 0, H = 0, SC = 1;
-  /* Rotation without scale or centring, so the fit can be measured first. */
+  /* Rotation without scale or centering, so the fit can be measured first. */
   function raw(x, y, z, yw, pt){
     if (yw === undefined) yw = yaw;
     if (pt === undefined) pt = pitch;

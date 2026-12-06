@@ -285,7 +285,7 @@ input[type=range]::-moz-range-thumb{
 .stat.valid{border-left-color:var(--c-val-line)} .stat.valid .val{color:var(--c-val-ink)}
 .stat.plain .val{color:var(--ink)}
 
-/* One category's coefficients, with the category's colour down the side. The
+/* One category's coefficients, with the category's color down the side. The
    baseline's box is dashed, like its line on the plot, and has no sliders. */
 .coefset{
   display:flex;flex-direction:column;gap:.4rem;padding:.55rem .65rem;
@@ -305,7 +305,7 @@ input[type=range]::-moz-range-thumb{
 .legend i.dash{height:0;border-top:2px dashed var(--ink-faint);border-radius:0;width:14px}
 /* ------------------------------------------------------------------
    Layer toggles: a legend you can switch off. Each row doubles as the
-   key for its figure, so the colour beside the label is the colour on
+   key for its figure, so the color beside the label is the color on
    the plot. Built by layerToggles() in core.js.
    ------------------------------------------------------------------ */
 .layers{display:flex;flex-wrap:wrap;gap:.32rem .95rem;margin:.7rem 0 0}
@@ -319,7 +319,7 @@ input[type=range]::-moz-range-thumb{
 .lay i.sw{width:11px;height:11px;border-radius:3px;flex:none;display:inline-block}
 .lay i.sw.dot{border-radius:50%}
 .lay i.sw.ring{background:transparent;border:1.5px solid;border-radius:50%}
-/* a class told apart by shape rather than colour */
+/* a class told apart by shape rather than color */
 .lay i.sw.tri{border-radius:0;clip-path:polygon(50% 0,100% 100%,0 100%);width:13px;height:12px}
 /* an X, for centroids */
 .lay i.sw.cross{border-radius:0;clip-path:polygon(0 18%,18% 0,50% 32%,82% 0,100% 18%,68% 50%,100% 82%,82% 100%,50% 68%,18% 100%,0 82%,32% 50%)}
@@ -376,10 +376,10 @@ input[type=range]::-moz-range-thumb{
   overflow-x:auto;line-height:1.9;
 }
 .eq.tight{padding:.7rem;font-size:1rem;margin:.8rem 0}
-/* Stacked maths (fractions, sums with limits).
+/* Stacked math (fractions, sums with limits).
    An inline-flex column takes its baseline from its FIRST item, so a summation
    would sit with the upper limit on the text baseline and the sigma dangling a
-   line below it. vertical-align:middle centres the whole stack on the text
+   line below it. vertical-align:middle centers the whole stack on the text
    instead, which is where both a fraction bar and a sigma belong. */
 .frac{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;margin:0 .18em;font-size:.92em;line-height:1.15}
 .frac>span:first-child{border-bottom:1px solid currentColor;padding:0 .4em .14em}
@@ -401,7 +401,7 @@ input[type=range]::-moz-range-thumb{
 /* several equations stacked inside one .eq block, left aligned as a group */
 .mline{display:block;width:fit-content;margin:.32rem auto;text-align:left}
 /* lines read in order (an algorithm, a chain of steps): left aligned as one
-   block, the block centred in its .eq. An indented line takes .in */
+   block, the block centered in its .eq. An indented line takes .in */
 .algo{display:inline-block;text-align:left;line-height:2.05}
 .algo .in{padding-left:1.8em}
 /* a big product sign, for the likelihood */
@@ -691,15 +691,15 @@ section.tabpanel{padding:2.6rem 0 0}
 <section id="s85">
   <div class="shead"><div class="num">01</div><h2 data-ed="part9/00-a-toy-example.html:0">A toy example</h2></div>
   <div class="prose">
-    <p data-ed="part9/00-a-toy-example.html:1">So far, every problem came with features <span class="m">X</span> and a target <span class="m">y</span>: supervised learning.
-      <br>In <strong>unsupervised learning</strong> we do not have a target <span class="m">y</span>. We look for patterns in the features <span class="m">X</span> that can benefit us somewhere down the road:</p>
+    <p data-ed="part9/00-a-toy-example.html:1">So far, we talked about supervised learning, where every data came with features <span class="m">X</span> and a target <span class="m">y</span>.
+      <br>Today, we first talk about about&nbsp;<strong>unsupervised learning,</strong>&nbsp;where we do not have a target <span class="m">y</span>.&nbsp;<br>We look for patterns in the features <span class="m">X</span> that can benefit us somewhere down the road:</p>
     <ol>
       <li data-ed="part9/00-a-toy-example.html:2"><strong>Visualization:</strong> seeing data with many features in one plot.</li>
       <li data-ed="part9/00-a-toy-example.html:3"><strong>Dimensionality reduction:</strong> replacing many features with a few.</li>
-      <li data-ed="part9/00-a-toy-example.html:4"><strong>Clustering:</strong> finding groups of similar subjects (class 1).</li>
+      <li data-ed="part9/00-a-toy-example.html:4"><strong>Clustering:</strong> finding groups of similar subjects.</li>
     </ol>
     <p data-ed="part9/00-a-toy-example.html:5"><strong>Principal component analysis</strong> (PCA) does the first two. It looks for the directions in which the subjects differ the most.</p>
-    <p data-ed="part9/00-a-toy-example.html:6">A toy example: we measured the length and the height of 60 fish.
+    <p data-ed="part9/00-a-toy-example.html:6">A synthetic toy example: we measured the length and the height of 60 fish.
       <br>Bigger fish are both longer and taller, so the two features rise together, and most of what tells one fish from another is a single thing: its size.
       <br>PCA finds that direction, and makes it a new axis.</p>
   </div>
@@ -728,26 +728,22 @@ section.tabpanel{padding:2.6rem 0 0}
             <tr><td>height</td><td>0.71</td><td>0.71</td></tr>
           </table>
         </div>
-        <p class="notecap" data-ed="part9/00-a-toy-example.html:9">Each dot is one fish: its length and its height, standardized, so the centre is the average fish. The fish are simulated.
-          <br>The first half of the slider turns the picture until the PC1 axis lies flat. The second half flattens the cloud onto it, dropping PC2.
-          <br>At the end, the fish that sit at &minus;3, 0 and +3 along the new axis are drawn to scale.</p>
+        <p class="notecap" data-ed="part9/00-a-toy-example.html:9">Each dot is one fish: its length and its height, standardized, so the center is the average fish.<br>The first half of the slider turns the picture until the PC1 axis lies as the new axis. Then, the points are projected to this new axis.<br>At the end, the fish that sit at −3, 0 and +3 along the new axis are drawn to scale.</p>
       </div>
     </div>
   </div>
 
   <div class="prose">
     <p data-ed="part9/00-a-toy-example.html:10">Each fish's place along the new axis is a new feature, the <strong>first principal component</strong> (PC1), and its value for each fish is that fish's <strong>score</strong>: one number instead of two. Here PC1 is the size of the fish: small fish at the left end, big fish at the right.
-      <br>PC1 is a weighted sum of the two features, and the weights are its <strong>loadings</strong> (the table): a fish's score is 0.71 &times; length + 0.71 &times; height, both standardized. Length and height count the same.</p>
-    <p data-ed="part9/00-a-toy-example.html:11">Turning the picture loses nothing. Flattening it drops the <strong>second principal component</strong> (PC2), each fish's place along the PC2 arrow, at right angles to the first: the shape of the fish, long and flat or short and tall.
-      <br>Its loadings are &minus;0.71 for length and 0.71 for height, so fish that are tall for their length score high on PC2.
-      <br>PC2 held only 17% of the variance, so one number still tells the fish apart well.</p>
+      <br>PC1 is a weighted sum of the two features, and the weights are called&nbsp;<strong>loadings</strong> (shown in the small table): a fish's score is 0.71 × length + 0.71 × height</p>
+    <p data-ed="part9/00-a-toy-example.html:11">When projecting the points to PC1, we can still separate the different fish quite well. This is shown by the fact that PC1 keeps 83% of the variability in the original data (out of var(height) + var(length)).</p>
   </div>
 
   <div class="prose">
     <h3 data-ed="part9/00-a-toy-example.html:12">PC1 is not a regression line</h3>
-    <p data-ed="part9/00-a-toy-example.html:13">A line through the cloud may remind us of linear regression (class 1), but it is not the same line.
+    <p data-ed="part9/00-a-toy-example.html:13">This line through a cloud of points may remind us of linear regression, but it is not the same line.
       <br>Regression has a target. To predict height from length, it measures each error vertically, in height, and least squares makes those errors as small as possible.
-      <br>PCA has no target: length and height count the same. So it measures each fish's distance at right angles to the line.</p>
+      <br>PCA has no target: length and height count the same. So it measures each fish's distance at right angles to the line. The point is to find the best combination of features that capture the most variance.</p>
   </div>
 
   <div class="panel">
@@ -778,14 +774,12 @@ section.tabpanel{padding:2.6rem 0 0}
   </div>
 
   <div class="prose">
-    <p data-ed="part9/00-a-toy-example.html:17">The regression line is flatter. With both features standardized, its slope is their correlation, <span class="m">r</span> = 0.67 (class 1), while PC1's slope is 1.
-      <br>Since the correlation is not perfect, the predicted height of a long fish stays closer to the average height.
-      <br>Predicting length from height would give a third line, steeper than PC1. Regression depends on which feature is the target; PCA gives one line for both.</p>
+    <p data-ed="part9/00-a-toy-example.html:17">The regression line is flatter. With both features standardized, its slope is their correlation, <span class="m">r</span> = 0.67, while PC1's slope is 1.</p>
   </div>
 
   <div class="key">
     <div class="lbl" data-ed="part9/00-a-toy-example.html:18">Key idea</div>
-    <p data-ed="part9/00-a-toy-example.html:19">PCA turns the data onto new axes. The subjects' places along them are new features, the principal components, ordered by how much they vary. Keeping only the first few describes each subject with fewer numbers, while losing little.
+    <p data-ed="part9/00-a-toy-example.html:19">PCA turns the data onto new axes. The subjects' places along them are new features, the principal components. Keeping only the first few PCs describes each subject with fewer numbers, while losing little.
       <br>Unlike a regression line, PC1 has no target: it treats all the features the same.</p>
   </div>
 </section>
@@ -794,11 +788,9 @@ section.tabpanel{padding:2.6rem 0 0}
 <section id="s81">
   <div class="shead"><div class="num">02</div><h2 data-ed="part9/01-principal-components.html:0">Principal components</h2></div>
   <div class="prose">
-    <p data-ed="part9/01-principal-components.html:1">How does PCA find its direction? Let's look at real data, again with two features: the cortical thickness of IP0, a region in the intraparietal sulcus, in the left and in the right hemisphere, for 60 of the ABIDE participants of class 5.
+    <p data-ed="part9/01-principal-components.html:1">How does PCA find its direction?&nbsp;<br>Let's look at real data, again with two features: the cortical thickness of IP0, a region in the intraparietal sulcus, in the left and in the right hemisphere, for 60 of the ABIDE participants.
       <br>The two are correlated (<span class="m">r</span> = 0.65): a participant with a thick left IP0 tends to have a thick right IP0.</p>
-    <p data-ed="part9/01-principal-components.html:2">Below, both thicknesses are centred: we subtract each one's mean, so the average participant sits at 0, 0.
-      <br>Each participant is projected onto a line through 0 (the short grey lines).
-      <br>Turn the line: in which direction do the projections spread out the most?</p>
+    <p data-ed="part9/01-principal-components.html:2">Below, both thicknesses are centered: we subtract each one's mean, so the average participant sits at (0, 0). This is important for PCA, as we will soon see.<br>Each participant is projected onto a line (the short gray lines). We can turn the line and see in which direction the projections spread out the most.</p>
   </div>
 
   <div class="panel">
@@ -823,17 +815,16 @@ section.tabpanel{padding:2.6rem 0 0}
         </div>
         <div class="stats" id="plStats"></div>
         <p class="notecap" data-ed="part9/01-principal-components.html:5">Each dot is one participant: their left and right IP0 thickness, in mm, minus the mean of the 60. The line passes through 0, the average participant.
-          <br>Each orange dot is a participant's projection onto the line, at the end of the grey line that meets it at a right angle.
-          <br>The two loadings give the direction of the line: how much each hemisphere counts along it. Their squares always add up to 1.
-          <br>The two axes share one scale, so right angles look right.</p>
+          <br>Each orange dot is a participant's projection onto the line, at the end of the gray line that meets it at a right angle.
+          <br>The two loadings give the direction of the line: how much each hemisphere counts along it. Their squares always add up to 1.</p>
       </div>
     </div>
   </div>
 
   <div class="prose">
-    <p data-ed="part9/01-principal-components.html:6">The direction of most variance is at 47&deg;, close to the diagonal: the projections onto it keep 82% of the total variance.
-      <br>The variance along the line and the mean squared distance to it always add up to the total. So it is also the line that passes closest to the points.</p>
-    <p data-ed="part9/01-principal-components.html:7">Each participant's position along this line is a new feature, the <strong>first principal component</strong> (PC1), and its value for each participant is their <strong>score</strong>. PC1 is a weighted sum of the old features (each one centred to mean 0):</p>
+    <p data-ed="part9/01-principal-components.html:6">The direction of most variance is at 47°, close to the diagonal: the projections onto it keep 82% of the total variance.
+      <br>When a projection keeps a high proportion of variance, it means we can differentiate between subjects by using this new projection, instead of the original two features.</p>
+    <p data-ed="part9/01-principal-components.html:7">Each participant's position along this line is a new feature, the <strong>first principal component</strong> (PC1), and its value for each participant is their <strong>score</strong>. PC1 is a weighted sum of the old features (each one centered to mean 0):</p>
   </div>
 
   <div class="eq">
@@ -853,17 +844,16 @@ section.tabpanel{padding:2.6rem 0 0}
   </div>
 
   <div class="prose">
-    <p data-ed="part9/01-principal-components.html:9">The scores have mean 0, so the mean of their squares is their variance. Without the constraint it could grow without limit: multiplying every loading by 10 multiplies the variance by 100.
-      <br>Together, the loadings make PC1's <strong>loading vector</strong>, (<span class="m">l<sub>11</sub></span>,&nbsp;<span class="m">l<sub>21</sub></span>,&nbsp;&hellip;,&nbsp;<span class="m">l<sub>p1</sub></span>), which points along the line. Its length is 1, like the original axes: the left IP0 axis is (1, 0).
+    <p data-ed="part9/01-principal-components.html:9">The scores have mean 0, so the mean of their squares is their variance (if this sentence was confusing, write the equation for variance and see what happens when the mean is 0).&nbsp;<br>The loadings are constrained to sum to 1. Without it, they could grow without limit: multiplying every loading by 10 multiplies the variance by 100, so we wouldn't find a solution to this problem. As we are comparing the variance of the projections, we want them to be on the same scale.&nbsp;<br><br>Together, the loadings make PC1's <strong>loading vector</strong>, (<span class="m">l<sub>11</sub></span>,&nbsp;<span class="m">l<sub>21</sub></span>,&nbsp;…,&nbsp;<span class="m">l<sub>p1</sub></span>), which points along the line. Its length is 1, like the original axes: the left IP0 axis is (1, 0).
       <br>Here <span class="m">p</span> = 2, and the loading vector is (0.68,&nbsp;0.73): PC1 adds up the two hemispheres, almost equally, so it measures the overall thickness of IP0.</p>
-    <p data-ed="part9/01-principal-components.html:10">The <strong>second principal component</strong> (PC2) is the position along the direction of most variance at right angles to the first. In two dimensions only one direction is left, close to the other diagonal, with loading vector (&minus;0.73,&nbsp;0.68). PC2 is the difference between the hemispheres, and it keeps the other 18%.</p>
+    <p data-ed="part9/01-principal-components.html:10">The <strong>second principal component</strong> (PC2) is defined as the direction of most variance at right angles to the first. In two dimensions only one direction is left, close to the other diagonal, with loading vector (−0.73,&nbsp;0.68). PC2 is the difference between the hemispheres, and it keeps the other 18%.</p>
     <p data-ed="part9/01-principal-components.html:11">With <span class="m">p</span> features there are up to <span class="m">p</span> components (or <span class="m">n</span> &minus; 1, if that is smaller). The direction of each one is at right angles to all the ones before it, and each keeps less of the variance.</p>
     <p data-ed="part9/01-principal-components.html:12">In scikit-learn, watch for the names: the loading vectors are called <em>components_</em>, and <em>transform</em> gives the scores.</p>
   </div>
 
   <div class="key">
     <div class="lbl" data-ed="part9/01-principal-components.html:13">Key idea</div>
-    <p data-ed="part9/01-principal-components.html:14">PCA replaces the features with new ones, the principal components: weighted sums of the original features, with the loadings as weights. PC1 is the weighted sum with the most variance; each next component has the most of what is left, along a direction at right angles to the ones before.</p>
+    <p data-ed="part9/01-principal-components.html:14">PCA replaces the features with new ones, the principal components: weighted sums of the original features, with the loadings as weights. PC1 is the weighted sum with the most variance, and each next component has the most of what is left, along a direction at perpendicular to the ones before.</p>
   </div>
 </section>
 
@@ -872,15 +862,15 @@ section.tabpanel{padding:2.6rem 0 0}
   <div class="shead"><div class="num">03</div><h2 data-ed="part9/02-loadings-and-scaling.html:0">Loadings and scaling</h2></div>
   <div class="prose">
     <p data-ed="part9/02-loadings-and-scaling.html:1">With more than two or three features we cannot draw the cloud, but we can draw what PCA finds in it.
-      <br>Back to the OASIS participants of class 6: 216 of them, with five columns: age, sex (female = 1), education, SES and MMSE.</p>
-    <p data-ed="part9/02-loadings-and-scaling.html:2">A <strong>biplot</strong> shows two things at once: each participant at their scores on PC1 and PC2 (the dots), and each column's loadings on PC1 and PC2 (the arrows).
-      <br>Columns whose arrows point the same way rise and fall together, and opposite arrows move against each other.</p>
+      <br>Now we will use 216 OASIS participants, each with five columns: age, sex (female = 1), education, SES and MMSE.</p>
+    <p data-ed="part9/02-loadings-and-scaling.html:2">To view the PCs, we will use a <b>biplot</b>.<br>A <strong>biplot</strong> shows two things at once: each participant at their scores on PC1 and PC2 (the dots), and each feature's loadings on PC1 and PC2 (the arrows).
+      <br>Features whose arrows point the same way rise and fall together, and opposite arrows move against each other.</p>
   </div>
 
   <div class="panel">
     <div class="panel-bar">
       <div class="t" data-ed="part9/02-loadings-and-scaling.html:3">A biplot of five columns</div>
-      <div class="hint" data-ed="part9/02-loadings-and-scaling.html:4">switch the centring and the scaling</div>
+      <div class="hint" data-ed="part9/02-loadings-and-scaling.html:4">switch the centering and the scaling</div>
     </div>
     <div class="panel-body panel-split wide-ctl">
       <div>
@@ -890,7 +880,7 @@ section.tabpanel{padding:2.6rem 0 0}
       </div>
       <div class="ctl">
         <div class="ctl-row">
-          <label><span>centre each column (mean 0)</span></label>
+          <label><span>center each column (mean 0)</span></label>
           <div class="btnrow">
             <div class="seg" id="biCen">
               <button class="on" data-v="1">yes</button>
@@ -911,7 +901,7 @@ section.tabpanel{padding:2.6rem 0 0}
         <div class="tblwrap">
           <table class="tbl" id="biTbl"></table>
         </div>
-        <p class="notecap" data-ed="part9/02-loadings-and-scaling.html:5">Dots: the 216 participants, at their scores on the first two components.
+        <p class="notecap" data-ed="part9/02-loadings-and-scaling.html:5">Note: SES ranges from 1 to 5, where 1 is the highest socioeconomic status.<br><br>Dots: the 216 participants, at their scores on the first two components.
           <br>Arrows: each column's loadings on the same two components, all stretched by one factor so they can be seen next to the scores. The table gives the loadings themselves.
           <br>A component's sign is arbitrary. Here PC1 is turned to grow with age, and PC2 with education.</p>
       </div>
@@ -920,22 +910,19 @@ section.tabpanel{padding:2.6rem 0 0}
 
   <div class="prose">
     <p data-ed="part9/02-loadings-and-scaling.html:6">Standardized, the first two components keep 62% of the variance of the five columns.
-      <br>Education points away from SES, since an SES of 1 is the highest status: more educated participants tend to have a higher status.
-      <br>Age points away from the MMSE: older participants have lower scores.
-      <br>Sex lies almost at right angles to PC1 (loading 0.06): it hardly moves with the other columns, so PC1 leaves it out.</p>
+      <br>Education and SES are negatively correlated because SES ranges from 1 to 5, and 1 is the highest status, and more educated participants tend to have a higher status. That's why the arrows point at opposite directions.<br>The same for age and MMSE pointing away from each other: older participants have lower scores.
+      <br>Sex lies almost at right angles to PC1 (loading 0.06): it hardly moves with the other features, so PC1 leaves it out.</p>
     <p data-ed="part9/02-loadings-and-scaling.html:7">Not scaled, PCA only sees the numbers: age varies by 12 years, while the female column varies by half a unit.
       <br>PC1 is almost exactly age (loading 1.00), and keeps 92% of the variance. Not because age matters most, but because it has the biggest numbers.</p>
-    <p data-ed="part9/02-loadings-and-scaling.html:8">Not centred, PCA measures every participant from 0 instead of from the average, and PC1 just points from 0 to the average participant.
-      <br>Scaled but not centred, that is mostly the MMSE (loading 0.76) and age (0.56): their means are the furthest from 0, at 8.0 and 5.9 SDs.
-      <br>PCA reports that this PC1 keeps 96.3%, but it counts the distances from 0, means included. Of the variance, PC1 keeps only 14%, less than PC2.</p>
-    <p data-ed="part9/02-loadings-and-scaling.html:9">That's why we always centre every feature, and usually standardize it (mean 0, SD 1), as we did for ridge and the lasso in class 5.
-      <br>When all the features share one unit, like the thickness in mm of the previous tab, scaling is optional. Centring is not.
-      <br>scikit-learn's PCA centres the features by itself, but does not scale them.</p>
+    <p data-ed="part9/02-loadings-and-scaling.html:8">Not centered, PCA measures every participant from 0 instead of from the average, and PC1 just points from 0 to the average participant.</p>
+    <p data-ed="part9/02-loadings-and-scaling.html:9">That's why we always center every feature, and usually standardize it (mean 0, SD 1), as we did for ridge and the lasso in class 5.
+      <br>When all the features share one unit, like the thickness in mm of the previous tab, scaling is optional. Centering is not.
+      <br>scikit-learn's PCA centers the features by itself, but does not scale them.</p>
   </div>
 
   <div class="key">
     <div class="lbl" data-ed="part9/02-loadings-and-scaling.html:10">Key idea</div>
-    <p data-ed="part9/02-loadings-and-scaling.html:11">The loadings tell what each component is made of, and a biplot draws them over the scores. Always centre the features, or PC1 just points at the average subject. Standardize them too, unless they share a unit: otherwise the feature with the biggest numbers takes over the first component.</p>
+    <p data-ed="part9/02-loadings-and-scaling.html:11">The loadings tell what each component is made of, and a biplot draws them over the scores. Always center the features, or PC1 just points at the average subject. You can standardize them too, otherwise the feature with the biggest scale takes over the first component.</p>
   </div>
 </section>
 
@@ -943,7 +930,7 @@ section.tabpanel{padding:2.6rem 0 0}
 <section id="s83">
   <div class="shead"><div class="num">04</div><h2 data-ed="part9/03-how-many-components.html:0">How many components?</h2></div>
   <div class="prose">
-    <p data-ed="part9/03-how-many-components.html:1">Each component keeps a share of the total variance, its <strong>proportion of variance explained</strong> (PVE). For the first component:</p>
+    <p data-ed="part9/03-how-many-components.html:1">Each principal component's objective is to find the direction which maximizes the variance of the projected data. Thus, it is common to calculate the share of the total variance that each PC holds, its <strong>proportion of variance explained</strong> (PVE). For the first component:</p>
   </div>
 
   <div class="eq">
@@ -952,9 +939,9 @@ section.tabpanel{padding:2.6rem 0 0}
   </div>
 
   <div class="prose">
-    <p data-ed="part9/03-how-many-components.html:2">The PVEs of all the components add up to 1, and each component keeps less than the one before it.
+    <p data-ed="part9/03-how-many-components.html:2">The denominator is simply the sum of the variance of all features, and the nominator is the variance of PC1. The PVEs of all the components add up to 1, and each component keeps less than the one before it.
       <br>So how many components should we keep?</p>
-    <p data-ed="part9/03-how-many-components.html:3">Let's take a real high-dimensional case: the thickness of all 360 cortical regions of ABIDE (class 5), standardized, in the 260 participants.</p>
+    <p data-ed="part9/03-how-many-components.html:3">Let's take a real high-dimensional case: the thickness of all 360 cortical regions of ABIDE, standardized, in the 260 participants.</p>
   </div>
 
   <div class="panel">
@@ -983,11 +970,11 @@ section.tabpanel{padding:2.6rem 0 0}
   </div>
 
   <div class="prose">
-    <p data-ed="part9/03-how-many-components.html:7">PC1 alone keeps 35.7% of the variance of 360 regions. All its loadings have the same sign: PC1 is the overall thickness of the cortex, which falls with age (<span class="m">r</span> = &minus;0.64 between PC1 and age, although PCA never saw age).
-      <br>After it, each component adds little: 6.2%, 3.8%, 2.3%, &hellip;
-      <br>Keeping 80% of the variance takes 59 components, and 90% takes 101.</p>
-    <p data-ed="part9/03-how-many-components.html:8">There is no single right answer. A common rule is to look for the <strong>elbow</strong> of the scree plot, where the curve flattens out: here right after the first component, or after the first few.
-      <br>When the components feed a model, we can choose their number by cross-validation.</p>
+    <p data-ed="part9/03-how-many-components.html:7">The left plot above is called a <b>scree plot</b>, showing the PVE of each PC.<br>PC1 alone keeps 35.7% of the variance of 360 regions. All its loadings have the same sign: PC1 is the overall thickness of the cortex, which falls with age (<span class="m">r</span> = −0.64 between PC1 and age, although PCA never saw age).
+      <br>After it, each component adds little: 6.2%, 3.8%, 2.3%, …
+      <br>Keeping 80% of the variance takes 59 components, and 90% takes 101 (out of 259).</p>
+    <p data-ed="part9/03-how-many-components.html:8">There is no single right answer for the number of components to use.&nbsp;<br>A common rule is to look for the <strong>elbow</strong> of the scree plot, where the curve flattens out: here right after the first component, or after the first few.
+      <br>When the components go into a predictive model, we can choose their number by cross-validation.</p>
   </div>
 
   <div class="key">
@@ -1006,9 +993,9 @@ section.tabpanel{padding:2.6rem 0 0}
   <div class="gloss">
     <div class="gitem"><div class="gt" data-ed="part9/05-glossary.html:2">unsupervised learning</div><div class="gd" data-ed="part9/05-glossary.html:3">Learning from the features <span class="m">X</span> alone, with no target <span class="m">y</span>: for visualization, dimensionality reduction or clustering.</div></div>
     <div class="gitem"><div class="gt" data-ed="part9/05-glossary.html:4">PCA</div><div class="gd" data-ed="part9/05-glossary.html:5">Principal component analysis: finds the directions in which the subjects vary most, and describes each subject by its position along them.</div></div>
-    <div class="gitem"><div class="gt" data-ed="part9/05-glossary.html:6">principal component</div><div class="gd" data-ed="part9/05-glossary.html:7">A new feature: each subject's position along one of those directions, a weighted sum of its centred features. PC1 has the most variance; each next one has the most of what is left, along a direction at right angles to the ones before.</div></div>
+    <div class="gitem"><div class="gt" data-ed="part9/05-glossary.html:6">principal component</div><div class="gd" data-ed="part9/05-glossary.html:7">A new feature: each subject's position along one of those directions, a weighted sum of its centered features. PC1 has the most variance; each next one has the most of what is left, along a direction at right angles to the ones before.</div></div>
     <div class="gitem"><div class="gt" data-ed="part9/05-glossary.html:8">loading, <span class="m">l</span></div><div class="gd" data-ed="part9/05-glossary.html:9">The weight of a feature in a component. A component's loadings make its loading vector, which points along its direction; their squares add up to 1.</div></div>
-    <div class="gitem"><div class="gt" data-ed="part9/05-glossary.html:10">score, <span class="m">s</span></div><div class="gd" data-ed="part9/05-glossary.html:11">A subject's value of a component: the weighted sum of its centred features, with the loadings as weights.</div></div>
+    <div class="gitem"><div class="gt" data-ed="part9/05-glossary.html:10">score, <span class="m">s</span></div><div class="gd" data-ed="part9/05-glossary.html:11">A subject's value of a component: the weighted sum of its centered features, with the loadings as weights.</div></div>
     <div class="gitem"><div class="gt" data-ed="part9/05-glossary.html:12">biplot</div><div class="gd" data-ed="part9/05-glossary.html:13">The scores on two components as dots, and the loadings on the same two as arrows, in one plot.</div></div>
     <div class="gitem"><div class="gt" data-ed="part9/05-glossary.html:14">standardize</div><div class="gd" data-ed="part9/05-glossary.html:15">Scale every feature to mean 0 and SD 1 before PCA, so that its units do not decide its weight.</div></div>
     <div class="gitem"><div class="gt" data-ed="part9/05-glossary.html:16">PVE</div><div class="gd" data-ed="part9/05-glossary.html:17">Proportion of variance explained: the share of the total variance one component keeps.</div></div>
@@ -1172,7 +1159,7 @@ function mkPlot(id, opts){
       } }
     ctx.fillStyle = col("--ink-soft");
     if (cfg.xlabel){
-      /* centred on the plot, not the canvas, so the nearer edge decides */
+      /* centered on the plot, not the canvas, so the nearer edge decides */
       fitFont(cfg.xlabel, 2*Math.min((p.L+p.R)/2, p.W - (p.L+p.R)/2) - 8);
       ctx.textAlign="center"; ctx.textBaseline="bottom"; ctx.fillText(cfg.xlabel, (p.L+p.R)/2, p.H-1);
     }
@@ -1195,7 +1182,7 @@ function mkPlot(id, opts){
     ctx.restore();
   };
   /* s.shape: "circle" (default) or "triangle". Two classes told apart by shape
-     survive a bad projector and a colour-blind reader, which colour alone does
+     survive a bad projector and a color-blind reader, which color alone does
      not. The triangle is sized to carry the same ink as the circle it replaces,
      so neither class looks heavier than the other. */
   p.dots = function(pts, s){
@@ -1209,7 +1196,7 @@ function mkPlot(id, opts){
       if (tri){
         /* equal-area: a triangle of circumradius r covers about 0.41 of the
            circle, so scale up to match, then sit it a little low so its
-           centre of mass lands on the data point rather than its apex */
+           center of mass lands on the data point rather than its apex */
         var R = r * 1.56, dy = R * 0.14;
         ctx.moveTo(X, Y - R + dy);
         ctx.lineTo(X + R*0.866, Y + R*0.5 + dy);
@@ -1507,7 +1494,7 @@ function layerToggles(hostId, spec, onChange){
     var style = (kind === "ln" || kind === "dash") ? "border-top-color:" + v
               : (kind === "ring") ? "border-color:" + v
               : "background:" + v;
-    /* s.ring outlines a light marker in a deeper colour, as the plot does.
+    /* s.ring outlines a light marker in a deeper color, as the plot does.
        The triangle swatch is cut out by clip-path, which would cut the
        outline off too, so an outlined triangle is drawn as a tiny SVG. */
     var sw = '<i class="sw ' + kind + '" style="' + style +
@@ -1950,7 +1937,7 @@ var ABIDE_TH = (function(){
    below recorded: aged 33 to 96, 83 of them with some degree of dementia (CDR above 0).
    In a fixed random order (the site's rng, seed 36): the first 130 are the training set, the
    other 86 the test set.
-   nwbv: normalised whole-brain volume, as a percentage of the intracranial volume.
+   nwbv: normalized whole-brain volume, as a percentage of the intracranial volume.
    age: years. female: 1 for women, 0 for men.
    educ: 1 less than high school, 2 high school graduate, 3 some college, 4 college graduate,
    5 beyond college. ses: socioeconomic status (Hollingshead index), 1 highest to 5 lowest.
@@ -1968,7 +1955,7 @@ var OASISC = {
 
 /* ============================================================
    HERO — 300 simulated points with two correlated features. A line through
-   their centre turns until it lies along the direction in which they vary
+   their center turns until it lies along the direction in which they vary
    most, the first principal component, dragging each point's projection
    with it; the second component, at right angles, follows once it settles.
    ============================================================ */
@@ -2078,8 +2065,8 @@ function c7pSeg(host, fn){
   });
 }
 /* Set a plot's two domains so that one unit is as long across as up, around
-   a centre: angles and distances then look like what they are. half is the
-   most the data reach from the centre, in each direction. */
+   a center: angles and distances then look like what they are. half is the
+   most the data reach from the center, in each direction. */
 function c7pSquare(p, cx, cy, hx, hy){
   var pw = p.R - p.L, ph = p.B - p.T, s = Math.max(2*hx/pw, 2*hy/ph);
   p.dom([cx - s*pw/2, cx + s*pw/2], [cy - s*ph/2, cy + s*ph/2]);
@@ -2093,7 +2080,7 @@ function c7pStats(rows){
   for (j=0;j<P;j++) sg[j] = Math.sqrt(sg[j]/(n - 1)) || 1;
   return {mu: mu, sg: sg};
 }
-/* centre each column, and scale it to SD 1 when scale is true */
+/* center each column, and scale it to SD 1 when scale is true */
 function c7pPrep(rows, s, scale){
   return rows.map(function(r){
     var z = new Float64Array(r.length);
@@ -2198,7 +2185,7 @@ function c7pEig(A){
 }
 /* PCA through the subjects: with n rows and p columns, the eigenvectors u of
    the n x n matrix Z Z^T give the scores (u times its singular value) and
-   the loadings (Z^T u over it), whatever the size of p. Z is centred. */
+   the loadings (Z^T u over it), whatever the size of p. Z is centered. */
 function c7pPcaRows(Z, kmax){
   var n = Z.length, P = Z[0].length, G = [], i, j, k, t;
   for (i=0;i<n;i++) G.push(new Float64Array(n));
@@ -2218,7 +2205,7 @@ function c7pPcaRows(Z, kmax){
 
 /* ============================================================
    00 — a toy example, after slide 13: 60 simulated fish, their length and
-   height standardized, so the average fish sits at the centre. With both
+   height standardized, so the average fish sits at the center. With both
    features at SD 1, PC1 is exactly the diagonal. The first half of the
    slider turns the picture until PC1 lies flat (a rotation: every fish
    keeps its place relative to the others); the second half flattens the
@@ -2240,7 +2227,7 @@ var C7P_FISH = (function(){
 })();
 /* a fish's length and height in cm, from the standardized ones */
 function c7pCm(zl, zh){ return [30 + 6*zl, 12 + 3*zh]; }
-/* a fish facing right, w by h px, centred at (x, y): a tail and an oval body */
+/* a fish facing right, w by h px, centered at (x, y): a tail and an oval body */
 function c7pFishGlyph(ctx, x, y, w, h, fill, stroke){
   var bx = x + 0.1*w, rx = 0.4*w, ry = 0.5*h;
   ctx.save();
@@ -2464,7 +2451,7 @@ function c7pFishGlyph(ctx, x, y, w, h, fill, stroke){
 
 /* ============================================================
    01 — the first principal component: the left and right IP0 of 60 ABIDE
-   participants, in mm, centred. A line through the centre turns with the
+   participants, in mm, centered. A line through the center turns with the
    slider; each participant is projected onto it, and the line's direction
    gives the two loadings, (cos, sin) of its angle. The variance along the
    line and the mean squared distance to it always add up to the total.
@@ -2508,7 +2495,7 @@ var C7P_IP0 = (function(){
     if (!c7pShown(p)) return;
     var t = deg*Math.PI/180, ux = Math.cos(t), uy = Math.sin(t), ctx = p.ctx, i;
     p.sync();
-    /* the data are centred: the average participant sits at 0, 0 */
+    /* the data are centered: the average participant sits at 0, 0 */
     c7pSquare(p, 0, 0, 1.06*Math.max(hx, hy), 1.06*Math.max(hx, hy));
     p.frame();
     var xt = ticks(p.o.xd[0], p.o.xd[1], 6), yt = ticks(p.o.yd[0], p.o.yd[1], 5);
@@ -2535,7 +2522,7 @@ var C7P_IP0 = (function(){
     p.unclip(); ctx.restore();
     if (L.on("pts")) p.dots(D.X.map(function(v, k){ return [v - D.mx, D.Y[k] - D.my]; }), {r:5.2, color: alpha(col("--c-data"), .7), ring: alpha(col("--surface"), .9)});
     if (L.on("prj")) p.dots(feet, {r:4.4, color: col("--c-model"), ring: col("--surface")});
-    p.axes({xt: xt, yt: yt, xlabel: "left IP0 thickness, centred (mm)", ylabel: "right IP0 thickness, centred (mm)",
+    p.axes({xt: xt, yt: yt, xlabel: "left IP0 thickness, centered (mm)", ylabel: "right IP0 thickness, centered (mm)",
             fmt: function(v){ return (Math.abs(v) < 1e-9 ? "0" : v.toFixed(1)).replace("-", "\u2212"); }});
 
     /* the line's direction is its two loadings: (cos, sin) of its angle */
@@ -2555,7 +2542,7 @@ var C7P_IP0 = (function(){
             c7pPct(along/D.tot, 0) + ": what is left once the first component is taken. PC2 measures how much thicker one hemisphere is than the other.";
     else if (deg === 0 || deg === 90)
       cap = "<strong>The line is the " + (deg === 0 ? "left" : "right") + " IP0 axis itself,</strong> with loadings " + (deg === 0 ? "1 and 0" : "0 and 1") +
-            ": each projection is just that hemisphere's centred thickness, and keeps " +
+            ": each projection is just that hemisphere's centered thickness, and keeps " +
             c7pPct(along/D.tot, 0) + " of the total variance. Turn the line to spread the projections more.";
     else
       cap = "<strong>At " + deg + "&deg;</strong> the projections keep " + c7pPct(along/D.tot, 0) + " of the total variance, and the rest, " +
@@ -2569,7 +2556,7 @@ var C7P_IP0 = (function(){
 
 /* ============================================================
    02 — loadings and scaling: PCA of five OASIS columns of class 6 (216
-   participants; brain volume, class 6's target, is left out), centred or
+   participants; brain volume, class 6's target, is left out), centered or
    not, scaled or not. A biplot: every participant at their scores on the
    first two components, and an arrow for each column, its loadings on the
    two, all stretched by one factor so the longest arrow reaches most of the
@@ -2590,9 +2577,9 @@ var C7P_IP0 = (function(){
   c7pSeg(document.getElementById("biCen"), function(v){ cen = v === "1"; draw(); });
   c7pSeg(document.getElementById("biSca"), function(v){ scaled = v === "1"; draw(); });
 
-  /* Not centred, the same code finds the directions of the largest mean
+  /* Not centered, the same code finds the directions of the largest mean
      square around 0, not of the largest variance. "kept" is always the
-     variance of the scores over the total variance (the PVE of a centred
+     variance of the scores over the total variance (the PVE of a centered
      PCA); "ss" is the share PCA itself reports, of the sum of squares */
   function fit(ce, sc){
     var key = (ce ? "c" : "-") + (sc ? "s" : "-");
@@ -2625,11 +2612,11 @@ var C7P_IP0 = (function(){
       c7pRow("plain", "by PC2", c7pPct(F.pve[1])) +
       c7pRow("plain", "by the two together", c7pPct(F.pve[0] + F.pve[1])) +
       (cen ? "" : c7pRow("plain", "what PCA reports for PC1", c7pPct(F.ss)));
-    /* not centred: the two columns PC1 leans on most */
+    /* not centered: the two columns PC1 leans on most */
     var top = NAMES.map(function(nm, j){ return j; }).sort(function(a, b){ return Math.abs(F.load[0][b]) - Math.abs(F.load[0][a]); });
     var t0 = top[0], t1 = top[1];
     capEl.innerHTML = !cen
-      ? "<strong>Not centred:</strong> PCA measures every participant from 0, so PC1 points from 0 to the average participant (the ring), mostly along " + SAY[t0] + " and " + SAY[t1] +
+      ? "<strong>Not centered:</strong> PCA measures every participant from 0, so PC1 points from 0 to the average participant (the ring), mostly along " + SAY[t0] + " and " + SAY[t1] +
         (scaled ? ", whose means are the furthest from 0: " + fmt(S.mu[t0]/S.sg[t0], 1) + " and " + fmt(S.mu[t1]/S.sg[t1], 1) + " SDs."
                 : ", the columns with the biggest means (" + fmt(S.mu[t0], 0) + " and " + fmt(S.mu[t1], 0) + ").") +
         " PCA reports that PC1 keeps " + c7pPct(F.ss) + ", but that counts the means too. Of the variance, it keeps " + c7pPct(F.pve[0]) +
@@ -2645,7 +2632,7 @@ var C7P_IP0 = (function(){
     for (j=0;j<P;j++) mxL = Math.max(mxL, Math.hypot(F.load[0][j], F.load[1][j]));
     var k = 0.85*Math.max(hx, hy)/mxL;
     p.sync();
-    /* centred, the cloud sits around 0; not centred, the box takes in both
+    /* centered, the cloud sits around 0; not centered, the box takes in both
        the origin and the cloud, far from it */
     if (cen) c7pSquare(p, 0, 0, 1.05*hx, 1.05*hy);
     else c7pSquare(p, (x0 + x1)/2, (y0 + y1)/2, 0.54*(x1 - x0), 0.54*(y1 - y0));
@@ -2663,7 +2650,7 @@ var C7P_IP0 = (function(){
     p.seg(0, p.o.yd[0], 0, p.o.yd[1], {color: col("--c-axis"), w:1});
     if (L.on("pts")){
       p.dots(F.score, {r:3.2, color: alpha(col("--c-data"), .5)});
-      /* not centred, the average participant is far from 0: ring it */
+      /* not centered, the average participant is far from 0: ring it */
       if (!cen){
         var MX = p.x(F.mid[0]), MY = p.y(F.mid[1]);
         ctx.save(); ctx.beginPath(); ctx.arc(MX, MY, 9, 0, 6.2832);
