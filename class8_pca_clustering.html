@@ -1181,15 +1181,34 @@ section.tabpanel{padding:2.6rem 0 0}
     <span class="frac"><span><span class="m">b</span> &minus; <span class="m">a</span></span><span>max(<span class="m">a</span>, <span class="m">b</span>)</span></span>
   </div>
 
+  <div class="panel">
+    <div class="panel-bar">
+      <div class="t" data-ed="part10/06-silhouette.html:4">The silhouette of one point</div>
+      <div class="hint" data-ed="part10/06-silhouette.html:5">click a point</div>
+    </div>
+    <div class="panel-body panel-split">
+      <div>
+        <canvas id="cvSp" class="cv" height="280" style="cursor:pointer"></canvas>
+        <div id="spLegend"></div>
+        <p class="notecap" id="spCap"></p>
+      </div>
+      <div class="ctl">
+        <div class="stats" id="spStats"></div>
+        <p class="notecap" data-ed="part10/06-silhouette.html:6">Fifteen made-up points in three clusters, marked by color and shape. The ringed point is the one we compute the silhouette for: click any other point to switch.
+          <br>The solid lines join it to the other points of its own cluster, and <span class="m">a</span> is their average length. The dashed lines join it to the points of the nearest other cluster, and <span class="m">b</span> is their average length.</p>
+      </div>
+    </div>
+  </div>
+
   <div class="prose">
-    <p data-ed="part10/06-silhouette.html:4">Silhouette is close to 1 for a point deep inside its cluster, it is near 0 for one on the border between two clusters, and negative for one that is closer to another cluster than to its own.
+    <p data-ed="part10/06-silhouette.html:7">Silhouette is close to 1 for a point deep inside its cluster, it is near 0 for one on the border between two clusters, and negative for one that is closer to another cluster than to its own.
       <br>The mean over all the sample points rates the whole clustering (<em>silhouette_score</em> in scikit-learn), and we choose the <span class="m">k</span> where it is highest.</p>
   </div>
 
   <div class="panel">
     <div class="panel-bar">
-      <div class="t" data-ed="part10/06-silhouette.html:5">Choosing <span class="m">k</span></div>
-      <div class="hint" data-ed="part10/06-silhouette.html:6">slide <span class="m">k</span></div>
+      <div class="t" data-ed="part10/06-silhouette.html:8">Choosing <span class="m">k</span></div>
+      <div class="hint" data-ed="part10/06-silhouette.html:9">slide <span class="m">k</span></div>
     </div>
     <div class="panel-body panel-split">
       <div>
@@ -1205,22 +1224,22 @@ section.tabpanel{padding:2.6rem 0 0}
           <input type="range" id="kkK" min="1" max="8" value="1" step="1">
         </div>
         <div class="stats" id="kkStats"></div>
-        <p class="notecap" data-ed="part10/06-silhouette.html:7">Left: the 150 samples of the K-means tab, split by K-means into <span class="m">k</span> clusters (the best of 10 random starts). The numbered discs are the centroids, and the lines the borders between the clusters: each sample belongs to its closest centroid.
+        <p class="notecap" data-ed="part10/06-silhouette.html:10">Left: the 150 samples of the K-means tab, split by K-means into <span class="m">k</span> clusters (the best of 10 random starts). The numbered discs are the centroids, and the lines the borders between the clusters: each sample belongs to its closest centroid.
           <br>Right: the mean silhouette for every <span class="m">k</span>.</p>
       </div>
     </div>
   </div>
 
   <div class="prose">
-    <p data-ed="part10/06-silhouette.html:8">With two clusters, the two bottom groups share one, and the mean silhouette is 0.643.
+    <p data-ed="part10/06-silhouette.html:11">With two clusters, the two bottom groups share one, and the mean silhouette is 0.643.
       <br>With three, one cluster per group, it is highest: 0.734.
       <br>With four, the bottom-left group is split in two. Its samples along the new border are about as close to the other half as to their own, so their silhouettes are low, and the mean falls to 0.598.</p>
-    <p data-ed="part10/06-silhouette.html:9">The silhouette is not a proof for good clustering. It just helps us to judge how much the clusters are real, because K-means always returns <span class="m">k</span> clusters whatever the data is.</p>
+    <p data-ed="part10/06-silhouette.html:12">The silhouette is not a proof for good clustering. It just helps us to judge how much the clusters are real, because K-means always returns <span class="m">k</span> clusters whatever the data is.</p>
   </div>
 
   <div class="key">
-    <div class="lbl" data-ed="part10/06-silhouette.html:10">Key idea</div>
-    <p data-ed="part10/06-silhouette.html:11">Within-cluster variation always falls as <span class="m">k</span> grows, so it cannot choose <span class="m">k</span>. The silhouette compares each sample's average distance to its own cluster with its average distance to the nearest other cluster. Its mean over the samples peaks at a good <span class="m">k</span>.</p>
+    <div class="lbl" data-ed="part10/06-silhouette.html:13">Key idea</div>
+    <p data-ed="part10/06-silhouette.html:14">Within-cluster variation always falls as <span class="m">k</span> grows, so it cannot choose <span class="m">k</span>. The silhouette compares each sample's average distance to its own cluster with its average distance to the nearest other cluster. Its mean over the samples peaks at a good <span class="m">k</span>.</p>
   </div>
 </section>
 
@@ -3602,10 +3621,11 @@ var C8_PTS = (function(){
 
 
 /* ============================================================
-   08 — the silhouette: K-means at every k from 1 to 8 (the best of 10
-   random starts), the borders between its clusters, and its mean
-   silhouette. No colors here: clusters are told apart by the borders and
-   the numbered centroids, so any k reads the same. (Back from the
+   08 — the silhouette: one point's a and b, then K-means at every k from
+   1 to 8 (the best of 10 random starts), the borders between its clusters,
+   and its mean silhouette. No colors in that second panel: clusters are
+   told apart by the borders and the numbered centroids, so any k reads the
+   same. (Back from the
    clustering metrics tab dropped on 2026-12-06, without its W elbow.)
    ============================================================ */
 /* the mean silhouette of a clustering into k clusters. A point alone in its
@@ -3650,6 +3670,100 @@ function c8Clip(m, d, A){
   }
   return lo < hi ? [lo, hi] : null;
 }
+/* first, the silhouette of one point: fifteen made-up points in three
+   clusters (each point is closest to its own cluster's centroid). The
+   chosen point gets solid lines to the rest of its cluster, whose average
+   length is a, and dashed ones to the nearest other cluster, whose average
+   is b. A click picks another point. The default point, in the middle
+   cluster, has a = 1.59 and b = 4.62 (cluster 3, against 5.21 to cluster 1),
+   so 0.66; the one at (4.5, 3.2) sits on the border, at 0.12. */
+(function(){
+  var p = mkPlot("cvSp", {xd:[0, 13], yd:[0, 6], padL:44, padR:16, padB:40, padT:12});
+  if (!p) return;
+  var P = [[1.0, 2.4], [1.8, 1.5], [2.2, 3.1], [2.8, 2.1], [1.4, 3.5],
+           [6.0, 4.2], [6.9, 3.5], [6.4, 5.0], [7.4, 4.6], [4.5, 3.2],
+           [10.8, 2.0], [11.6, 2.8], [11.2, 1.2], [12.2, 1.9], [10.6, 3.0]];
+  var G = [0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 2, 2, 2, 2, 2], sel = 6;
+  var capEl = document.getElementById("spCap"), statsEl = document.getElementById("spStats");
+  var lg = document.getElementById("spLegend");
+  if (lg) lg.innerHTML = '<div class="legend" style="margin-top:.7rem">' +
+    '<span><i class="ln" style="border-top-color:var(--ink-soft)"></i>distances to its own cluster, averaged into <span class="m">a</span></span>' +
+    '<span><i class="dash" style="border-top-color:var(--ink-soft)"></i>distances to the nearest other cluster, averaged into <span class="m">b</span></span></div>';
+  function d(i, j){ return Math.hypot(P[i][0] - P[j][0], P[i][1] - P[j][1]); }
+  /* the average distance from point i to the points of cluster c, without i */
+  function avg(i, c){
+    var s = 0, m = 0;
+    for (var j=0;j<P.length;j++) if (j !== i && G[j] === c){ s += d(i, j); m++; }
+    return s/m;
+  }
+
+  function draw(){
+    var own = G[sel], av = [avg(sel, 0), avg(sel, 1), avg(sel, 2)];
+    var oth = [0, 1, 2].filter(function(c){ return c !== own; });
+    var nb = av[oth[0]] <= av[oth[1]] ? oth[0] : oth[1], far = nb === oth[0] ? oth[1] : oth[0];
+    var a = av[own], b = av[nb], s = (b - a)/Math.max(a, b);
+    var A = fmt(a, 2), B = fmt(b, 2), S = c7pNum(s, 2), nOwn = G.filter(function(g){ return g === own; }).length - 1;
+    statsEl.innerHTML =
+      c7pRow("plain", "<span class=\"m\">a</span>: average distance to its own cluster", A) +
+      c7pRow("plain", "<span class=\"m\">b</span>: average distance to the nearest other cluster", B) +
+      c7pRow("plain", "silhouette", S);
+    var cap = "<strong>A point of cluster " + (own + 1) + ".</strong> Its average distance to the other " + nOwn +
+      " points of its cluster is <span class=\"m\">a</span> = " + A + ". Its average distance is " + B + " to cluster " + (nb + 1) +
+      " and " + fmt(av[far], 2) + " to cluster " + (far + 1) + ", so cluster " + (nb + 1) +
+      " is the nearest other cluster, and <span class=\"m\">b</span> = " + B + ".<br>Silhouette = (" + B + " &minus; " + A + ") / " +
+      (a > b ? A : B) + " = " + S + ".";
+    if (s >= 0.6) cap += " Close to 1: the point is much closer to its own cluster than to any other.";
+    else if (s >= 0 && s < 0.25) cap += " Near 0: the point is almost as close to cluster " + (nb + 1) + " as to its own.";
+    else if (s < 0) cap += " Negative: the point is closer to cluster " + (nb + 1) + " than to its own.";
+    capEl.innerHTML = cap;
+    if (!c7pShown(p)) return;
+
+    var ctx = p.ctx, j, c;
+    p.sync();
+    c7pSquare(p, 6.6, 3.2, 6.2, 2.6);
+    p.frame();
+    var xt = ticks(p.o.xd[0], p.o.xd[1], 8), yt = ticks(p.o.yd[0], p.o.yd[1], 4);
+    p.grid(xt, yt);
+    ctx.save(); p.clip();
+    /* the distances that make a (solid) and b (dashed) */
+    ctx.lineWidth = 1.8; ctx.lineCap = "round";
+    for (j=0;j<P.length;j++){
+      if (j === sel || (G[j] !== own && G[j] !== nb)) continue;
+      ctx.setLineDash(G[j] === own ? [] : [6, 4]);
+      ctx.strokeStyle = alpha(col(C8_COLS[G[j]]), .85);
+      ctx.beginPath(); ctx.moveTo(p.x(P[sel][0]), p.y(P[sel][1])); ctx.lineTo(p.x(P[j][0]), p.y(P[j][1])); ctx.stroke();
+    }
+    ctx.setLineDash([]);
+    /* the points; the cluster that counts for neither a nor b is faded */
+    var halo = col("--surface");
+    for (j=0;j<P.length;j++){
+      c8Mark(ctx, p.x(P[j][0]), p.y(P[j][1]), j === sel ? 7 : 5.5, C8_SHAPES[G[j]]);
+      ctx.fillStyle = alpha(col(C8_COLS[G[j]]), G[j] === far ? .4 : .9); ctx.fill();
+      ctx.strokeStyle = halo; ctx.lineWidth = 1.2; ctx.stroke();
+    }
+    ctx.beginPath(); ctx.arc(p.x(P[sel][0]), p.y(P[sel][1]), 12, 0, 6.2832);
+    ctx.strokeStyle = col("--ink"); ctx.lineWidth = 2; ctx.stroke();
+    p.unclip(); ctx.restore();
+    /* each cluster's name above it, with a or b where they belong */
+    for (c=0;c<3;c++){
+      var xs = 0, top = -Infinity, m = 0;
+      for (j=0;j<P.length;j++) if (G[j] === c){ xs += P[j][0]; top = Math.max(top, P[j][1]); m++; }
+      var t = "cluster " + (c + 1) + (c === own ? ":  a = " + A : c === nb ? ":  b = " + B : "");
+      /* kept inside the plot on narrow screens */
+      ctx.save(); ctx.font = '600 12px "IBM Plex Mono", monospace'; var tw = ctx.measureText(t).width/2 + 3; ctx.restore();
+      var tx = Math.max(p.L + tw, Math.min(p.R - tw, p.x(xs/m)));
+      c7pTag(ctx, t, tx, p.y(top) - 18, {color: col(c === far ? "--ink-soft" : "--ink")});
+    }
+    p.axes({xt: xt, yt: yt, xlabel: "feature 1", ylabel: "feature 2", fmt: function(v){ return String(v); }});
+  }
+
+  p.el.addEventListener("pointerdown", function(e){
+    var r = p.el.getBoundingClientRect(), x = e.clientX - r.left, y = e.clientY - r.top, best = -1, bd = 24*24;
+    P.forEach(function(q, j){ var dx = p.x(q[0]) - x, dy = p.y(q[1]) - y, dd = dx*dx + dy*dy; if (dd < bd){ bd = dd; best = j; } });
+    if (best >= 0 && best !== sel){ sel = best; draw(); }
+  });
+  reg(draw);
+})();
 (function(){
   var KMAX = 8;
   var p = mkPlot("cvKk",  {xd:[-1, 1], yd:[-1, 1], padL:52, padR:16, padB:40, padT:14});
