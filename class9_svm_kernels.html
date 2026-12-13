@@ -996,7 +996,7 @@ section.tabpanel{padding:2.6rem 0 0}
     <p data-ed="part11/02-support-vector-classifier.html:13">The smallest budget these samples allow is 4.9. With a budget of 5, the margin is narrow (<span class="m">M</span> = 0.52), and 6 samples are support vectors. With a budget of 25, the margin spans almost everything, and 58 of the 60 samples are support vectors.<br>As there is no linear hyperplane that separates these classes, at least two samples stay on the wrong side of the hyperplane at every budget.</p>
   </div>
 
-  <div class="warn" data-ed="part11/02-support-vector-classifier.html:14"><b>In scikit-learn the parameter is the cost&nbsp;<em>C </em>instead of the budget <em>B.</em></b>&nbsp;The <em>C</em> of sklearn's&nbsp;<em>SVC</em> is not a budget but the cost of each violation of the margin. A large <em>C</em> makes violations expensive: a narrow margin and few support vectors, like a small budget <span class="m">B</span> here. The budgets of 5 to 25 in the panel are sklearn's&nbsp;<em>C</em> from 4.3 down to 0.003.</div>
+  <div class="warn" data-ed="part11/02-support-vector-classifier.html:14"><b>In scikit-learn, the parameter is the cost <em>C</em> instead of the budget <span class="m">B</span>.</b> The <em>C</em> of sklearn's <em>SVC</em> is not a budget but the cost of each violation of the margin. A large <em>C</em> makes violations expensive: a narrow margin and few support vectors, like a small budget <span class="m">B</span> here. The budgets of 5 to 25 in the panel are sklearn's <em>C</em> from 4.3 down to 0.003.</div>
 
   <div class="key">
     <div class="lbl" data-ed="part11/02-support-vector-classifier.html:15">Key idea</div>
