@@ -2030,7 +2030,11 @@ var OASISC = {
 })();
 
 /* ============================================================
-   CLASS 7, PART 2 — principal component analysis
+   PCA's engine, and the small helpers of class 7's plots: the stat rows,
+   labels with a halo, the yes/no switches, plots with one unit as long
+   across as up, standardizing, and PCA itself (c7pEig, c7pPcaRows).
+   Shared by class 7 part 2 (widgets-part9.js), class 8 (widgets-part10.js
+   and widgets-pcr.js) and class 9 (widgets-part11.js), which load it first.
    ============================================================ */
 
 /* ---------- shared ---------- */
@@ -2201,6 +2205,13 @@ function c7pPcaRows(Z, kmax){
   }
   return {ev: E.d, tot: tot, load: load, score: score};
 }
+
+/* ============================================================
+   CLASS 7, PART 2 — principal component analysis
+   ============================================================ */
+
+/* The shared helpers, c7pRow to c7pPcaRows, are in pca.js, which loads
+   before this file: classes 8 and 9 use them too. */
 
 
 /* ============================================================

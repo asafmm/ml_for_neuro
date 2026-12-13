@@ -992,8 +992,8 @@ section.tabpanel{padding:2.6rem 0 0}
 <section id="s91">
   <div class="shead"><div class="num">05</div><h2 data-ed="part10/04-principal-component-regression.html:0">Principal component regression</h2></div>
   <div class="prose">
-    <p data-ed="part10/04-principal-component-regression.html:1">One popular implementation of PCA is to use it as a dimensionality reduction step before regression (or classification).&nbsp;<br>Briefly, we fit PCA, extract <span class="m">M</span> PCs, and train a regression on those <span class="m">M</span> PCs instead of the entire feature set. This helps to prevent overfitting and multi-collinearity.&nbsp;<br><br>For example, let's take 60 ABIDE participants to train on, 360 regions, with the goal of predicting age. With more features than subjects, least squares can not even be fitted, and ridge and the lasso solved it by shrinking the coefficients.</p>
-    <p data-ed="part10/04-principal-component-regression.html:2">PCA gives another way out: replace the 360 regions with their first <span class="m">M</span> principal components, and fit a linear regression on those.
+    <p data-ed="part10/04-principal-component-regression.html:1">One popular implementation of PCA is to use it as a dimensionality reduction step before regression (or classification).<br>Briefly, we fit PCA, extract <span class="m">M</span> PCs, and train a regression on those <span class="m">M</span> PCs instead of the original feature set. This helps to prevent overfitting and multicollinearity.<br><br>For example, let's take 60 ABIDE participants to train on, 360 regions, with the target of predicting age. With more features than subjects, OLS no longer has a single answer, and we used ridge and the lasso to shrink coefficients.</p>
+    <p data-ed="part10/04-principal-component-regression.html:2">PCA is another way to deal with too many features. We can replace the 360 regions with their first <span class="m">M</span> principal components, and fit a linear regression on the PCs.
       <br>This is <strong>principal component regression</strong> (PCR):</p>
   </div>
 
@@ -1002,7 +1002,7 @@ section.tabpanel{padding:2.6rem 0 0}
   </div>
 
   <div class="prose">
-    <p data-ed="part10/04-principal-component-regression.html:3">Here <span class="m">s<sub>1</sub></span> is a participant's score on PC1, <span class="m">s<sub>2</sub></span> on PC2, and so on. PCA is part of the model, so it is fit on the training set only: the means, SDs and loadings all come from the 60 training participants. The test participants are then standardized and projected with those same numbers:</p>
+    <p data-ed="part10/04-principal-component-regression.html:3">Here <span class="m">s<sub>1</sub></span> is a participant's score on PC1, <span class="m">s<sub>2</sub></span> on PC2, and so on.<br>PCA is part of the model, so it is <b>fit on the training set only.</b> The means, SDs and loadings all come from the 60 training participants. The test participants are then standardized and projected with the training data's numbers:</p>
   </div>
 
   <div class="eq">
@@ -1013,7 +1013,7 @@ section.tabpanel{padding:2.6rem 0 0}
   </div>
 
   <div class="prose">
-    <p data-ed="part10/04-principal-component-regression.html:4">Fitting PCA on all 260 participants would leak the test set into the model.&nbsp;</p>
+    <p data-ed="part10/04-principal-component-regression.html:4">If we were to fit the PCA on all 260 participants, it would leak the test set into the model!</p>
   </div>
 
   <div class="panel">
@@ -1036,21 +1036,70 @@ section.tabpanel{padding:2.6rem 0 0}
           <input type="range" id="pcM" min="0" max="59" value="3" step="1">
         </div>
         <div class="stats" id="pcStats"></div>
-        <p class="notecap" data-ed="part10/04-principal-component-regression.html:7">Left: every participant's predicted age against their true age. A prediction beyond the frame is drawn on its edge.
-          <br>Right: the train and test MSE for every <span class="m">M</span>. The dashed levels are the test MSE of predicting the mean age, and of ridge in class 5 (34.2), on the same split.</p>
+        <p class="notecap" data-ed="part10/04-principal-component-regression.html:7">Left: every participant's predicted age against their true age.<br>Right: the train and test MSE for every <span class="m">M</span>. The dashed levels are the test MSE of predicting the mean age, and of ridge, as in class 5 (34.2), on the same split.</p>
       </div>
     </div>
   </div>
 
   <div class="prose">
-    <p data-ed="part10/04-principal-component-regression.html:8">With <span class="m">M</span> = 0, the model predicts the mean age for everyone: test MSE 78.6. PC1 alone, the overall thickness of the cortex, brings it down to 47.1. Three components reach 36.0: close to ridge in class 5 (34.2), with 3 numbers per participant instead of 360.&nbsp;<br>More components keep lowering the training error, but barely move the test error. With all 59, the training fit is perfect, and the test MSE is 37.9. Of course, we can choose <span class="m">M</span> by cross-validation.</p>
-    <p data-ed="part10/04-principal-component-regression.html:9">The model on the scores does not have to be least squares: it can be ridge, lasso or elastic net. You can also train any other, non-linear model, after performing PCA, but PCR usually refers to a linear regression.<br><br>We do lose some interpretability in this process. The coefficients do not refer to the features anymore, but to components. To see what a component stands for, we need to look at its loadings.</p>
-    <p data-ed="part10/04-principal-component-regression.html:10">Finally, note that PCA does not use <span class="m">y</span>.&nbsp;<br>It keeps the directions in which the regions vary most, which are not necessarily the ones that predict age best.&nbsp;</p>
+    <p data-ed="part10/04-principal-component-regression.html:8">With <span class="m">M</span> = 0, the model predicts the mean age for everyone: test MSE 78.6.<br>PC1 alone, which largely represents the overall thickness of the cortex, brings the MSE down to 47.1.<br>Three PCs reach 36.0, close to the ridge results from class 5 (34.2), with 3 numbers per participant instead of 360.<br>More components keep lowering the training error, but barely move the test error. With all 59, the training fit is perfect, and the test MSE is 37.9.<br>Of course, we should choose <span class="m">M</span> by cross-validation.</p>
+    <p data-ed="part10/04-principal-component-regression.html:9">Note that the final model does not have to be least squares: it can be ridge, lasso or elastic net. You can also train any other, non-linear model, after performing PCA, but PCR usually refers to a linear regression.</p>
+    <p data-ed="part10/04-principal-component-regression.html:10">Note that PCA does not use <span class="m">y</span>.<br>It keeps the directions in which the features vary most, which are not necessarily the ones that predict age best!</p>
+    <h3 data-ed="part10/04-principal-component-regression.html:11">Interpreting the coefficients</h3>
+    <p data-ed="part10/04-principal-component-regression.html:12">We do lose some interpretability in this process. The coefficients do not refer to the features anymore, but to components. To see what a component stands for, we need to look at its loadings.</p>
+    <p data-ed="part10/04-principal-component-regression.html:13">The loadings also lead back to the regions. Each score is a sum of the participant's standardized regions, with the loadings as weights:</p>
+  </div>
+
+  <div class="eq">
+    <span class="m">s<sub>m</sub></span> = <span class="m">l<sub>1m</sub></span><span class="m">x<sub>1</sub></span> + <span class="m">l<sub>2m</sub></span><span class="m">x<sub>2</sub></span> + &hellip; + <span class="m">l<sub>pm</sub></span><span class="m">x<sub>p</sub></span>
+  </div>
+
+  <div class="prose">
+    <p data-ed="part10/04-principal-component-regression.html:14">Putting the scores into the model, and gathering the terms of each region:</p>
+  </div>
+
+  <div class="eq">
+    <div class="algo">
+      <div><span class="hat">y</span> = <span class="m">&beta;<sub>0</sub></span> + <span class="m">&beta;<sub>1</sub></span><span class="m">s<sub>1</sub></span> + &hellip; + <span class="m">&beta;<sub>M</sub></span><span class="m">s<sub>M</sub></span></div>
+      <div class="in">= <span class="m">&beta;<sub>0</sub></span> + (<span class="m">&beta;<sub>1</sub></span><span class="m">l<sub>11</sub></span> + &hellip; + <span class="m">&beta;<sub>M</sub></span><span class="m">l<sub>1M</sub></span>) <span class="m">x<sub>1</sub></span> + &hellip; + (<span class="m">&beta;<sub>1</sub></span><span class="m">l<sub>p1</sub></span> + &hellip; + <span class="m">&beta;<sub>M</sub></span><span class="m">l<sub>pM</sub></span>) <span class="m">x<sub>p</sub></span></div>
+    </div>
+  </div>
+
+  <div class="prose">
+    <p data-ed="part10/04-principal-component-regression.html:15">So PCR is still a linear model of the 360 regions.<br>The coefficient of region <span class="m">j</span> is <span class="m">β<sub>1</sub></span><span class="m">l<sub>j1</sub></span> + … + <span class="m">β<sub>M</sub></span><span class="m">l<sub>jM</sub></span>: the sum of its loadings on each component, times that component's coefficient.</p>
+  </div>
+
+  <div class="panel">
+    <div class="panel-bar">
+      <div class="t" data-ed="part10/04-principal-component-regression.html:16">From components back to regions</div>
+      <div class="hint" data-ed="part10/04-principal-component-regression.html:17">slide <span class="m">M</span>, click a region</div>
+    </div>
+    <div class="panel-body panel-split wide-ctl">
+      <div>
+        <canvas id="cvPcrB" class="cv" height="300" style="cursor:pointer"></canvas>
+        <p class="notecap" id="pbCap"></p>
+      </div>
+      <div class="ctl">
+        <div class="ctl-row">
+          <label><span>components in the model, <span class="m">M</span></span> <span class="v" id="pbMv">3</span></label>
+          <input type="range" id="pbM" min="1" max="59" value="3" step="1">
+        </div>
+        <div class="stats" id="pbStats"></div>
+        <div class="tblwrap"><table class="tbl" id="pbTbl"></table></div>
+        <p class="notecap" data-ed="part10/04-principal-component-regression.html:18">Each bar is the coefficient of one region: the change in predicted age, in years, for a region 1 SD thicker, with the other regions unchanged.<br>The left hemisphere comes first, then the right, in the same order.
+          <br>The table adds up the picked region's coefficient: each component's coefficient times the region's loading on it.
+          <br>The names are the regions of the Glasser atlas: V1 is the primary visual cortex.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="prose">
+    <p data-ed="part10/04-principal-component-regression.html:19">With one component, every region's coefficient is its PC1 loading times PC1's coefficient, −0.48.<br>PC1 is the overall thickness of the cortex: its loadings are positive for all but one region, mostly between 0.02 and 0.07. Multiplied by −0.48, a thicker cortex in nearly every region lowers the predicted age.<br><br>With three components, different regions show different patterns.<br>The left primary visual cortex, L_V1, gets the most negative coefficient, −0.18, almost all of it through PC3, whose largest loading is on L_V1.<br>The two hemispheres get similar coefficients (their correlation is 0.78), since matching regions of the two hemispheres have similar loadings on every component.<br><br>With all 59 components, the coefficients grow large and noisy, as with least squares on more features than subjects in class 5.</p>
   </div>
 
   <div class="key">
-    <div class="lbl" data-ed="part10/04-principal-component-regression.html:11">Key idea</div>
-    <p data-ed="part10/04-principal-component-regression.html:12">PCR compresses hundreds of features into a few components, and fits a model on their scores. PCA is part of the model: fit it on the training set only, and choose <span class="m">M</span> by cross-validation. The components are chosen without looking at <span class="m">y</span>.</p>
+    <div class="lbl" data-ed="part10/04-principal-component-regression.html:20">Key idea</div>
+    <p data-ed="part10/04-principal-component-regression.html:21">PCR compresses hundreds of features into a few components, and fits a model on their scores. PCA is part of the model: fit it on the training set only, and choose <span class="m">M</span> by cross-validation. The components are chosen without looking at <span class="m">y</span>. The coefficients of the components, times the loadings, give back one coefficient per feature.</p>
   </div>
 </section>
 
@@ -1367,8 +1416,16 @@ section.tabpanel{padding:2.6rem 0 0}
 
   <div class="crosslink">
     <div>
-      <div class="cl-t" data-ed="part10/08-glossary.html:24">Class 7: PCA</div>
-      <p class="cl-d" data-ed="part10/08-glossary.html:25">Unsupervised learning: the directions in which subjects differ most, loadings and scaling, how many components to keep, and the PCA glossary.</p>
+      <div class="cl-t" data-ed="part10/08-glossary.html:24">Class 9: SVM and kernels</div>
+      <p class="cl-d" data-ed="part10/08-glossary.html:25">Principal component regression, then hyperplanes, the maximal margin classifier, the support vector classifier, kernels and the support vector machine.</p>
+    </div>
+    <a href="class9_svm_kernels.html" data-local="class9_svm_kernels.html">On to class 9 &rarr;</a>
+  </div>
+
+  <div class="crosslink">
+    <div>
+      <div class="cl-t" data-ed="part10/08-glossary.html:26">Class 7: PCA</div>
+      <p class="cl-d" data-ed="part10/08-glossary.html:27">Unsupervised learning: the directions in which subjects differ most, loadings and scaling, how many components to keep, and the PCA glossary.</p>
     </div>
     <a href="class7_part2_pca.html" data-local="class7_part2_pca.html">Back to class 7 &rarr;</a>
   </div>
@@ -2416,7 +2473,11 @@ var ALLEN = {
 })();
 
 /* ============================================================
-   CLASS 7, PART 2 — principal component analysis
+   PCA's engine, and the small helpers of class 7's plots: the stat rows,
+   labels with a halo, the yes/no switches, plots with one unit as long
+   across as up, standardizing, and PCA itself (c7pEig, c7pPcaRows).
+   Shared by class 7 part 2 (widgets-part9.js), class 8 (widgets-part10.js
+   and widgets-pcr.js) and class 9 (widgets-part11.js), which load it first.
    ============================================================ */
 
 /* ---------- shared ---------- */
@@ -2587,6 +2648,13 @@ function c7pPcaRows(Z, kmax){
   }
   return {ev: E.d, tot: tot, load: load, score: score};
 }
+
+/* ============================================================
+   CLASS 7, PART 2 — principal component analysis
+   ============================================================ */
+
+/* The shared helpers, c7pRow to c7pPcaRows, are in pca.js, which loads
+   before this file: classes 8 and 9 use them too. */
 
 
 /* ============================================================
@@ -3165,10 +3233,230 @@ function c7pAll(){
 })();
 
 /* ============================================================
+   PRINCIPAL COMPONENT REGRESSION — the tab class 8 and class 9 share
+   (part10/04-principal-component-regression.html). It uses the helpers
+   and the PCA of pca.js, and the ABIDE data, which both pages load first.
+   ============================================================ */
+
+/* ============================================================
+   05 — principal component regression on the 360 regions, with class 5's
+   split (the first 60 participants train, the other 200 test). PCA is fit
+   on the 60 alone: their means, SDs and loadings. The test participants are
+   standardized and projected with those same numbers, then least squares
+   is fit on the first M scores. (Class 7's tab "PCA before a model", back.)
+   ============================================================ */
+(function(){
+  var MMAX = 59, AMAX = 65, RIDGE = 34.2;
+  var p = mkPlot("cvPcrFit", {xd:[0, AMAX], yd:[0, AMAX], padL:46, padB:36, padT:12});
+  var q = mkPlot("cvPcrMse", {xd:[0, MMAX + 1], yd:[0, 1], padL:46, padB:36, padT:12});
+  if (!p || !q || typeof ABIDE === "undefined") return;
+  var el = document.getElementById("pcM"), lb = document.getElementById("pcMv");
+  var statsEl = document.getElementById("pcStats"), capEl = document.getElementById("pcCap");
+  var L = layerToggles("pcLayers", [
+    {k:"train",  label:"training subjects (60)", kind:"dot",  col:"--c-alt"},
+    {k:"test",   label:"test subjects (200)",    kind:"ring", col:"--c-error"},
+    {k:"trmse",  label:"train MSE",              kind:"ln",   col:"--c-alt"},
+    {k:"temse",  label:"test MSE",               kind:"ln",   col:"--c-error"}
+  ], function(){ draw(); });
+  var R = null;
+  function prep(){
+    if (R) return;
+    var NT = ABIDE.ntrain, trR = ABIDE_TH.slice(0, NT), teR = ABIDE_TH.slice(NT);
+    var ytr = ABIDE.age.slice(0, NT), yte = ABIDE.age.slice(NT), y0 = mean(ytr);
+    var S = c7pStats(trR), Z = c7pPrep(trR, S, true), Zt = c7pPrep(teR, S, true);
+    var F = c7pPcaRows(Z, MMAX), k, i, t;
+    /* test scores: each test row projected on the training loadings */
+    var St = F.load.map(function(v){ return Zt.map(function(z){ var s = 0; for (t=0;t<z.length;t++) s += z[t]*v[t]; return s; }); });
+    /* the training scores are uncorrelated, so each slope is its own fit */
+    var beta = F.score.map(function(sc, kk){ var a = 0; for (i=0;i<NT;i++) a += sc[i]*(ytr[i] - y0); return F.ev[kk] > 1e-9 ? a/F.ev[kk] : 0; });
+    var ptr = ytr.map(function(){ return y0; }), pte = yte.map(function(){ return y0; });
+    var out = {tr: [], te: [], ptr: [], pte: [], cum: [], y0: y0, ytr: ytr, yte: yte};
+    function mse(y, f){ var s = 0; for (var u=0;u<y.length;u++){ var e = y[u] - f[u]; s += e*e; } return s/y.length; }
+    var c = 0;
+    for (k=0;k<=MMAX;k++){
+      if (k > 0){
+        for (i=0;i<NT;i++) ptr[i] += beta[k-1]*F.score[k-1][i];
+        for (i=0;i<yte.length;i++) pte[i] += beta[k-1]*St[k-1][i];
+        c += F.ev[k-1]/F.tot;
+      }
+      out.tr.push(mse(ytr, ptr)); out.te.push(mse(yte, pte));
+      out.ptr.push(ptr.slice()); out.pte.push(pte.slice()); out.cum.push(c);
+    }
+    R = out;
+  }
+
+  function draw(){
+    var M = +el.value;
+    lb.textContent = M;
+    if (!c7pShown(p)) return;
+    prep();
+    /* ---- predicted against true age ---- */
+    p.sync(); p.frame();
+    var at = ticks(0, AMAX, 6);
+    p.grid(at, at);
+    p.seg(0, 0, AMAX, AMAX, {color: col("--ink-faint"), w:1.9, dash:[8, 6]});
+    function pts(y, f){ return y.map(function(v, i){ return [v, Math.max(0, Math.min(AMAX, f[i]))]; }); }
+    if (L.on("test"))  p.dots(pts(R.yte, R.pte[M]), {r:4.2, hollow:true, color: alpha(col("--c-error"), .65), lw:1.8});
+    if (L.on("train")) p.dots(pts(R.ytr, R.ptr[M]), {r:5.4, color: alpha(col("--c-alt"), .85)});
+    p.axes({xt: at, yt: at, xlabel: "true age (years)", ylabel: "predicted age (years)", fmt: function(v){ return String(v); }});
+
+    /* ---- both errors against M ---- */
+    var top = Math.ceil(1.15*R.te[0]/20)*20, ctx = q.ctx, k;
+    q.dom(null, [0, top]);
+    q.sync(); q.frame();
+    var xt = [0, 10, 20, 30, 40, 50, MMAX], yt = ticks(0, top, 4);
+    q.grid(xt, yt);
+    /* the two reference levels, labeled at the right end: the mean above
+       its line, ridge below its own, where the test curve does not run */
+    function lvl(v, lab, dy){
+      q.seg(0, v, MMAX + 1, v, {color: col("--ink-soft"), w:1.7, dash:[7, 5]});
+      c7pTag(ctx, lab, q.R - 6, q.y(v) + dy, {align: "right", font: '11px "IBM Plex Mono", monospace',
+             color: col("--ink-soft"), halo: alpha(col("--surface-2"), .95)});
+    }
+    lvl(R.te[0], "predicting the mean age", -9);
+    lvl(RIDGE, "ridge, class 5", 11);
+    q.seg(M, 0, M, top, {color: col("--ink-soft"), w:1.8, dash:[7, 5]});
+    function curve(a, color){
+      ctx.save(); q.clip(); ctx.beginPath();
+      for (k=0;k<=MMAX;k++){ var X = q.x(k), Y = q.y(Math.min(a[k], top*3)); if (k) ctx.lineTo(X, Y); else ctx.moveTo(X, Y); }
+      ctx.strokeStyle = color; ctx.lineWidth = 3.2; ctx.lineJoin = "round"; ctx.stroke();
+      q.unclip(); ctx.restore();
+    }
+    if (L.on("trmse")){ curve(R.tr, col("--c-alt")); q.dots([[M, R.tr[M]]], {r:6, color: col("--c-alt")}); }
+    if (L.on("temse")){ curve(R.te, col("--c-error")); q.dots([[M, R.te[M]]], {r:6, color: col("--c-error")}); }
+    q.axes({xt: xt, yt: yt, xlabel: "M: components in the model", ylabel: "MSE (years²)", fmt: function(v){ return String(v); }});
+
+    statsEl.innerHTML =
+      c7pRow("alt",   "train MSE", fmt(R.tr[M], 1)) +
+      c7pRow("error", "test MSE", fmt(R.te[M], 1)) +
+      c7pRow("plain", "variance of the 360 regions kept", c7pPct(R.cum[M], 0)) +
+      c7pRow("plain", "test MSE of predicting the mean age", fmt(R.te[0], 1));
+    var cap;
+    if (M === 0)
+      cap = "<strong>No components:</strong> the model predicts the mean training age, " + fmt(R.y0, 1) + " years, for everyone. Test MSE " + fmt(R.te[0], 1) + ".";
+    else if (M === MMAX)
+      cap = "<strong>All " + MMAX + " components</strong> and the intercept: 60 numbers for 60 subjects. The training fit is perfect (train MSE " + fmt(R.tr[M], 1) +
+            "), and the test MSE is " + fmt(R.te[M], 1) + ".";
+    else
+      cap = "<strong>" + M + (M === 1 ? " component" : " components") + "</strong>, " + c7pPct(R.cum[M], 0) + " of the variance of the 360 regions: train MSE " +
+            fmt(R.tr[M], 1) + ", test MSE " + fmt(R.te[M], 1) + ".";
+    capEl.innerHTML = cap;
+  }
+  el.addEventListener("input", draw);
+  reg(draw);
+})();
+
+
+/* ============================================================
+   From components back to regions: the same fit, with M components,
+   written as one coefficient per region. A score is a sum of the
+   standardized regions with the loadings as weights, so the coefficient
+   of region j is beta_1 l_j1 + ... + beta_M l_jM. Each component is
+   turned so that its loadings add up to a positive number (PC1: a
+   thicker cortex, a higher score). Turning one flips the signs of both
+   its coefficient and its loadings, so no region's coefficient changes.
+   A click on a bar picks the region whose sum the table spells out.
+   ============================================================ */
+(function(){
+  var MMAX = 59, P = 360, GAP = 12;
+  var p = mkPlot("cvPcrB", {xd:[-4, P + GAP + 5], yd:[-1, 1], padL:56, padR:14, padT:16, padB:30});
+  if (!p || typeof ABIDE === "undefined") return;
+  var el = document.getElementById("pbM"), lb = document.getElementById("pbMv");
+  var statsEl = document.getElementById("pbStats"), tblEl = document.getElementById("pbTbl"), capEl = document.getElementById("pbCap");
+  var pick = Math.max(0, ABIDE.names.indexOf("L_V1")), R = null;
+  /* where each region's bar stands: the left hemisphere, a gap, the right */
+  function xOf(j){ return j < P/2 ? j + 1 : j + 1 + GAP; }
+  function prep(){
+    if (R) return;
+    var NT = ABIDE.ntrain, trR = ABIDE_TH.slice(0, NT), ytr = ABIDE.age.slice(0, NT), y0 = mean(ytr);
+    var Z = c7pPrep(trR, c7pStats(trR), true), F = c7pPcaRows(Z, MMAX), load = [], beta = [], k, i, j;
+    for (k=0;k<MMAX;k++){
+      var v = F.load[k], sum = 0, a = 0;
+      for (j=0;j<P;j++) sum += v[j];
+      var sg = sum < 0 ? -1 : 1;
+      for (i=0;i<NT;i++) a += F.score[k][i]*(ytr[i] - y0);
+      load.push(Array.prototype.map.call(v, function(x){ return sg*x; }));
+      beta.push(F.ev[k] > 1e-9 ? sg*a/F.ev[k] : 0);
+    }
+    R = {load: load, beta: beta, cache: {}};
+  }
+  function coefs(M){
+    if (R.cache[M]) return R.cache[M];
+    var b = new Float64Array(P), k, j;
+    for (k=0;k<M;k++) for (j=0;j<P;j++) b[j] += R.beta[k]*R.load[k][j];
+    return (R.cache[M] = b);
+  }
+
+  function draw(){
+    var M = +el.value;
+    lb.textContent = M;
+    if (!c7pShown(p)) return;
+    prep();
+    var b = coefs(M), ctx = p.ctx, top = 0, lo = 0, hi = 0, npos = 0, j, k;
+    for (j=0;j<P;j++){ top = Math.max(top, Math.abs(b[j])); if (b[j] < b[lo]) lo = j; if (b[j] > b[hi]) hi = j; if (b[j] > 0) npos++; }
+    var yt = ticks(-top, top, 4), Y = Math.max(top, yt[yt.length - 1]) * 1.08;
+    p.dom(null, [-Y, Y]);
+    p.sync(); p.frame();
+    p.grid(null, yt);
+    p.seg(-4, 0, P + GAP + 5, 0, {color: col("--c-axis"), w: 1.4});
+    /* every region's bar, then the picked one over the rest */
+    var w = Math.max(1, 0.7*(p.R - p.L)/(P + GAP));
+    ctx.save(); ctx.strokeStyle = alpha(col("--c-data"), .6); ctx.lineWidth = w; ctx.beginPath();
+    for (j=0;j<P;j++){ var X = p.x(xOf(j)); ctx.moveTo(X, p.y(0)); ctx.lineTo(X, p.y(b[j])); }
+    ctx.stroke(); ctx.restore();
+    var Xp = p.x(xOf(pick)), Yp = p.y(b[pick]);
+    p.seg(xOf(pick), 0, xOf(pick), b[pick], {color: col("--c-model"), w: Math.max(4.5, w + 2.5)});
+    c7pTag(ctx, ABIDE.names[pick], Math.max(p.L + 30, Math.min(p.R - 30, Xp)), Yp + (b[pick] < 0 ? 12 : -12),
+           {font: '600 12px "IBM Plex Mono", monospace', color: col("--ink")});
+    p.axes({yt: yt, ylabel: "coefficient (years per SD)", fmtY: function(v){ return v < 0 ? "−" + fmt(-v, 2) : fmt(v, 2); }});
+    ctx.save(); ctx.font = AX_TICK; ctx.fillStyle = col("--ink-faint"); ctx.textAlign = "center"; ctx.textBaseline = "top";
+    ctx.fillText("left hemisphere", p.x(P/4 + 0.5), p.B + 7);
+    ctx.fillText("right hemisphere", p.x(3*P/4 + GAP + 0.5), p.B + 7);
+    ctx.restore();
+
+    /* the picked region's sum, one component per row */
+    var nm = ABIDE.names[pick], rows = "", rest = 0, show = Math.min(M, 5);
+    for (k=0;k<M;k++){
+      var t = R.beta[k]*R.load[k][pick];
+      if (k < show) rows += "<tr><td>PC" + (k + 1) + "</td><td>" + c7pNum(R.beta[k], 2) + "</td><td>" + c7pNum(R.load[k][pick], 3) + "</td><td>" + c7pNum(t, 3) + "</td></tr>";
+      else rest += t;
+    }
+    if (M > show) rows += "<tr><td>PC" + (show + 1) + " to PC" + M + "</td><td></td><td></td><td>" + c7pNum(rest, 3) + "</td></tr>";
+    tblEl.innerHTML = '<tr><th></th><th><span class="m">&beta;<sub>m</sub></span></th><th>loading</th><th>product</th></tr>' + rows +
+      '<tr class="tot"><td>sum</td><td></td><td></td><td>' + c7pNum(b[pick], 3) + "</td></tr>";
+    statsEl.innerHTML =
+      c7pRow("model", "region " + nm + ", its coefficient", c7pNum(b[pick], 3));
+    var cap;
+    if (M === 1)
+      cap = "<strong>One component.</strong> Every region's coefficient is its PC1 loading times PC1's coefficient, " + c7pNum(R.beta[0], 2) +
+            ". PC1's loadings are positive for all but one region, so nearly all the coefficients are negative: a thicker cortex anywhere lowers the predicted age.";
+    else if (M === MMAX)
+      cap = "<strong>All " + MMAX + " components:</strong> least squares on the regions, with as many numbers as participants. The coefficients run from " +
+            c7pNum(b[lo], 2) + " to " + c7pNum(b[hi], 2) + ", large and noisy, as in class 5.";
+    else
+      cap = "<strong>" + M + " components.</strong> The coefficients run from " + c7pNum(b[lo], 2) + " (" + ABIDE.names[lo] + ") to " + c7pNum(b[hi], 2) +
+            " (" + ABIDE.names[hi] + "), and " + npos + " of the 360 are positive.";
+    capEl.innerHTML = cap + " Click a bar to pick its region.";
+  }
+  el.addEventListener("input", draw);
+  p.el.addEventListener("click", function(e){
+    if (!R) return;
+    var xv = p.ix(e.clientX - p.el.getBoundingClientRect().left);
+    /* the gap between the hemispheres goes to the nearer side */
+    var j = xv <= P/2 + GAP/2 ? Math.min(P/2 - 1, Math.round(xv) - 1) : Math.max(P/2, Math.round(xv - GAP) - 1);
+    pick = Math.max(0, Math.min(P - 1, j));
+    draw();
+  });
+  reg(draw);
+})();
+
+/* ============================================================
    CLASS 8 — principal component regression, and clustering.
    The four PCA tabs before these are class 7's, and so is their code, in
-   widgets-part9.js. This file uses its helpers: c7pRow, c7pShown, c7pNum,
-   c7pPct, c7pTag, c7pSeg, c7pSquare, c7pStats, c7pPrep, c7pEig, c7pPcaRows.
+   widgets-part9.js. The principal component regression tab, shared with
+   class 9, has its code in widgets-pcr.js. This file uses the helpers of
+   pca.js: c7pRow, c7pShown, c7pNum, c7pPct, c7pTag, c7pSeg, c7pSquare,
+   c7pStats, c7pPrep, c7pEig, c7pPcaRows.
    ============================================================ */
 
 /* ---------- shared ---------- */
@@ -3332,113 +3620,8 @@ var C8_PTS = (function(){
 })();
 
 
-/* ============================================================
-   05 — principal component regression on the 360 regions, with class 5's
-   split (the first 60 participants train, the other 200 test). PCA is fit
-   on the 60 alone: their means, SDs and loadings. The test participants are
-   standardized and projected with those same numbers, then least squares
-   is fit on the first M scores. (Class 7's tab "PCA before a model", back.)
-   ============================================================ */
-(function(){
-  var MMAX = 59, AMAX = 65, RIDGE = 34.2;
-  var p = mkPlot("cvPcrFit", {xd:[0, AMAX], yd:[0, AMAX], padL:46, padB:36, padT:12});
-  var q = mkPlot("cvPcrMse", {xd:[0, MMAX + 1], yd:[0, 1], padL:46, padB:36, padT:12});
-  if (!p || !q || typeof ABIDE === "undefined") return;
-  var el = document.getElementById("pcM"), lb = document.getElementById("pcMv");
-  var statsEl = document.getElementById("pcStats"), capEl = document.getElementById("pcCap");
-  var L = layerToggles("pcLayers", [
-    {k:"train",  label:"training subjects (60)", kind:"dot",  col:"--c-alt"},
-    {k:"test",   label:"test subjects (200)",    kind:"ring", col:"--c-error"},
-    {k:"trmse",  label:"train MSE",              kind:"ln",   col:"--c-alt"},
-    {k:"temse",  label:"test MSE",               kind:"ln",   col:"--c-error"}
-  ], function(){ draw(); });
-  var R = null;
-  function prep(){
-    if (R) return;
-    var NT = ABIDE.ntrain, trR = ABIDE_TH.slice(0, NT), teR = ABIDE_TH.slice(NT);
-    var ytr = ABIDE.age.slice(0, NT), yte = ABIDE.age.slice(NT), y0 = mean(ytr);
-    var S = c7pStats(trR), Z = c7pPrep(trR, S, true), Zt = c7pPrep(teR, S, true);
-    var F = c7pPcaRows(Z, MMAX), k, i, t;
-    /* test scores: each test row projected on the training loadings */
-    var St = F.load.map(function(v){ return Zt.map(function(z){ var s = 0; for (t=0;t<z.length;t++) s += z[t]*v[t]; return s; }); });
-    /* the training scores are uncorrelated, so each slope is its own fit */
-    var beta = F.score.map(function(sc, kk){ var a = 0; for (i=0;i<NT;i++) a += sc[i]*(ytr[i] - y0); return F.ev[kk] > 1e-9 ? a/F.ev[kk] : 0; });
-    var ptr = ytr.map(function(){ return y0; }), pte = yte.map(function(){ return y0; });
-    var out = {tr: [], te: [], ptr: [], pte: [], cum: [], y0: y0, ytr: ytr, yte: yte};
-    function mse(y, f){ var s = 0; for (var u=0;u<y.length;u++){ var e = y[u] - f[u]; s += e*e; } return s/y.length; }
-    var c = 0;
-    for (k=0;k<=MMAX;k++){
-      if (k > 0){
-        for (i=0;i<NT;i++) ptr[i] += beta[k-1]*F.score[k-1][i];
-        for (i=0;i<yte.length;i++) pte[i] += beta[k-1]*St[k-1][i];
-        c += F.ev[k-1]/F.tot;
-      }
-      out.tr.push(mse(ytr, ptr)); out.te.push(mse(yte, pte));
-      out.ptr.push(ptr.slice()); out.pte.push(pte.slice()); out.cum.push(c);
-    }
-    R = out;
-  }
-
-  function draw(){
-    var M = +el.value;
-    lb.textContent = M;
-    if (!c7pShown(p)) return;
-    prep();
-    /* ---- predicted against true age ---- */
-    p.sync(); p.frame();
-    var at = ticks(0, AMAX, 6);
-    p.grid(at, at);
-    p.seg(0, 0, AMAX, AMAX, {color: col("--ink-faint"), w:1.4, dash:[6, 5]});
-    function pts(y, f){ return y.map(function(v, i){ return [v, Math.max(0, Math.min(AMAX, f[i]))]; }); }
-    if (L.on("test"))  p.dots(pts(R.yte, R.pte[M]), {r:3.2, hollow:true, color: alpha(col("--c-error"), .65), lw:1.3});
-    if (L.on("train")) p.dots(pts(R.ytr, R.ptr[M]), {r:4.2, color: alpha(col("--c-alt"), .85)});
-    p.axes({xt: at, yt: at, xlabel: "true age (years)", ylabel: "predicted age (years)", fmt: function(v){ return String(v); }});
-
-    /* ---- both errors against M ---- */
-    var top = Math.ceil(1.15*R.te[0]/20)*20, ctx = q.ctx, k;
-    q.dom(null, [0, top]);
-    q.sync(); q.frame();
-    var xt = [0, 10, 20, 30, 40, 50, MMAX], yt = ticks(0, top, 4);
-    q.grid(xt, yt);
-    /* the two reference levels, labeled at the right end: the mean above
-       its line, ridge below its own, where the test curve does not run */
-    function lvl(v, lab, dy){
-      q.seg(0, v, MMAX + 1, v, {color: col("--ink-soft"), w:1.2, dash:[5, 4]});
-      c7pTag(ctx, lab, q.R - 6, q.y(v) + dy, {align: "right", font: '11px "IBM Plex Mono", monospace',
-             color: col("--ink-soft"), halo: alpha(col("--surface-2"), .95)});
-    }
-    lvl(R.te[0], "predicting the mean age", -9);
-    lvl(RIDGE, "ridge, class 5", 11);
-    q.seg(M, 0, M, top, {color: col("--ink-soft"), w:1.3, dash:[5, 4]});
-    function curve(a, color){
-      ctx.save(); q.clip(); ctx.beginPath();
-      for (k=0;k<=MMAX;k++){ var X = q.x(k), Y = q.y(Math.min(a[k], top*3)); if (k) ctx.lineTo(X, Y); else ctx.moveTo(X, Y); }
-      ctx.strokeStyle = color; ctx.lineWidth = 2.4; ctx.lineJoin = "round"; ctx.stroke();
-      q.unclip(); ctx.restore();
-    }
-    if (L.on("trmse")){ curve(R.tr, col("--c-alt")); q.dots([[M, R.tr[M]]], {r:4.6, color: col("--c-alt")}); }
-    if (L.on("temse")){ curve(R.te, col("--c-error")); q.dots([[M, R.te[M]]], {r:4.6, color: col("--c-error")}); }
-    q.axes({xt: xt, yt: yt, xlabel: "M: components in the model", ylabel: "MSE (years²)", fmt: function(v){ return String(v); }});
-
-    statsEl.innerHTML =
-      c7pRow("alt",   "train MSE", fmt(R.tr[M], 1)) +
-      c7pRow("error", "test MSE", fmt(R.te[M], 1)) +
-      c7pRow("plain", "variance of the 360 regions kept", c7pPct(R.cum[M], 0)) +
-      c7pRow("plain", "test MSE of predicting the mean age", fmt(R.te[0], 1));
-    var cap;
-    if (M === 0)
-      cap = "<strong>No components:</strong> the model predicts the mean training age, " + fmt(R.y0, 1) + " years, for everyone. Test MSE " + fmt(R.te[0], 1) + ".";
-    else if (M === MMAX)
-      cap = "<strong>All " + MMAX + " components</strong> and the intercept: 60 numbers for 60 subjects. The training fit is perfect (train MSE " + fmt(R.tr[M], 1) +
-            "), and the test MSE is " + fmt(R.te[M], 1) + ".";
-    else
-      cap = "<strong>" + M + (M === 1 ? " component" : " components") + "</strong>, " + c7pPct(R.cum[M], 0) + " of the variance of the 360 regions: train MSE " +
-            fmt(R.tr[M], 1) + ", test MSE " + fmt(R.te[M], 1) + ".";
-    capEl.innerHTML = cap;
-  }
-  el.addEventListener("input", draw);
-  reg(draw);
-})();
+/* 05 — principal component regression: its code is in widgets-pcr.js,
+   since class 9 shows the same tab. */
 
 
 /* ============================================================
