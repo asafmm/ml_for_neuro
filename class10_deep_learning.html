@@ -684,7 +684,7 @@ section.tabpanel{padding:2.6rem 0 0}
       </p>
     </div>
     <div class="hero-fig">
-      <div class="hero-cap">20 points &middot; a network learning</div>
+      <div class="hero-cap">3 inputs &middot; two hidden layers &middot; 1 output</div>
       <canvas id="cvHeroL" height="290"></canvas>
     </div>
   </div>
@@ -1299,7 +1299,7 @@ section.tabpanel{padding:2.6rem 0 0}
   <footer>
     Machine Learning for Neuroscience &middot; 1501.1027 &middot; Semester A, 5787<br>
     Course text: James, Witten, Hastie &amp; Tibshirani, <em>An Introduction to Statistical Learning with Applications in Python</em> (2023). Chapter 10 covers neural networks (10.1, 10.2), CNNs (10.3), and fitting a network: backpropagation, SGD, regularization and dropout (10.7).<br>
-    Data: the handwritten digits are scikit-learn's <em>load_digits</em>, from Alpaydin, E. &amp; Kaynak, C. (1998), <a href="https://doi.org/10.24432/C50P49">Optical Recognition of Handwritten Digits</a>, UCI Machine Learning Repository (CC BY 4.0). Every other sample on this page is simulated, including the figure at the top of the page.
+    Data: the handwritten digits are scikit-learn's <em>load_digits</em>, from Alpaydin, E. &amp; Kaynak, C. (1998), <a href="https://doi.org/10.24432/C50P49">Optical Recognition of Handwritten Digits</a>, UCI Machine Learning Repository (CC BY 4.0). Every other sample on this page is simulated.
   </footer>
 </section>
 
@@ -2165,40 +2165,41 @@ var C10_D1 = {x: [-2.794,-2.512,-2.223,-1.917,-1.647,-1.320,-1.075,-0.811,-0.457
     "0.6": {f: [-0.97,-0.97,-0.97,-0.97,-0.97,-0.97,-0.97,-0.97,-0.97,-0.97,-0.97,-0.97,-0.97,-0.98,-1.10,-1.37,-1.55,-1.60,-1.65,-1.70,-1.73,-1.76,-1.75,-1.72,-1.69,-1.66,-1.63,-1.60,-1.57,-1.54,-1.51,-1.47,-1.44,-1.41,-1.38,-1.35,-1.32,-1.29,-1.26,-1.23,-1.18,-1.12,-1.05,-0.98,-0.92,-0.89,-0.87,-0.87,-0.86,-0.86,-0.85,-0.84,-0.84,-0.82,-0.81,-0.77,-0.73,-0.67,-0.60,-0.52,-0.43,-0.36,-0.30,-0.25,-0.22,-0.19,-0.15,-0.12,-0.09,-0.03,0.08,0.27,0.55,0.77,0.91,1.00,1.04,1.07,1.11,1.11,1.12,1.12,1.12,1.13,1.13,1.13,1.13,1.14,1.14,1.14,1.14,1.15,1.15,1.15,1.15,1.16,1.16,1.17,1.17,1.18,1.18,1.19,1.19,1.20,1.20,1.21,1.21,1.22,1.22,1.23,1.23,1.24,1.24,1.25,1.25,1.26,1.26,1.27,1.27,1.28,1.28], tr: 0.139, te: 0.287}
   }
 };
-
 /* ============================================================
-   HERO — a small network (two hidden layers of 16 ReLU neurons) learning
-   the 20 points of the dropout tab, live: Adam on all 20 points,
-   a few steps per frame. The curve starts flat and bends into the data.
-   Uses c10Net and c10Step from widgets-part12.js: function declarations,
-   so they exist before this runs.
+   HERO — a small neural network: 3 inputs, two hidden layers of 5
+   neurons, 1 output, every neighboring pair of layers fully connected.
+   Drawn in the style of the "Neural networks" tab. Static.
    ============================================================ */
 (function(){
-  var p = mkPlot("cvHeroL", {padL:8, padR:8, padT:16, padB:10, xd:[-3.2, 3.2], yd:[-2.9, 2.6]});
+  var p = mkPlot("cvHeroL", {padL:0, padR:0, padT:0, padB:0});
   if (!p) return;
-  var X = C10_D1.x.map(function(v){ return new Float64Array([v/3]); }), Y = C10_D1.y.slice();
-  var ALL = X.map(function(_, i){ return i; });
-  var net = c10Net([1, 16, 16, 1], 5), STEPS = 1400, PER = 7, done = 0;
-  var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  function train(k){ for (var i=0;i<k && done<STEPS;i++, done++) c10Step(net, X, Y, ALL, "mse", 0.01); }
-  if (reduced) train(STEPS);
-
+  var SIZES = [3, 5, 5, 1];
   function draw(){
-    p.sync(); p.dom([-3.2, 3.2], [-2.9, 2.6]);
-    var ctx = p.ctx, mod = col("--c-model"), xin = new Float64Array(1);
-    ctx.save(); p.clip();
-    p.fnline(function(x){ xin[0] = x/3; return c10Fwd(net, xin)[0]; }, {color: mod, w: 3.6, n: 240});
-    p.unclip(); ctx.restore();
-    p.dots(C10_D1.x.map(function(x, i){ return [x, Y[i]]; }), {r: 5.6, color: alpha(col("--c-data"), .88)});
+    p.sync();
+    var ctx = p.ctx, W = p.W, H = p.H, l, i;
+    var maxN = Math.max.apply(null, SIZES), gap = Math.min(46, (H - 40)/maxN), R = Math.max(7, Math.min(13, gap*0.3));
+    var left = 46, right = W - 46, xs = [], ys = [];
+    for (l=0;l<SIZES.length;l++){
+      xs.push(left + (right - left)*l/(SIZES.length - 1));
+      var c = [];
+      for (i=0;i<SIZES[l];i++) c.push(H/2 + (i - (SIZES[l] - 1)/2)*gap);
+      ys.push(c);
+    }
+    ctx.save();
+    ctx.strokeStyle = alpha(col("--ink-faint"), .45); ctx.lineWidth = 1.3; ctx.beginPath();
+    for (l=1;l<SIZES.length;l++) ys[l-1].forEach(function(y0){ ys[l].forEach(function(y1){ ctx.moveTo(xs[l-1], y0); ctx.lineTo(xs[l], y1); }); });
+    ctx.stroke();
+    var mod = col("--c-model"), surf = col("--surface");
+    for (l=0;l<SIZES.length;l++) ys[l].forEach(function(y, k){
+      ctx.beginPath(); ctx.arc(xs[l], y, R, 0, 6.2832);
+      if (l === 0){ ctx.fillStyle = col("--surface-2"); ctx.fill(); ctx.strokeStyle = col("--ink-soft"); ctx.lineWidth = 1.6; ctx.stroke(); }
+      else { ctx.fillStyle = l === SIZES.length - 1 ? col("--ink") : alpha(mod, .9); ctx.fill(); ctx.strokeStyle = surf; ctx.lineWidth = 1.5; ctx.stroke(); }
+      if (l === 0) c10Tag(ctx, "x" + c10Sub(k + 1), xs[l] - R - 15, y, {font: '500 14px "IBM Plex Mono", monospace'});
+      if (l === SIZES.length - 1) c10Tag(ctx, C10_YHAT, xs[l] + R + 13, y, {font: '500 15px "IBM Plex Mono", monospace'});
+    });
+    ctx.restore();
   }
   reg(draw);
-
-  if (!reduced){
-    requestAnimationFrame(function stepf(){
-      train(PER); draw();
-      if (done < STEPS) requestAnimationFrame(stepf);
-    });
-  }
 })();
 
 /* ============================================================
