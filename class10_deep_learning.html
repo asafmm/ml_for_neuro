@@ -695,7 +695,7 @@ section.tabpanel{padding:2.6rem 0 0}
 <section id="s112">
   <div class="shead"><div class="num">01</div><h2 data-ed="part12/02-the-neuron.html:0">The artificial neuron</h2></div>
   <div class="prose">
-    <p data-ed="part12/02-the-neuron.html:1">A neural network is built from <strong>artificial neurons</strong>.<br>Each neuron does two things.<br>First, it adds up its inputs <span class="m">x<sub>1</sub></span>, &hellip;, <span class="m">x<sub>p</sub></span>, each multiplied by a <strong>weight</strong>, plus a <strong>bias</strong> <span class="m">b</span>:</p>
+    <p data-ed="part12/02-the-neuron.html:1">Deep learning is a machine-learning subfield that uses (artificial) neural networks as the main model. But what is a neural network?<br><br>A neural network is built from <strong>artificial neurons</strong>.<br>Each neuron does two things.<br>First, it adds up its inputs <span class="m">x<sub>1</sub></span>, …, <span class="m">x<sub>p</sub></span>, each multiplied by a <strong>weight</strong>, plus a <strong>bias</strong> <span class="m">b</span>:</p>
   </div>
 
   <div class="eq">
@@ -711,7 +711,7 @@ section.tabpanel{padding:2.6rem 0 0}
   </div>
 
   <div class="prose">
-    <p data-ed="part12/02-the-neuron.html:3">The weights are like the strengths of synapses: how much each input counts.<br>The bias sets the threshold: a neuron with a step function fires (<span class="m">a</span> = 1) when <span class="m">w<sub>1</sub></span><span class="m">x<sub>1</sub></span> + &hellip; + <span class="m">w<sub>p</sub></span><span class="m">x<sub>p</sub></span> is above &minus;<span class="m">b</span>.</p>
+    <p data-ed="part12/02-the-neuron.html:3">The weights were inspired to represent the strengths of synapses: how much each input counts.<br>The bias sets the threshold: a neuron with a step function fires (<span class="m">a</span> = 1) when <span class="m">w<sub>1</sub></span><span class="m">x<sub>1</sub></span> + … + <span class="m">w<sub>p</sub></span><span class="m">x<sub>p</sub></span> is above −<span class="m">b</span>.</p>
     <p data-ed="part12/02-the-neuron.html:4">Three common activation functions:</p>
     <ul>
       <li data-ed="part12/02-the-neuron.html:5"><strong>Step</strong>: <span class="m">g</span>(<span class="m">z</span>) = 1 if <span class="m">z</span> &gt; 0, and 0 otherwise. The neuron of McCulloch and Pitts (1943), and of Rosenblatt's perceptron (1958).</li>
@@ -761,13 +761,13 @@ section.tabpanel{padding:2.6rem 0 0}
   </div>
 
   <div class="prose">
-    <p data-ed="part12/02-the-neuron.html:11">Whatever the activation function, the neuron changes its output across one straight line, where <span class="m">z</span> = 0: a hyperplane.<br>With the step function, the neuron is a linear classifier: 1 on one side of the line and 0 on the other.<br>With the sigmoid, it is logistic regression: a probability that rises across the line.</p>
-    <p data-ed="part12/02-the-neuron.html:12">So one neuron is a simple linear model.<br>The power of neural networks comes from connecting many of them.</p>
+    <p data-ed="part12/02-the-neuron.html:11">The setting of which activation function to use is up to us, and we have empirical results suggesting which one is better in which cases. ReLU is very common.</p>
+    <p data-ed="part12/02-the-neuron.html:12">If we were to use the identity function as activation (<span class="m">g</span>(<span class="m">z</span>) = <span class="m">z</span>), we would get a simple linear regression, just summing weighted inputs.<br>The power of neural networks comes from connecting many neurons, with non-linear activation functions.</p>
   </div>
 
   <div class="key">
     <div class="lbl" data-ed="part12/02-the-neuron.html:13">Key idea</div>
-    <p data-ed="part12/02-the-neuron.html:14">A neuron adds up its inputs times their weights, plus a bias, and passes the sum through an activation function: <span class="m">a</span> = <span class="m">g</span>(<span class="m">b</span> + <span class="m">w<sub>1</sub></span><span class="m">x<sub>1</sub></span> + &hellip; + <span class="m">w<sub>p</sub></span><span class="m">x<sub>p</sub></span>). With a sigmoid, one neuron is logistic regression.</p>
+    <p data-ed="part12/02-the-neuron.html:14">A neuron adds up its inputs times their weights, plus a bias, and passes the sum through an activation function: <span class="m">a</span> = <span class="m">g</span>(<span class="m">b</span> + <span class="m">w<sub>1</sub></span><span class="m">x<sub>1</sub></span> + … + <span class="m">w<sub>p</sub></span><span class="m">x<sub>p</sub></span>).</p>
   </div>
 </section>
 <!-- ==================== 113 ==================== -->
@@ -778,11 +778,11 @@ section.tabpanel{padding:2.6rem 0 0}
     <ul>
       <li data-ed="part12/03-neural-networks.html:2">The <strong>input layer</strong> holds the features <span class="m">x<sub>1</sub></span>, &hellip;, <span class="m">x<sub>p</sub></span>. It computes nothing.</li>
       <li data-ed="part12/03-neural-networks.html:3">Each <strong>hidden layer</strong> is a set of neurons. Every neuron gets every output of the layer before it, each through its own weight.</li>
-      <li data-ed="part12/03-neural-networks.html:4">The <strong>output layer</strong> gives the prediction: one neuron for regression, or one for each class in classification.</li>
+      <li data-ed="part12/03-neural-networks.html:4">The <strong>output layer</strong> gives the prediction. For example: one neuron for regression, or one for each class in classification. In neural networks, we can also have several outputs for regression, if we want to predict several targets at once.</li>
     </ul>
-    <p data-ed="part12/03-neural-networks.html:5">Each connection has a weight, and each neuron has a bias.<br>Together they are the network's <strong>parameters</strong>, the numbers it learns.</p>
+    <p data-ed="part12/03-neural-networks.html:5">Each connection has a weight, and each neuron has a bias. These are the network's <strong>parameters</strong>, what we can tweak to improve predictions.</p>
     <h3 data-ed="part12/03-neural-networks.html:6">The architecture</h3>
-    <p data-ed="part12/03-neural-networks.html:7">Before learning, we choose the network's shape, its <strong>architecture</strong>:</p>
+    <p data-ed="part12/03-neural-networks.html:7">Before training the network, we choose the network's shape, its <strong>architecture</strong>:</p>
     <ul>
       <li data-ed="part12/03-neural-networks.html:8">The <strong>width</strong>: how many neurons in each layer.</li>
       <li data-ed="part12/03-neural-networks.html:9">The <strong>depth</strong>: how many hidden layers. A network with many of them is <strong>deep</strong>, hence deep learning.</li>
@@ -816,9 +816,9 @@ section.tabpanel{padding:2.6rem 0 0}
   </div>
 
   <div class="prose">
-    <p data-ed="part12/03-neural-networks.html:14">The count grows fast: every new neuron is connected to every neuron in the layers before and after it.</p>
+    <p data-ed="part12/03-neural-networks.html:14">The number of parameters grows fast: every new neuron is connected to every neuron in the layers before and after it. This suggests that neural networks are very flexible models.</p>
     <h3 data-ed="part12/03-neural-networks.html:15">The network as a formula</h3>
-    <p data-ed="part12/03-neural-networks.html:16">Write <span class="m">W</span><sup>(1)</sup> for the weights of hidden layer 1, one row per neuron, and <span class="m">b</span><sup>(1)</sup> for its biases.<br>Then <span class="m">W</span><sup>(1)</sup><span class="m">x</span> + <span class="m">b</span><sup>(1)</sup> is every neuron's <span class="m">z</span> at once, and the layer's outputs are <span class="m">a</span><sup>(1)</sup> = <span class="m">g</span>(<span class="m">W</span><sup>(1)</sup><span class="m">x</span> + <span class="m">b</span><sup>(1)</sup>).<br>Each layer does the same to the outputs of the layer before. With two hidden layers:</p>
+    <p data-ed="part12/03-neural-networks.html:16">If we write <span class="m">W</span><sup>(1)</sup> as the weights of hidden layer 1, one row per neuron, and <span class="m">b</span><sup>(1)</sup> for its biases,<br>then <span class="m">W</span><sup>(1)</sup><span class="m">x</span> + <span class="m">b</span><sup>(1)</sup> is every neuron's <span class="m">z</span> at once, and the layer's outputs are <span class="m">a</span><sup>(1)</sup> = <span class="m">g</span>(<span class="m">W</span><sup>(1)</sup><span class="m">x</span> + <span class="m">b</span><sup>(1)</sup>).<br>Each layer does the same to the outputs of the layer before. With two hidden layers:</p>
   </div>
 
   <div class="eq">
@@ -836,20 +836,20 @@ section.tabpanel{padding:2.6rem 0 0}
   </div>
 
   <div class="prose">
-    <p data-ed="part12/03-neural-networks.html:18">A network is a nonlinear function applied to a linear combination, again and again.<br>The activation function is what makes this work. Without it, a linear combination of linear combinations is still a linear combination, and the whole network would be one linear model, however deep.</p>
+    <p data-ed="part12/03-neural-networks.html:18">A network is a nonlinear function applied to a linear combination, again and again.<br>If we don't use an activation function (say <span class="m">g</span>(<span class="m">z</span>) = <span class="m">z</span>), we would just get a linear combination of linear combinations - still a linear combination, and the whole network would be one linear model, however deep.<br>The non-linear activation function makes the network a powerful model that can approximate any function.&nbsp;<br>When we write the network as a formula, we can see (1) how the final prediction is dependent on the weights, and (2) that the network is simply a series of matrix multiplications.&nbsp;<br>Matrix multiplication is a mathematical process that has been improved in its efficiency in the last couple of decades, which provided a great boost for deep learning models.</p>
   </div>
 
   <div class="key">
     <div class="lbl" data-ed="part12/03-neural-networks.html:19">Key idea</div>
-    <p data-ed="part12/03-neural-networks.html:20">A network stacks layers of neurons: each layer takes linear combinations of the layer before and passes them through <span class="m">g</span>. Its width, depth and activation functions are its architecture, and they decide how many weights and biases it has to learn.</p>
+    <p data-ed="part12/03-neural-networks.html:20">A network stacks layers of neurons: each layer takes linear combinations of the layer before and passes them through an activation function&nbsp;<span class="m">g</span>. Its width, depth and activation functions are its architecture, and they decide how many weights and biases it has to learn.</p>
   </div>
 </section>
 <!-- ==================== 114 ==================== -->
 <section id="s114">
   <div class="shead"><div class="num">03</div><h2 data-ed="part12/04-predicting-digits.html:0">Predicting digits</h2></div>
   <div class="prose">
-    <p data-ed="part12/04-predicting-digits.html:1">A classic example is <strong>MNIST</strong>: 70,000 handwritten digits, each an image of 28 &times; 28 pixels.<br>Every pixel is a feature, so <span class="m">p</span> = 784, and <span class="m">y</span> is the digit, one of 10 classes.</p>
-    <p data-ed="part12/04-predicting-digits.html:2">Here we use a smaller version of the same task: 1,797 handwritten digits of 8 &times; 8 pixels, which come with scikit-learn (load_digits).<br>Each pixel counts the ink in a 4 &times; 4 square of a 32 &times; 32 image, from 0 to 16.<br>We split them into 1,197 training digits and 600 test digits.</p>
+    <p data-ed="part12/04-predicting-digits.html:1">Let's look at a classic example for using deep learning.<br>A classic dataset is <strong>MNIST</strong>: 70,000 handwritten digits, each an image of 28 × 28 pixels.<br>Every pixel is a feature, so <span class="m">p</span> = 784, and <span class="m">y</span> is the digit, one of 10 classes.</p>
+    <p data-ed="part12/04-predicting-digits.html:2">Here we use a smaller version of the same task: 1,797 handwritten digits of 8 × 8 pixels, which come with scikit-learn (load_digits).<br>Each pixel holds how dark it is in a 4 × 4 square of a 32 × 32 image, from 0 to 16.<br>We split them into 1,197 training digits and 600 test digits.</p>
     <p data-ed="part12/04-predicting-digits.html:3">Our network: 64 inputs, one hidden layer of 32 ReLU neurons, and 10 output neurons, one per digit. That is 64 &times; 32 + 32 + 32 &times; 10 + 10 = 2,410 parameters.</p>
   </div>
 
@@ -865,7 +865,7 @@ section.tabpanel{padding:2.6rem 0 0}
   </div>
 
   <div class="prose">
-    <p data-ed="part12/04-predicting-digits.html:7">The 10 outputs <span class="m">z<sub>0</sub></span>, &hellip;, <span class="m">z<sub>9</sub></span> are turned into probabilities by the <strong>softmax</strong> function:</p>
+    <p data-ed="part12/04-predicting-digits.html:7">The 10 outputs <span class="m">z<sub>0</sub></span>, …, <span class="m">z<sub>9</sub></span> are turned into probabilities by the <strong>softmax</strong> function (very similar to what we did in logistic regression!):</p>
   </div>
 
   <div class="eq">
@@ -873,7 +873,7 @@ section.tabpanel{padding:2.6rem 0 0}
   </div>
 
   <div class="prose">
-    <p data-ed="part12/04-predicting-digits.html:8">exp(<span class="m">z</span>) is <span class="m">e</span><sup><span class="m">z</span></sup>, always positive. So all 10 probabilities are positive, and they add up to 1. The prediction is the digit with the largest probability.<br>The output layer alone is a multinomial logistic regression, here with 10 classes. The hidden layer before it builds the features it uses.</p>
+    <p data-ed="part12/04-predicting-digits.html:8">exp(<span class="m">z</span>) is <span class="m">e</span><sup><span class="m">z</span></sup>&nbsp;and always positive.&nbsp;<br>So all 10 probabilities are positive, and they add up to 1. The prediction is the digit with the largest probability.<br>The output layer alone is a multinomial logistic regression, here with 10 classes. The hidden layer before it builds the features it uses.</p>
   </div>
 
   <div class="panel">
@@ -898,7 +898,7 @@ section.tabpanel{padding:2.6rem 0 0}
   </div>
 
   <div class="prose">
-    <p data-ed="part12/04-predicting-digits.html:12">On the 600 test digits, the network is right 96.0&#37; of the time: 24 mistakes. It never saw them while it was trained.<br>Its top probability is usually well below 1: half the time it is under 0.75. The other bars show which digits it finds similar.<br>Drawings with a mouse look different from the pen strokes of the dataset, so expect more mistakes on those.</p>
+    <p data-ed="part12/04-predicting-digits.html:12">On the 600 test digits, the network's accuracy is 96.0%.<br>Its top probability is usually well below 1: half the time it is under 0.75. The other bars show which digits it finds similar.<br>Drawings with a mouse look different from the pen strokes of the dataset, so expect more mistakes on those.</p>
   </div>
 
   <div class="key">
@@ -914,9 +914,10 @@ section.tabpanel{padding:2.6rem 0 0}
     <ol>
       <li data-ed="part12/05-gradient-descent.html:2">Start with a random guess.</li>
       <li data-ed="part12/05-gradient-descent.html:3">Measure how wrong the network is, with a <strong>loss function</strong> <span class="m">L</span>: the MSE for regression, or the cross-entropy for classification.</li>
-      <li data-ed="part12/05-gradient-descent.html:4">Change every weight a little, in the direction that lowers the loss. Repeat.</li>
+      <li data-ed="part12/05-gradient-descent.html:4">Change every weight a little, in the direction that lowers the loss.</li>
+      <li data-ed="part12/05-gradient-descent.html:5">Repeat.</li>
     </ol>
-    <p data-ed="part12/05-gradient-descent.html:5">The direction comes from the <strong>gradient</strong>: the derivatives of the loss with respect to each of the <span class="m">M</span> parameters,</p>
+    <p data-ed="part12/05-gradient-descent.html:6">The direction that lowers the loss comes from the <strong>gradient.</strong>&nbsp;The gradient is the vector of derivatives of the loss with respect to each of the <span class="m">M</span> parameters,</p>
   </div>
 
   <div class="eq">
@@ -924,7 +925,7 @@ section.tabpanel{padding:2.6rem 0 0}
   </div>
 
   <div class="prose">
-    <p data-ed="part12/05-gradient-descent.html:6">Here <span class="m">W</span> stands for all the parameters, the biases too.<br>The gradient points where the loss rises fastest. We want to <strong>descend</strong>, so we step the opposite way:</p>
+    <p data-ed="part12/05-gradient-descent.html:7">It is symbolized by ∇ (nabla).<br>Here <span class="m">W</span> stands for all the parameters, the biases too.<br>The gradient points where the loss rises fastest. We want to <strong>descend</strong>, so we step the opposite way:</p>
   </div>
 
   <div class="eq">
@@ -932,8 +933,8 @@ section.tabpanel{padding:2.6rem 0 0}
   </div>
 
   <div class="prose">
-    <p data-ed="part12/05-gradient-descent.html:7"><span class="m">t</span> counts the steps, and <span class="m">&gamma;</span>, the <strong>learning rate</strong>, sets their size.</p>
-    <p data-ed="part12/05-gradient-descent.html:8">To see it, we take the smallest network: one neuron with no activation function, <span style="white-space:nowrap"><span class="hat">y</span> = <span class="m">b</span> + <span class="m">w</span><span class="m">x</span></span>.<br>That is linear regression, so we know where it should end.<br>It has only two parameters, so we can draw its whole loss, the MSE, as a surface over them:</p>
+    <p data-ed="part12/05-gradient-descent.html:8"><span class="m">t</span> counts the steps, and <span class="m">&gamma;</span>, the <strong>learning rate</strong>, sets their size.</p>
+    <p data-ed="part12/05-gradient-descent.html:9">To see it, we take the smallest network: one neuron with no activation function, <span style="white-space:nowrap"><span class="hat">y</span> = <span class="m">b</span> + <span class="m">w</span><span class="m">x</span></span>.<br>That is linear regression, so we know where it should end.<br>It has only two parameters, so we can draw its whole loss, the MSE, as a surface over them:</p>
   </div>
 
   <div class="eq">
@@ -942,8 +943,8 @@ section.tabpanel{padding:2.6rem 0 0}
 
   <div class="panel">
     <div class="panel-bar">
-      <div class="t" data-ed="part12/05-gradient-descent.html:9">Walking down the loss</div>
-      <div class="hint" data-ed="part12/05-gradient-descent.html:10">take steps, change the learning rate, drag the surface to turn it</div>
+      <div class="t" data-ed="part12/05-gradient-descent.html:10">Walking down the loss</div>
+      <div class="hint" data-ed="part12/05-gradient-descent.html:11">take steps, change the learning rate, drag the surface to turn it</div>
     </div>
     <div class="panel-body">
       <div class="panel-duo">
@@ -971,21 +972,21 @@ section.tabpanel{padding:2.6rem 0 0}
           <div class="stats" id="gdStats"></div>
         </div>
       </div>
-      <p class="notecap" data-ed="part12/05-gradient-descent.html:11">30 simulated samples. Top left: the loss for every <span class="m">w</span> and <span class="m">b</span>, as a surface, up to <span class="m">L</span> = 6. Top right: the same loss seen from above, with contour lines. The lower the loss, the stronger the orange. On both, the dots are the steps so far, the cross is the least squares answer, and the arrow points against the gradient, the way down. It is longer where the surface is steeper. Bottom: the samples and the current line. The dashed line is the least squares line.</p>
+      <p class="notecap" data-ed="part12/05-gradient-descent.html:12">30 simulated samples. Top left: the loss for every <span class="m">w</span> and <span class="m">b</span>, as a surface, up to <span class="m">L</span> = 6. Top right: the same loss seen from above, with contour lines. The lower the loss, the stronger the orange. On both, the dots are the steps so far, the cross is the least squares answer, and the arrow points against the gradient, the way down. It is longer where the surface is steeper. Bottom: the samples and the current line. The dashed line is the least squares line.</p>
     </div>
   </div>
 
   <div class="prose">
-    <p data-ed="part12/05-gradient-descent.html:12">With <span class="m">&gamma;</span> = 0.10, it takes 89 steps to come within 1&#37; of the least squares loss. With 0.02, it takes 452.<br>A larger rate is faster, up to a point. With 0.20 it takes 44 steps, but it already overshoots the bottom of the valley and zigzags across it. With 0.25 it zigzags for 125 steps.<br>From 0.26, every step lands higher than the last, and the loss explodes.<br>The learning rate is a hyperparameter, chosen by trying.</p>
-    <h3 data-ed="part12/05-gradient-descent.html:13">Local minima</h3>
-    <p data-ed="part12/05-gradient-descent.html:14">The loss of linear regression is one bowl, so gradient descent ends at the same bottom from any start.<br>The loss of a network can have many valleys. The lowest is the <strong>global minimum</strong>. The others are <strong>local minima</strong>: lower than everything around them, but not the lowest.<br>Gradient descent only goes downhill, so it stops at the bottom of the valley it starts in.</p>
-    <p data-ed="part12/05-gradient-descent.html:15">A network's loss has as many dimensions as the network has parameters, so we cannot draw it. Instead, here is a made-up loss of two weights, with three valleys:</p>
+    <p data-ed="part12/05-gradient-descent.html:13">With <span class="m">γ</span> = 0.10, it takes 89 steps to come within 1% of the least squares loss. With 0.02, it takes 452.<br>But, if we increase the learning rate too much, we would overshoot and move too much. With <span class="m">γ</span> = 0.20 it takes 44 steps, but it zigzags across the bottom many times.&nbsp;<br>From 0.26, every step lands higher than the last, and the loss explodes.<br>The learning rate is a hyperparameter, chosen by cross-validation and trial and error.</p>
+    <h3 data-ed="part12/05-gradient-descent.html:14">Local minima</h3>
+    <p data-ed="part12/05-gradient-descent.html:15">The loss of linear regression is one bowl, so gradient descent ends at the same bottom from any start.<br>But the loss of a real network can have many valleys. The lowest is the <strong>global minimum</strong>. The others are <strong>local minima</strong>: lower than everything around them, but not the lowest.<br>Gradient descent only goes downhill, so it stops at the bottom of the valley it starts in.</p>
+    <p data-ed="part12/05-gradient-descent.html:16">A network's loss has as many dimensions as the network has parameters, so we cannot draw it. Instead, here is a made-up loss of two weights, with three valleys:</p>
   </div>
 
   <div class="panel">
     <div class="panel-bar">
-      <div class="t" data-ed="part12/05-gradient-descent.html:16">A loss with three valleys</div>
-      <div class="hint" data-ed="part12/05-gradient-descent.html:17">click the surface to start there, drag it to turn it</div>
+      <div class="t" data-ed="part12/05-gradient-descent.html:17">A loss with three valleys</div>
+      <div class="hint" data-ed="part12/05-gradient-descent.html:18">click the surface to start there, drag it to turn it</div>
     </div>
     <div class="panel-body panel-split wide-ctl">
       <div>
@@ -999,20 +1000,20 @@ section.tabpanel{padding:2.6rem 0 0}
           <button class="btn" id="minClear">clear</button>
         </div>
         <div class="stats" id="minStats"></div>
-        <p class="notecap" data-ed="part12/05-gradient-descent.html:18">A made-up loss <span class="m">L</span> of two weights, <span class="m">w<sub>1</sub></span> and <span class="m">w<sub>2</sub></span>. The arrows point against the gradient, downhill, and are longer where the surface is steeper. Each run is gradient descent with <span class="m">&gamma;</span> = 0.25, until it stops moving.</p>
+        <p class="notecap" data-ed="part12/05-gradient-descent.html:19">A made-up loss <span class="m">L</span> of two weights, <span class="m">w<sub>1</sub></span> and <span class="m">w<sub>2</sub></span>. The arrows point against the gradient, downhill, and are longer where the surface is steeper. Each run is gradient descent with <span class="m">&gamma;</span> = 0.25, until it stops moving.</p>
       </div>
     </div>
   </div>
 
   <div class="prose">
-    <p data-ed="part12/05-gradient-descent.html:19">Of starts spread evenly over this square, 35&#37; end in the lowest valley (<span class="m">L</span> = &minus;1.40). 44&#37; roll into the valley at &minus;0.37, and 21&#37; into the one at &minus;0.24.<br>Where gradient descent ends depends on where it starts.<br>One remedy is to train from several random starts and keep the best. The noise of stochastic gradient descent, in the next tab, also helps.</p>
-    <h3 data-ed="part12/05-gradient-descent.html:20">Backpropagation</h3>
-    <p data-ed="part12/05-gradient-descent.html:21">In a network, the loss depends on each weight through every layer after it.<br><strong>Backpropagation</strong> computes all the derivatives with the chain rule, from the output back: first those of the last layer, where the error is measured, then each layer before it, reusing what was computed for the layer after.<br>So training alternates two passes: a forward pass computes the predictions and the loss, and a backward pass computes the gradient.</p>
+    <p data-ed="part12/05-gradient-descent.html:20">When we randomly start the gradient descent, 35% end in the lowest valley (<span class="m">L</span> = −1.40). 44% stay in a valley at −0.37, and 21% in the one at −0.24.<br>It all depends on where it starts from.<br>One solution is to train from several random starts and keep the best. Another very common solution is stochastic gradient descent, in the next tab.</p>
+    <h3 data-ed="part12/05-gradient-descent.html:21">Backpropagation</h3>
+    <p data-ed="part12/05-gradient-descent.html:22">In a network, the loss depends on each weight through every layer after it.<br><strong>Backpropagation</strong>&nbsp;is the name for the efficient process that computes all the derivatives with the chain rule, from the output back: first those of the last layer, where the error is measured, then each layer before it, reusing what was computed for the layer after.<br>So training alternates two passes: a forward pass computes the predictions and the loss, and a backward pass computes the gradient.</p>
   </div>
 
   <div class="key">
-    <div class="lbl" data-ed="part12/05-gradient-descent.html:22">Key idea</div>
-    <p data-ed="part12/05-gradient-descent.html:23">A network learns by gradient descent: from a random start, it moves all its parameters a small step against the gradient of the loss, again and again. The learning rate <span class="m">&gamma;</span> sets the step. The loss of a network can have local minima, and gradient descent stops in whichever valley it starts in. Backpropagation computes the gradient, layer by layer from the output back.</p>
+    <div class="lbl" data-ed="part12/05-gradient-descent.html:23">Key idea</div>
+    <p data-ed="part12/05-gradient-descent.html:24">A network learns by gradient descent: from a random start, it moves all its parameters a small step against the gradient of the loss, again and again. The learning rate <span class="m">&gamma;</span> sets the step. The loss of a network can have local minima, and gradient descent stops in whichever valley it starts in. Backpropagation computes the gradient, layer by layer from the output back.</p>
   </div>
 </section>
 <!-- ==================== 116 ==================== -->
@@ -1020,9 +1021,9 @@ section.tabpanel{padding:2.6rem 0 0}
   <div class="shead"><div class="num">05</div><h2 data-ed="part12/06-stochastic-gradient-descent.html:0">Stochastic gradient descent</h2></div>
   <div class="prose">
     <p data-ed="part12/06-stochastic-gradient-descent.html:1">The loss is an average over all <span class="m">n</span> training samples, and so is its gradient.<br>Networks are trained on millions or billions of samples, so a single step of gradient descent would take very long.</p>
-    <p data-ed="part12/06-stochastic-gradient-descent.html:2"><strong>Stochastic gradient descent</strong> (SGD) computes the gradient on a small random <strong>minibatch</strong> of samples instead, and takes a step. Then it draws the next minibatch.<br>An <strong>epoch</strong> uses <span class="m">n</span> samples, as many as the training set has: with <span class="m">n</span> = 100 and minibatches of 5, an epoch is 20 steps. (Often each epoch uses every sample exactly once. Here, every minibatch is drawn at random.)</p>
-    <p data-ed="part12/06-stochastic-gradient-descent.html:3">A minibatch's gradient is a noisy version of the full one: it points roughly downhill, not exactly.<br>But it is much cheaper, so for the same computing we get many more steps.</p>
-    <p data-ed="part12/06-stochastic-gradient-descent.html:4">The noise has an upside too. To see it, we go back to the made-up loss with three valleys of the last tab, and say it is the average loss of <span class="m">n</span> = 100 samples.<br>Each sample's loss is the same surface, tilted in its own direction, and the tilts cancel out over all 100.<br>So the gradient of a minibatch is the full gradient plus a random push: the average tilt of its samples. The smaller the minibatch, the bigger the push.</p>
+    <p data-ed="part12/06-stochastic-gradient-descent.html:2"><strong>Stochastic gradient descent</strong> (SGD) computes the gradient on a small random <strong>minibatch</strong> of samples instead, and takes a step. Then it draws the next minibatch.<br><br>In deep learning, the training on the entire <span class="m">n</span> samples in the training set is called an <strong>epoch</strong>: with <span class="m">n</span> = 100 and minibatches of 5, an epoch is 20 steps.&nbsp;</p>
+    <p data-ed="part12/06-stochastic-gradient-descent.html:3">A minibatch's gradient is a noisy version of the full gradient, it points roughly down, but not exactly. It is much cheaper, so for the same computing we get many more steps.</p>
+    <p data-ed="part12/06-stochastic-gradient-descent.html:4">Importantly, the noise has an advantage too. The noise introduced by SGD allows the algorithm to escape local minima, because the steps are more varied.<br><br>We can see it in the example from the previous tab, comparing full GD to SGD.</p>
   </div>
 
   <div class="panel">
@@ -1063,14 +1064,14 @@ section.tabpanel{padding:2.6rem 0 0}
   </div>
 
   <div class="prose">
-    <p data-ed="part12/06-stochastic-gradient-descent.html:8">From this start, full gradient descent rolls into the valley at &minus;0.37 and stops there.<br>With minibatches of 5, SGD rolls into the same valley, but the noise keeps shaking it. In the fifth epoch, a run of pushes carries it over the ridge into the lowest valley. It stays there: climbing out would take a much bigger push.</p>
-    <p data-ed="part12/06-stochastic-gradient-descent.html:9">From starts spread over the square, after 30 epochs, SGD with minibatches of 5 is in the lowest valley in 91&#37; of runs. Full gradient descent is there in 34&#37;.<br>The push has to be the right size. With minibatches of 10, it is too weak to get out of most valleys: 58&#37;. With minibatches of 1, it is so strong that SGD never settles, and keeps wandering from valley to valley: 38&#37;.</p>
-    <p data-ed="part12/06-stochastic-gradient-descent.html:10">Most networks today train with versions of SGD that adapt the step of each weight as they go. The most common is <strong>Adam</strong>, which we use in the next tabs.</p>
+    <p data-ed="part12/06-stochastic-gradient-descent.html:8">From the first start, full gradient descent goes into the valley at −0.37 and stops there.<br>With minibatches of 5, SGD goes into the same valley, but the noise keeps moving it. In the fifth epoch, a run of pushes carries it over the edge and into the lowest valley, and it stays there, because climbing out of the global minimum requires a much bigger push.</p>
+    <p data-ed="part12/06-stochastic-gradient-descent.html:9">You can see the effect of the minibatch's size on the noise and the steps of SGD. This hyperparameter, as all others, can be tested via trial and error, with validation or cross-validation.</p>
+    <p data-ed="part12/06-stochastic-gradient-descent.html:10">Most networks today train with versions of SGD that adapt the step of each weight as they go. The most common is called&nbsp;<strong>Adam</strong>, which we use in the next tabs.</p>
   </div>
 
   <div class="key">
     <div class="lbl" data-ed="part12/06-stochastic-gradient-descent.html:11">Key idea</div>
-    <p data-ed="part12/06-stochastic-gradient-descent.html:12">Stochastic gradient descent steps on the gradient of a small random minibatch instead of all the samples: a noisier step, but a much cheaper one, so it takes many more steps for the same computing. Its noise can shake it out of a shallow valley, a local minimum, where full gradient descent would stop.</p>
+    <p data-ed="part12/06-stochastic-gradient-descent.html:12">Stochastic gradient descent steps on the gradient of a small random minibatch instead of all the samples: a noisier step, but a much cheaper one, so it takes many more steps for the same computing. Its noise can move it out of a shallow valley, a local minimum, where full gradient descent would stop.</p>
   </div>
 </section>
 <!-- ==================== 117 ==================== -->
