@@ -1165,7 +1165,7 @@ section.tabpanel{padding:2.6rem 0 0}
 <section id="s120">
   <div class="shead"><div class="num">08</div><h2 data-ed="part12/10-convolutional-networks.html:0">Convolutional neural networks</h2></div>
   <div class="prose">
-    <p data-ed="part12/10-convolutional-networks.html:1">In an image, nearby pixels belong together: an edge, a stroke or a corner is a pattern in a small neighborhood.<br>A hidden layer like those so far ignores this. Each neuron has its own weight for every pixel, and would treat the pixels the same if we shuffled them.</p>
+    <p data-ed="part12/10-convolutional-networks.html:1">In an image, nearby pixels belong together: an edge, a stroke or a corner is a pattern in a small neighborhood.<br>A fully connected hidden layer ignores this. Each neuron has its own weight for every pixel, and would treat the pixels the same if we shuffled them.</p>
     <p data-ed="part12/10-convolutional-networks.html:2">A <strong>convolutional neural network</strong> (CNN) is built for images.<br>It slides a small square of weights, a <strong>filter</strong>, over the image. At each position, it multiplies the pixels under the filter by its weights and adds them up.<br>The result is a new image, a <strong>feature map</strong>, which is large wherever the image looks like the filter's pattern.</p>
     <p data-ed="part12/10-convolutional-networks.html:3">The same weights are used at every position. So a 3 &times; 3 filter has 9 weights and a bias, whatever the size of the image: far fewer parameters than giving every pixel its own.<br>The network learns the weights of its filters, and each layer has many filters, each looking for its own pattern.</p>
   </div>
@@ -1195,7 +1195,7 @@ section.tabpanel{padding:2.6rem 0 0}
           </div>
         </div>
       </div>
-      <p class="notecap" data-ed="part12/10-convolutional-networks.html:6">A test digit from the predicting digits tab. The feature map has 6 &times; 6 positions, where the filter fits inside the image. Orange is positive and teal negative. These filters were set by hand; in a CNN, the weights are learned.</p>
+      <p class="notecap" data-ed="part12/10-convolutional-networks.html:6">One of the 600 test digits of 8 &times; 8 pixels. The feature map has 6 &times; 6 positions, where the filter fits inside the image. Orange is positive and teal negative. These filters were set by hand; in a CNN, the weights are learned.</p>
     </div>
   </div>
 
@@ -1291,8 +1291,16 @@ section.tabpanel{padding:2.6rem 0 0}
 
   <div class="crosslink">
     <div>
-      <div class="cl-t" data-ed="part12/13-glossary.html:42">Class 9: SVM and kernels</div>
-      <p class="cl-d" data-ed="part12/13-glossary.html:43">Principal component regression, then hyperplanes, the maximal margin classifier, the support vector classifier, kernels and the support vector machine.</p>
+      <div class="cl-t" data-ed="part12/13-glossary.html:42">Class 11: CNNs, embeddings and RSA</div>
+      <p class="cl-d" data-ed="part12/13-glossary.html:43">Convolutional networks and their architecture, the filters a CNN learns, representational similarity analysis, and multidimensional scaling.</p>
+    </div>
+    <a href="class11_cnn_embeddings_rsa.html" data-local="class11_cnn_embeddings_rsa.html">On to class 11 &rarr;</a>
+  </div>
+
+  <div class="crosslink">
+    <div>
+      <div class="cl-t" data-ed="part12/13-glossary.html:44">Class 9: SVM and kernels</div>
+      <p class="cl-d" data-ed="part12/13-glossary.html:45">Principal component regression, then hyperplanes, the maximal margin classifier, the support vector classifier, kernels and the support vector machine.</p>
     </div>
     <a href="class9_svm_kernels.html" data-local="class9_svm_kernels.html">Back to class 9 &rarr;</a>
   </div>
@@ -2204,14 +2212,10 @@ var C10_D1 = {x: [-2.794,-2.512,-2.223,-1.917,-1.647,-1.320,-1.075,-0.811,-0.457
 })();
 
 /* ============================================================
-   CLASS 10 — deep learning.
-   Data in data-digits.js (the 8 x 8 digits, and the trained network of
-   the tab on predicting digits) and data-nnfits.js (the simulated points,
-   and the fits of the dropout tab), both written by
-   ../notes/class10_numbers.py, which also computes every number the prose
-   quotes. The loss-curve tab trains its network here, live, with c10Net
-   and c10Step below: the same algorithm as that script's prototype, with
-   the same random numbers. Sections are named by their tab.
+   THE DEEP LEARNING PAGES' HELPERS - classes 10 and 11 load this first:
+   canvas text (subscripts, the hat, a real minus sign), numbers, segmented
+   buttons, labels with a halo, shading and contour lines on a plot, and
+   an 8 x 8 digit drawn as squares shaded by their ink.
    ============================================================ */
 
 /* ---------- small helpers ---------- */
@@ -2324,6 +2328,22 @@ function c10Pixels(ctx, img, x0, y0, cell, o){
   ctx.strokeStyle = col("--hairline"); ctx.lineWidth = 1; ctx.strokeRect(x0 + 0.5, y0 + 0.5, 8*cell - 1, 8*cell - 1);
   ctx.restore();
 }
+
+/* ============================================================
+   CLASS 10 — deep learning.
+   Data in data-digits.js (the 8 x 8 digits, and the trained network of
+   the tab on predicting digits) and data-nnfits.js (the simulated points,
+   and the fits of the dropout tab), both written by
+   ../notes/class10_numbers.py, which also computes every number the prose
+   quotes. The loss-curve tab trains its network here, live, with c10Net
+   and c10Step below: the same algorithm as that script's prototype, with
+   the same random numbers. Sections are named by their tab.
+   Load nn.js first: the small helpers (c10Txt, c10Seg, c10Pixels...) are
+   there, shared with class 11. The panel of the convolutional networks
+   tab is in widgets-cnn.js, which class 11 loads too, since both pages
+   show that tab; the image augmentation tab, now class 10's alone, has
+   its panel at the end of this file.
+   ============================================================ */
 
 /* ---------- a small network: ReLU hidden layers, a linear output ----------
    c10Net(sizes, seed): He initialization, neuron by neuron (one row of W
@@ -3673,6 +3693,98 @@ function c10FitPlot(p, fit, L){
 
 
 /* ============================================================
+   Image augmentation — eight random copies of one test digit, each rotated,
+   shifted, zoomed and (if asked) flipped, resampled onto the 8 x 8 grid
+   by bilinear interpolation.
+   ============================================================ */
+function c10Augment(img, a){
+  var out = new Float64Array(64), r, c, ca = Math.cos(-a.rot), sa = Math.sin(-a.rot);
+  function at(x, y){            /* the image at a point, pixel centers at i + 0.5 */
+    var fx = x - 0.5, fy = y - 0.5, ix = Math.floor(fx), iy = Math.floor(fy), tx = fx - ix, ty = fy - iy, s = 0;
+    function px(i, j){ return (i < 0 || j < 0 || i > 7 || j > 7) ? 0 : img[j*8 + i]; }
+    s += (1 - tx)*(1 - ty)*px(ix, iy) + tx*(1 - ty)*px(ix + 1, iy) + (1 - tx)*ty*px(ix, iy + 1) + tx*ty*px(ix + 1, iy + 1);
+    return s;
+  }
+  for (r=0;r<8;r++) for (c=0;c<8;c++){
+    var u = c + 0.5 - 4 - a.dx, v = r + 0.5 - 4 - a.dy;
+    u /= a.zoom; v /= a.zoom;
+    var uu = ca*u - sa*v, vv = sa*u + ca*v;
+    if (a.flip) uu = -uu;
+    out[r*8 + c] = Math.min(16, at(uu + 4, vv + 4));
+  }
+  return out;
+}
+(function(){
+  var p = mkPlot("cvAug", {padL:0, padR:0, padT:0, padB:0});
+  if (!p) return;
+  var capEl = document.getElementById("augCap"), box = document.getElementById("augChk");
+  var TEST = C10_DIG.slice(C10_NTR), di = 0, seed = 1, copies = [];
+  for (var k=0;k<TEST.length;k++) if (TEST[k].y === 7){ di = k; break; }
+  function on(key){ return box.querySelector('input[data-k="' + key + '"]').checked; }
+  function make(){
+    var r = rng(500 + seed), D = TEST[di].px;
+    copies = [];
+    for (var i=0;i<8;i++){
+      var a = {rot: on("rot") ? (r()*2 - 1)*15*Math.PI/180 : 0, dx: on("shift") ? r()*2 - 1 : 0, dy: on("shift") ? r()*2 - 1 : 0,
+               zoom: on("zoom") ? 0.9 + 0.2*r() : 1, flip: on("flip") && r() < 0.5};
+      if (on("flip") && i === 0) a.flip = true;
+      copies.push({a: a, img: c10Augment(D, a)});
+    }
+    draw();
+  }
+  function draw(){
+    var y = TEST[di].y, nf = copies.filter(function(c){ return c.a.flip; }).length;
+    if (c10Shown(p)){
+      var Wd = p.el.getBoundingClientRect().width, narrow = Wd < 600;
+      p.el.style.height = (narrow ? 470 : 330) + "px";
+      p.sync();
+      var ctx = p.ctx, W = p.W, H = p.H, x0, y0, c0, c1, gx, gy, gap;
+      if (!narrow){
+        c0 = Math.min(30, (H - 60)/8); x0 = 16; y0 = 36;
+        gap = 18; gx = x0 + 8*c0 + 46; c1 = Math.min((W - gx - 8 - 3*gap)/32, (H - y0 - 2*26 - 10)/16); gy = y0;
+      } else {
+        c0 = Math.min(24, (W - 20)/8); x0 = (W - 8*c0)/2; y0 = 30;
+        gap = 12; c1 = (W - 16 - 3*gap)/32; gx = 8; gy = y0 + 8*c0 + 40;
+      }
+      ctx.font = '12.5px "IBM Plex Mono", monospace'; ctx.fillStyle = col("--ink-soft"); ctx.textAlign = "left"; ctx.textBaseline = "bottom";
+      ctx.fillText("the original, " + c10A(y), x0, y0 - 8);
+      c10Pixels(ctx, TEST[di].px, x0, y0, c0);
+      ctx.fillText("8 copies, each labeled " + y, gx, gy - 8);
+      copies.forEach(function(cp, i){
+        var X = gx + (i % 4)*(8*c1 + gap), Y = gy + Math.floor(i/4)*(8*c1 + 26);
+        c10Pixels(ctx, cp.img, X, Y, c1, {grid: false});
+        var t = [];
+        if (cp.a.rot) t.push(c10Txt(cp.a.rot*180/Math.PI, 0) + "°");
+        if (cp.a.zoom !== 1) t.push(Math.round(100*cp.a.zoom) + "%");
+        if (cp.a.flip) t.push("flipped");
+        ctx.font = '11px "IBM Plex Mono", monospace'; ctx.textBaseline = "top";
+        ctx.fillStyle = cp.a.flip ? col("--c-error") : col("--ink-faint");
+        ctx.fillText(t.join(" "), X, Y + 8*c1 + 4);
+      });
+    }
+    capEl.innerHTML = on("flip") && nf
+      ? "With flips on, " + nf + " of the 8 copies are mirrored (marked). A mirrored " + y + " is not " + c10A(y) + " anyone would write, yet it would be trained with the label " + y + "."
+      : "Every copy is still clearly " + c10A(y) + ", in a slightly different position, angle or size. The network is trained on all of them, each with the label " + y + ".";
+  }
+  box.addEventListener("change", function(){ make(); });
+  document.getElementById("augNew").addEventListener("click", function(){ seed++; make(); });
+  document.getElementById("augNext").addEventListener("click", function(){
+    var y = TEST[di].y;
+    do { di = (di + 1) % TEST.length; } while (TEST[di].y === y);
+    make();
+  });
+  make();
+  reg(draw);
+})();
+/* ============================================================
+   CONVOLUTIONAL NETWORKS - the panel of the tab that classes 10 and 11
+   share (part12/10-convolutional-networks.html; class 11's
+   part13/01-convolutional-networks.html points at it). Both pages load
+   this after nn.js and data-digits.js.
+   ============================================================ */
+
+
+/* ============================================================
    Convolutional neural networks — a 3 x 3 filter on an 8 x 8 test digit: the feature map at the
    6 x 6 positions where the filter fits, and 2 x 2 max pooling. Pointing
    at a cell of the map outlines its window in the image; pointing at a
@@ -3796,92 +3908,6 @@ function c10FitPlot(p, fit, L){
   p.el.addEventListener("pointerdown", function(e){ hit(e, true); });
   c10Seg(document.getElementById("convF"), function(v){ fk = v; sel = null; draw(); });
   document.getElementById("convNext").addEventListener("click", function(){ di = (di + 1) % TEST.length; sel = null; draw(); });
-  reg(draw);
-})();
-
-
-/* ============================================================
-   Image augmentation — eight random copies of one test digit, each rotated,
-   shifted, zoomed and (if asked) flipped, resampled onto the 8 x 8 grid
-   by bilinear interpolation.
-   ============================================================ */
-function c10Augment(img, a){
-  var out = new Float64Array(64), r, c, ca = Math.cos(-a.rot), sa = Math.sin(-a.rot);
-  function at(x, y){            /* the image at a point, pixel centers at i + 0.5 */
-    var fx = x - 0.5, fy = y - 0.5, ix = Math.floor(fx), iy = Math.floor(fy), tx = fx - ix, ty = fy - iy, s = 0;
-    function px(i, j){ return (i < 0 || j < 0 || i > 7 || j > 7) ? 0 : img[j*8 + i]; }
-    s += (1 - tx)*(1 - ty)*px(ix, iy) + tx*(1 - ty)*px(ix + 1, iy) + (1 - tx)*ty*px(ix, iy + 1) + tx*ty*px(ix + 1, iy + 1);
-    return s;
-  }
-  for (r=0;r<8;r++) for (c=0;c<8;c++){
-    var u = c + 0.5 - 4 - a.dx, v = r + 0.5 - 4 - a.dy;
-    u /= a.zoom; v /= a.zoom;
-    var uu = ca*u - sa*v, vv = sa*u + ca*v;
-    if (a.flip) uu = -uu;
-    out[r*8 + c] = Math.min(16, at(uu + 4, vv + 4));
-  }
-  return out;
-}
-(function(){
-  var p = mkPlot("cvAug", {padL:0, padR:0, padT:0, padB:0});
-  if (!p) return;
-  var capEl = document.getElementById("augCap"), box = document.getElementById("augChk");
-  var TEST = C10_DIG.slice(C10_NTR), di = 0, seed = 1, copies = [];
-  for (var k=0;k<TEST.length;k++) if (TEST[k].y === 7){ di = k; break; }
-  function on(key){ return box.querySelector('input[data-k="' + key + '"]').checked; }
-  function make(){
-    var r = rng(500 + seed), D = TEST[di].px;
-    copies = [];
-    for (var i=0;i<8;i++){
-      var a = {rot: on("rot") ? (r()*2 - 1)*15*Math.PI/180 : 0, dx: on("shift") ? r()*2 - 1 : 0, dy: on("shift") ? r()*2 - 1 : 0,
-               zoom: on("zoom") ? 0.9 + 0.2*r() : 1, flip: on("flip") && r() < 0.5};
-      if (on("flip") && i === 0) a.flip = true;
-      copies.push({a: a, img: c10Augment(D, a)});
-    }
-    draw();
-  }
-  function draw(){
-    var y = TEST[di].y, nf = copies.filter(function(c){ return c.a.flip; }).length;
-    if (c10Shown(p)){
-      var Wd = p.el.getBoundingClientRect().width, narrow = Wd < 600;
-      p.el.style.height = (narrow ? 470 : 330) + "px";
-      p.sync();
-      var ctx = p.ctx, W = p.W, H = p.H, x0, y0, c0, c1, gx, gy, gap;
-      if (!narrow){
-        c0 = Math.min(30, (H - 60)/8); x0 = 16; y0 = 36;
-        gap = 18; gx = x0 + 8*c0 + 46; c1 = Math.min((W - gx - 8 - 3*gap)/32, (H - y0 - 2*26 - 10)/16); gy = y0;
-      } else {
-        c0 = Math.min(24, (W - 20)/8); x0 = (W - 8*c0)/2; y0 = 30;
-        gap = 12; c1 = (W - 16 - 3*gap)/32; gx = 8; gy = y0 + 8*c0 + 40;
-      }
-      ctx.font = '12.5px "IBM Plex Mono", monospace'; ctx.fillStyle = col("--ink-soft"); ctx.textAlign = "left"; ctx.textBaseline = "bottom";
-      ctx.fillText("the original, " + c10A(y), x0, y0 - 8);
-      c10Pixels(ctx, TEST[di].px, x0, y0, c0);
-      ctx.fillText("8 copies, each labeled " + y, gx, gy - 8);
-      copies.forEach(function(cp, i){
-        var X = gx + (i % 4)*(8*c1 + gap), Y = gy + Math.floor(i/4)*(8*c1 + 26);
-        c10Pixels(ctx, cp.img, X, Y, c1, {grid: false});
-        var t = [];
-        if (cp.a.rot) t.push(c10Txt(cp.a.rot*180/Math.PI, 0) + "°");
-        if (cp.a.zoom !== 1) t.push(Math.round(100*cp.a.zoom) + "%");
-        if (cp.a.flip) t.push("flipped");
-        ctx.font = '11px "IBM Plex Mono", monospace'; ctx.textBaseline = "top";
-        ctx.fillStyle = cp.a.flip ? col("--c-error") : col("--ink-faint");
-        ctx.fillText(t.join(" "), X, Y + 8*c1 + 4);
-      });
-    }
-    capEl.innerHTML = on("flip") && nf
-      ? "With flips on, " + nf + " of the 8 copies are mirrored (marked). A mirrored " + y + " is not " + c10A(y) + " anyone would write, yet it would be trained with the label " + y + "."
-      : "Every copy is still clearly " + c10A(y) + ", in a slightly different position, angle or size. The network is trained on all of them, each with the label " + y + ".";
-  }
-  box.addEventListener("change", function(){ make(); });
-  document.getElementById("augNew").addEventListener("click", function(){ seed++; make(); });
-  document.getElementById("augNext").addEventListener("click", function(){
-    var y = TEST[di].y;
-    do { di = (di + 1) % TEST.length; } while (TEST[di].y === y);
-    make();
-  });
-  make();
   reg(draw);
 })();
 
