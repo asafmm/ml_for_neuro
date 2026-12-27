@@ -1165,15 +1165,18 @@ section.tabpanel{padding:2.6rem 0 0}
 <section id="s120">
   <div class="shead"><div class="num">08</div><h2 data-ed="part12/10-convolutional-networks.html:0">Convolutional neural networks</h2></div>
   <div class="prose">
-    <p data-ed="part12/10-convolutional-networks.html:1">In an image, nearby pixels belong together: an edge, a stroke or a corner is a pattern in a small neighborhood.<br>A fully connected hidden layer ignores this. Each neuron has its own weight for every pixel, and would treat the pixels the same if we shuffled them.</p>
-    <p data-ed="part12/10-convolutional-networks.html:2">A <strong>convolutional neural network</strong> (CNN) is built for images.<br>It slides a small square of weights, a <strong>filter</strong>, over the image. At each position, it multiplies the pixels under the filter by its weights and adds them up.<br>The result is a new image, a <strong>feature map</strong>, which is large wherever the image looks like the filter's pattern.</p>
-    <p data-ed="part12/10-convolutional-networks.html:3">The same weights are used at every position. So a 3 &times; 3 filter has 9 weights and a bias, whatever the size of the image: far fewer parameters than giving every pixel its own.<br>The network learns the weights of its filters, and each layer has many filters, each looking for its own pattern.</p>
+    <p data-ed="part12/10-convolutional-networks.html:1">The networks we discussed so far were fully connected, and assumed no special relationships between the inputs. They could learn every combination between the inputs, for better and for worse.</p>
+    <p data-ed="part12/10-convolutional-networks.html:2">In some domains, we can take advantage of the inputs' underlying structure to design our network.</p>
+    <p data-ed="part12/10-convolutional-networks.html:3">When analyzing images, nearby pixels change together: an edge, a corner, and a line are patterns in a small neighborhood.</p>
+    <p data-ed="part12/10-convolutional-networks.html:4">A <strong>convolutional neural network</strong> (CNN) is a design built for images.<br>It slides a small square of weights, a <strong>filter</strong>, over the image. At each position, it multiplies the pixels under the filter by its weights and adds them up.<br>The result is a new image, a <strong>feature map</strong>, which has high values wherever the image looks like the filter's pattern.</p>
+    <p data-ed="part12/10-convolutional-networks.html:5">The same weights are used at every position. So a 3 &times; 3 filter has 9 weights and a bias, whatever the size of the image. That means we have far fewer parameters than in a fully connected network, where every pixel has its own parameters.</p>
+    <p data-ed="part12/10-convolutional-networks.html:6">Importantly, we do not predefine the filters. The network <strong>learns the weights of its filters</strong>, and each layer has many filters, each looking for its own pattern.</p>
   </div>
 
   <div class="panel">
     <div class="panel-bar">
-      <div class="t" data-ed="part12/10-convolutional-networks.html:4">A 3 &times; 3 filter on an 8 &times; 8 digit</div>
-      <div class="hint" data-ed="part12/10-convolutional-networks.html:5">choose a filter, point at the feature map</div>
+      <div class="t" data-ed="part12/10-convolutional-networks.html:7">A 3 &times; 3 filter on an 8 &times; 8 digit</div>
+      <div class="hint" data-ed="part12/10-convolutional-networks.html:8">choose a filter, point at the feature map</div>
     </div>
     <div class="panel-body">
       <canvas id="cvConv" class="cv" height="400"></canvas>
@@ -1195,20 +1198,20 @@ section.tabpanel{padding:2.6rem 0 0}
           </div>
         </div>
       </div>
-      <p class="notecap" data-ed="part12/10-convolutional-networks.html:6">One of the 600 test digits of 8 &times; 8 pixels. The feature map has 6 &times; 6 positions, where the filter fits inside the image. Orange is positive and teal negative. These filters were set by hand; in a CNN, the weights are learned.</p>
+      <p class="notecap" data-ed="part12/10-convolutional-networks.html:9">One of the 600 test digits of 8 &times; 8 pixels. The feature map has 6 &times; 6 positions, where the filter fits inside the image. Orange is positive and teal negative. These filters were set by hand; in a CNN, the weights are learned.</p>
     </div>
   </div>
 
   <div class="prose">
-    <p data-ed="part12/10-convolutional-networks.html:7">The vertical-edge filter takes the window's right column minus its left column.<br>So it is positive on the left side of a stroke, where the ink starts, and negative on its right side, where the ink ends. The horizontal one does the same from top to bottom.</p>
-    <h3 data-ed="part12/10-convolutional-networks.html:8">Max pooling</h3>
-    <p data-ed="part12/10-convolutional-networks.html:9">After a convolution comes <strong>max pooling</strong>: the feature map is cut into 2 &times; 2 squares, and each square keeps only its largest value.<br>The map shrinks to a quarter, and a pattern counts as found whether it was in one pixel of the square or the one next to it. Repeated over layers, this makes the network less sensitive to exactly where a pattern sits: <strong>location invariance</strong>.</p>
-    <p data-ed="part12/10-convolutional-networks.html:10">A CNN stacks convolution and pooling layers. The first layers find edges, and later ones combine them into strokes, shapes and objects. At the end, ordinary hidden layers and an output layer make the prediction.<br>This design came from the visual cortex. Hubel and Wiesel found that simple cells in V1 respond to an edge of one orientation in one small part of the visual field, and complex cells respond to it over a wider area, much like pooling.</p>
+    <p data-ed="part12/10-convolutional-networks.html:10">The vertical-edge filter takes the window's right column minus its left column.<br>So it is positive on the left side of a stroke, where the ink starts, and negative on its right side, where the ink ends. The horizontal one does the same from top to bottom.</p>
+    <h3 data-ed="part12/10-convolutional-networks.html:11">Max pooling</h3>
+    <p data-ed="part12/10-convolutional-networks.html:12">After a convolution layer, there usually comes a <strong>max pooling</strong> layer: the feature map is cut into 2 &times; 2 squares, and each square keeps only the maximum value.<br>When we do it, we get a new map shrunk by 4, that shows the maximal feature values. This lets the network increase its receptive field, and makes it more <strong>location invariant</strong>.</p>
+    <p data-ed="part12/10-convolutional-networks.html:13">A CNN stacks convolution and pooling layers. The first layers can find edges, and later ones combine them into strokes, shapes and objects.<br>This design took inspiration from the visual cortex. Hubel and Wiesel found that simple cells in V1 respond to an edge of one orientation in one small part of the visual field, and complex cells respond to it over a wider area, much like pooling, hinting at a visual hierarchy.<br>Importantly, though, CNNs learn their own filters, so if they identify edges or corners, it comes from the data and not from us engineering their features.</p>
   </div>
 
   <div class="key">
-    <div class="lbl" data-ed="part12/10-convolutional-networks.html:11">Key idea</div>
-    <p data-ed="part12/10-convolutional-networks.html:12">A CNN slides small filters over the image, with the same weights at every position: it looks for local patterns with few parameters. Max pooling keeps the largest value in each small square, so a pattern is found even when it moves a little.</p>
+    <div class="lbl" data-ed="part12/10-convolutional-networks.html:14">Key idea</div>
+    <p data-ed="part12/10-convolutional-networks.html:15">A CNN slides small filters over the image, with the same weights at every position: it looks for local patterns with few parameters. Max pooling keeps the largest value in each small square, so a pattern is found even when it moves a little.</p>
   </div>
 </section>
 <!-- ==================== 121 ==================== -->
