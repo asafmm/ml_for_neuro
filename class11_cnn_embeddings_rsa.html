@@ -778,11 +778,15 @@ section.tabpanel{padding:2.6rem 0 0}
       <li data-ed="part13/02-cnn-architecture.html:13">The output layer: 10 neurons, each with a weight for each of the 72 flattened numbers, and a bias: 10 &times; 73 = 730.</li>
     </ul>
     <p data-ed="part13/02-cnn-architecture.html:14">That is 810 parameters in all. A fully connected network for the same digits, with one hidden layer of 32 neurons, has 2,410.<br>The convolution layer stays small because each filter uses the same 9 weights at all 36 positions of the image. It takes advantage of what we know about images and visual information to reduce the number of parameters used.</p>
+    <h3 data-ed="part13/02-cnn-architecture.html:15">Color images</h3>
+    <p data-ed="part13/02-cnn-architecture.html:16">Our digits are grayscale, so each filter is a square of 3 &times; 3 weights. A color image has 3 channels: red, green and blue. A filter for it is a block of 3 &times; 3 &times; 3 = 27 weights, a separate 3 &times; 3 square for each color, and a bias.<br>At each position, the filter multiplies all 27 values under it by their weights and adds them up. So one filter still makes one feature map: it slides across the image, but not across the colors.<br>Deeper layers work the same way: their filters are as deep as the number of feature maps in the layer before.</p>
+    <h3 data-ed="part13/02-cnn-architecture.html:17">Batch normalization</h3>
+    <p data-ed="part13/02-cnn-architecture.html:18">Large CNNs usually add <strong>batch normalization</strong> after each convolution layer, before the ReLU.<br>During training, it standardizes each feature map: it subtracts the mean of the map's values over the minibatch, all its images and positions, and divides by their standard deviation. Then it multiplies by a learned scale and adds a learned shift, two parameters per feature map.<br>This keeps each layer's inputs on a steady scale while the layers before it change, which makes training faster and more stable. At test time, it uses the means and standard deviations averaged during training.<br>Our small CNN does without it; ResNet-50, for example, has it after every convolution layer.</p>
   </div>
 
   <div class="key">
-    <div class="lbl" data-ed="part13/02-cnn-architecture.html:15">Key idea</div>
-    <p data-ed="part13/02-cnn-architecture.html:16">A CNN stacks convolution layers, whose learned filters each make a feature map, and pooling layers, which shrink the maps and make them less sensitive to where a pattern sits. A flatten layer turns the last maps into one vector, and a fully connected output layer classifies it.</p>
+    <div class="lbl" data-ed="part13/02-cnn-architecture.html:19">Key idea</div>
+    <p data-ed="part13/02-cnn-architecture.html:20">A CNN stacks convolution layers, whose learned filters each make a feature map, and pooling layers, which shrink the maps and make them less sensitive to where a pattern sits. A flatten layer turns the last maps into one vector, and a fully connected output layer classifies it.</p>
   </div>
 </section>
 
@@ -958,19 +962,20 @@ section.tabpanel{padding:2.6rem 0 0}
     <div class="gitem"><div class="gt" data-ed="part13/06-glossary.html:6">convolution layer</div><div class="gd" data-ed="part13/06-glossary.html:7">A set of filters, each making its own feature map, usually followed by a ReLU.</div></div>
     <div class="gitem"><div class="gt" data-ed="part13/06-glossary.html:8">max pooling</div><div class="gd" data-ed="part13/06-glossary.html:9">Keeping the largest value of each <span class="m">m</span> &times; <span class="m">m</span> square of a feature map: a map <span class="m">m</span> times smaller in each direction, and invariance to small shifts.</div></div>
     <div class="gitem"><div class="gt" data-ed="part13/06-glossary.html:10">flatten layer</div><div class="gd" data-ed="part13/06-glossary.html:11">Lays the last feature maps out one after another, as one vector, for the fully connected layers after it.</div></div>
-    <div class="gitem"><div class="gt" data-ed="part13/06-glossary.html:12">feature learning</div><div class="gd" data-ed="part13/06-glossary.html:13">Learning the features from the data, as a CNN learns its filters, instead of designing them by hand.</div></div>
-    <div class="gitem"><div class="gt" data-ed="part13/06-glossary.html:14">embedding</div><div class="gd" data-ed="part13/06-glossary.html:15">The list of numbers a hidden layer gives an input, such as the 72 numbers of a CNN's flattened layer: the input as the network sees it.</div></div>
-    <div class="gitem"><div class="gt" data-ed="part13/06-glossary.html:16">second-order isomorphism</div><div class="gd" data-ed="part13/06-glossary.html:17">When the relations between representations match the relations between the things they represent, even if the representations themselves look nothing alike.</div></div>
-    <div class="gitem"><div class="gt" data-ed="part13/06-glossary.html:18">representational dissimilarity matrix (RDM)</div><div class="gd" data-ed="part13/06-glossary.html:19">How different the patterns of activity for every two stimuli are, usually 1 &minus; <span class="m">r</span>: a row and a column per stimulus, and 0 on the diagonal.</div></div>
-    <div class="gitem"><div class="gt" data-ed="part13/06-glossary.html:20">representational similarity analysis (RSA)</div><div class="gd" data-ed="part13/06-glossary.html:21">Comparing two representations of the same stimuli, from brain areas, species or models, by correlating their RDMs.</div></div>
-    <div class="gitem"><div class="gt" data-ed="part13/06-glossary.html:22">Spearman's rank correlation</div><div class="gd" data-ed="part13/06-glossary.html:23">The correlation between the ranks of two sets of numbers: 1 when they are in the same order, whatever their scale.</div></div>
-    <div class="gitem"><div class="gt" data-ed="part13/06-glossary.html:24">multidimensional scaling (MDS)</div><div class="gd" data-ed="part13/06-glossary.html:25">A map of an RDM, usually in 2 dimensions: one point per stimulus, placed so that the distances between the points match the dissimilarities as well as they can. It starts from a random map, so two runs can end at different maps.</div></div>
+    <div class="gitem"><div class="gt" data-ed="part13/06-glossary.html:12">batch normalization</div><div class="gd" data-ed="part13/06-glossary.html:13">Standardizing each feature map over the minibatch, then scaling and shifting it by two learned parameters. It makes training faster and more stable.</div></div>
+    <div class="gitem"><div class="gt" data-ed="part13/06-glossary.html:14">feature learning</div><div class="gd" data-ed="part13/06-glossary.html:15">Learning the features from the data, as a CNN learns its filters, instead of designing them by hand.</div></div>
+    <div class="gitem"><div class="gt" data-ed="part13/06-glossary.html:16">embedding</div><div class="gd" data-ed="part13/06-glossary.html:17">The list of numbers a hidden layer gives an input, such as the 72 numbers of a CNN's flattened layer: the input as the network sees it.</div></div>
+    <div class="gitem"><div class="gt" data-ed="part13/06-glossary.html:18">second-order isomorphism</div><div class="gd" data-ed="part13/06-glossary.html:19">When the relations between representations match the relations between the things they represent, even if the representations themselves look nothing alike.</div></div>
+    <div class="gitem"><div class="gt" data-ed="part13/06-glossary.html:20">representational dissimilarity matrix (RDM)</div><div class="gd" data-ed="part13/06-glossary.html:21">How different the patterns of activity for every two stimuli are, usually 1 &minus; <span class="m">r</span>: a row and a column per stimulus, and 0 on the diagonal.</div></div>
+    <div class="gitem"><div class="gt" data-ed="part13/06-glossary.html:22">representational similarity analysis (RSA)</div><div class="gd" data-ed="part13/06-glossary.html:23">Comparing two representations of the same stimuli, from brain areas, species or models, by correlating their RDMs.</div></div>
+    <div class="gitem"><div class="gt" data-ed="part13/06-glossary.html:24">Spearman's rank correlation</div><div class="gd" data-ed="part13/06-glossary.html:25">The correlation between the ranks of two sets of numbers: 1 when they are in the same order, whatever their scale.</div></div>
+    <div class="gitem"><div class="gt" data-ed="part13/06-glossary.html:26">multidimensional scaling (MDS)</div><div class="gd" data-ed="part13/06-glossary.html:27">A map of an RDM, usually in 2 dimensions: one point per stimulus, placed so that the distances between the points match the dissimilarities as well as they can. It starts from a random map, so two runs can end at different maps.</div></div>
   </div>
 
   <div class="crosslink">
     <div>
-      <div class="cl-t" data-ed="part13/06-glossary.html:26">Class 10: Deep learning</div>
-      <p class="cl-d" data-ed="part13/06-glossary.html:27">The artificial neuron, networks and their parameters, a network that reads digits, gradient descent and SGD, loss curves and dropout.</p>
+      <div class="cl-t" data-ed="part13/06-glossary.html:28">Class 10: Deep learning</div>
+      <p class="cl-d" data-ed="part13/06-glossary.html:29">The artificial neuron, networks and their parameters, a network that reads digits, gradient descent and SGD, loss curves and dropout.</p>
     </div>
     <a href="class10_deep_learning.html" data-local="class10_deep_learning.html">Back to class 10 &rarr;</a>
   </div>
